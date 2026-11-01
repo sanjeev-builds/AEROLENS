@@ -1,58 +1,89 @@
-# AeroLens submission summary - deadline build
+# AeroLens Submission Summary — Deadline WebXR Build (`cad8e41`)
 
-## Purpose
+## 1. Problem Statement and Intended Audience
 
-AeroLens is an aircraft-engine learning studio for students and instructors who need to understand three-dimensional relationships between the inlet, compressor, combustor, turbine, shafts and exhaust. A spatial exhibit, component explanations and reversible module separation make those relationships easier to inspect than a fixed diagram.
+### Problem Statement
+Understanding aircraft gas-turbine propulsion requires grasping three-dimensional coaxial relationships: how intake air divides between bypass and core ducts, how alternating compressor rotors and stators pressurize flow into an annular combustor, and how turbine stages extract shaft power to drive upstream machinery. Static 2D textbook cross-sections flatten these concentric structures into a single plane, while physical cutaways are fixed and inaccessible. Students and trainees need an interactive spatial studio where they can compare engine architectures, slice open internal housings, separate functional modules, and inspect each system's role in place.
 
-The models represent generic educational turbofan, turbojet and turboprop architectures. They are not calibrated replicas of a named manufacturer's engine. Material labels, rotor speeds and mechanical connections support conceptual explanations rather than engineering certification or CFD.
+### Intended Audience
+- **Aerospace and mechanical engineering students** learning gas-turbine architectures (`Turbofan`, `Turbojet`, `Turboprop`) and Brayton-cycle component relationships.
+- **Aviation maintenance and technical trainees** building spatial familiarity with multi-stage turbine layouts before physical shop work.
+- **Propulsion instructors** conducting live classroom or headset demonstrations.
 
-## Delivered application
+---
 
-The deadline application is **local WebXR in a browser**, with matching desktop operation. It is **not an installed native application or APK**. A native APK requirement remains unconfirmed and the future Unity/C#/OpenXR application has not started.
+## 2. Educational Purpose and Architectural Scope
 
-Implemented in `apps/webxr/`:
+AeroLens provides a restrained, high-contrast 3D and WebXR propulsion learning studio where learners can:
+1. **Compare three aircraft turbine architectures** (`Turbofan`, `Turbojet`, and `Turboprop`) within a consistent workbench exhibit (`<= 1.8 m` length, `<= 1.35 m` height).
+2. **Inspect and highlight seven functional modules per engine** (`Fan` / `Inlet` / `Propeller`, `Compressor`, `Combustor`, `Turbine`, `Exhaust`, `Casing`, and `Shafts`) with synchronized explanations on desktop and on an in-world 3D spatial panel.
+3. **Slice through outer casings and internal core drums** with a longitudinal cutaway plane to expose internal blade rows, fuel injectors, and central shafts.
+4. **Separate and reassemble the seven functional modules** reversibly, and toggle illustrative rotor/propeller motion (`Play` / `Pause`).
 
-- Three-engine switching, with one engine active and unused geometry/materials disposed.
-- Consistent seven-module selection, highlights and explanations.
-- Illustrative play/pause, longitudinal cutaway through internal housings, and module separation/reassembly.
-- Reset and recenter, matching desktop/in-world controls, two controller rays and immersive entry/exit lifecycle.
-- Clear loading, unsupported-VR and error states; local performance sampling and in-world recording controls.
-- Restrained aerospace-studio lighting, metallic material contrast and high-contrast spatial text.
+> **Educational Model Disclaimer:** All three engines represent **generic educational engine architectures**, not calibrated replicas of any specific commercial manufacturer's engine. Component proportions, material labels (e.g., *"Titanium-alloy reference"*, *"Nickel-superalloy reference"*), rotor speeds, and shaft descriptions support conceptual learning rather than engineering certification or CFD analysis.
 
-This implementation uses Three.js r180 ES modules and the Browser WebXR API, served by a small Node HTTP server. It reuses the installed pinned dependencies; React/Vite/vinext are not required by this deadline application. Source is procedural: the existing extracted turbofan builder plus pinned Mechanica gas/shaft builders for turbojet/turboprop. The exported GLB and Blender candidate are preserved for later production and are not loaded by the deadline runtime.
+---
 
-The exhibit is uniformly scaled to <=1.8 m long and <=1.35 m high. Light runtime geometry is separate from the retained detailed source. The 240 misplaced decorative liner discs are hidden after reproducing their placement error in the actual runtime. A true longitudinal clip exposes the shaft and core; pipe-end, ring and lathe-profile cosmetics remain deferred.
+## 3. Delivered Architecture and Technologies Actually Used
 
-## Verification boundaries
+### Platform Distinction: Browser WebXR vs. Native APK / Unity
+The completed deadline build (`apps/webxr/`, commit `cad8e41`) is a **local browser-based WebXR application** with matching desktop WebGL controls. It is **not** a compiled Android APK or native Unity application (the future Unity/C#/OpenXR route under `apps/AeroLens/` has not started, and an APK requirement remains unconfirmed).
 
-| Environment | Result |
-| --- | --- |
-| New runtime/transport/XR-mock checks | 13 tests passed: all engines, geometry/source comparisons, normals, selection/state/restoration, disposal, clipping, recenter, server and XR lifecycle/error handling |
-| Existing asset pipeline | Seven tests passed; original exported asset preservation verified |
-| Untouched upstream engine suite | Passed; upstream inventory/walkthrough/airflow features are separate from the deadline app |
-| Production application build | Passed with the existing pinned dependency installation |
-| Isolated headless Edge / desktop WebGL | Six scenario groups passed, covering all engines, real panel-mesh ray actions, resource release, local measurement saving and synthetic denied-session UI |
-| Physical Quest / Meta Quest Browser | **Pending**: final-build entry/exit, controller operation, legibility, comfort and sustained performance |
-| Earlier Blender 4.5.15 candidate | Automated audit and save/reopen passed at the preserved checkpoint; visual review documented separately with known defects |
+### Technical Stack (`apps/webxr/`)
+- **Rendering & XR Runtime (`src/main.mjs`, `src/runtime.mjs`, `src/panel.mjs`, `src/xr-session.mjs`):**
+  - Built directly on **Three.js `0.180.0`** ES modules (`WebGLRenderer`, `OrbitControls`, `RoomEnvironment`, ACES Filmic tone mapping) and the **Browser WebXR Device API** (`local-floor` reference space with `local` fallback, `0.85` framebuffer scale factor, foveation `1`, dual tracked controller rays/grips/cursors, and a `1.0 × 1.25 m` in-world UI panel rendered via a `1024 × 1280` `CanvasTexture`).
+  - Served locally over loopback (`http://localhost:5173/`) by a lightweight Node.js (`24.19.0`) HTTP server with a `/api/measurements` endpoint for saving runtime telemetry to `.local/webxr-measurements/` and a zero-external-network production build (`apps/webxr/dist/`).
+  - **Quest Transport (`tools/Connect-QuestWebXR.ps1`):** Uses `adb reverse tcp:5173 tcp:5173` over USB-C so Meta Quest Browser accesses `http://localhost:5173/` as a W3C secure context without public deployment, LAN HTTP workarounds, or self-signed certificate warnings.
+- **Procedural Engine Builders & Light Runtime Derivative:**
+  - **Source:** Uses procedural Three.js builders rather than loading `turbofan.glb` at runtime. `Turbofan` reuses `asset-pipeline/src/builders/turbofan.mjs`; `Turbojet` and `Turboprop` use `apps/webxr/src/engines/gas.mjs` and `mechanical-engines.mjs` extracted from pinned upstream Mechanica.
+  - **Default `Detail: light` (`mobile`) vs. `Detail: full` (`reference`):** `lighten()` subsamples every second span/perimeter vertex and its exact authored normal on airfoils (`9 × 16` vs. `18 × 32`) and reduces lathe/torus/cylinder segments while preserving `Detail: full` for comparison:
 
-XR tests use capability/session mocks, not full immersive-device emulation. Desktop frame rates, triangle counts and Blender renders do not establish Quest performance. Earlier feedback confirmed page opening but reported unavailable/failed VR entry; the final build still needs a physical acceptance session.
+| Engine | Exhibit Scale Factor | Reference Logical Triangles | `Detail: light` Visible Triangles | `Detail: light` Engine Draw Objects | Desktop Headless Edge (`Detail: light`) |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| **Turbofan** | `0.197152` | `1,732,128` | `477,104` | `140` | `54.4 fps` · `p95 16.8 ms` · `145` scene draws |
+| **Turbojet** | `0.205714` | `1,677,336` | `458,376` | `129` | `56.6 fps` · `p95 16.8 ms` · `134` scene draws |
+| **Turboprop** | `0.188739` | `1,709,800` | `491,704` | `236` | `47.9 fps` · `p95 16.8 ms` · `241` scene draws |
 
-Evidence: [desktop test report](../evidence/2026-11-01-webxr-desktop.json), [turbofan](screenshots/webxr-turbofan.png), [turbojet](screenshots/webxr-turbojet.png), [turboprop](screenshots/webxr-turboprop.png), [cutaway](screenshots/webxr-turbofan-cutaway.png). These images capture the actual desktop application. [Argon's asset visual review](VISUAL_REVIEW.md) remains distinct from runtime/headset acceptance.
+- **Visual Review Fixes Incorporated in Runtime:**
+  1. **Misplaced combustor liner discs hidden:** Reproducing the procedural placement confirmed radial offsets of `-0.02060005` to `+0.03260001` source units against the tapered combustor liner; those 240 decorative discs are hidden in the deadline runtime (`o.visible = false`) while preserving source data.
+  2. **True longitudinal cutaway through internal drums:** `Cutaway` applies a longitudinal clipping plane across all engine materials (`localClippingEnabled = true`), slicing internal compressor/combustor/turbine housings to expose the central `Shafts` and fuel injectors ([webxr-turbofan-cutaway.png](screenshots/webxr-turbofan-cutaway.png)) and filtering clipped surfaces out of ray picking.
+- **Preserved Asset Pipeline & Blender 4.5.15 LTS Candidate (`asset-pipeline/`, `tools/`, `assets/`):**
+  - The standalone Node turbofan GLB exporter (`turbofan.glb` + `turbofan.components.json` v0.1.0) and the passing Blender 4.5.15 LTS candidate (`AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend` with `source-free-v1` free corner normals and 3 Cycles AgX renders) remain preserved and hash-verified unchanged (`docs/evidence/2026-11-01-webxr-build.json`).
 
-## Preserved asset-production foundation
+---
 
-The separate Node turbofan exporter provides deterministic semantic IDs, a component manifest, shared geometry and a GLB. It retains 1,835 independent pieces plus 240 attached decorative markings. The prior Blender investigation established effective-emission checks and a versioned source-free normal-storage correction for 20 imported mesh datablocks. Its candidate master, strict baseline audit and diagnostic scene/views remain unchanged. See [project status](../PROJECT_STATUS.md) and [normal investigation](../BLENDER_NORMAL_INVESTIGATION.md).
+## 4. Verification Matrix: Passed Desktop Checks vs. Pending Quest Tests
 
-That Blender normal correction is not automatically applied to the procedural application. Runtime blade derivatives retain sampled source normals, constructor-generated primitive normals are tested independently, and actual desktop WebGL captures were reviewed for gross shading issues. Neither path certifies a mechanically accurate commercial engine.
+| Verification Layer | Status | Scope & Evidence |
+| :--- | :--- | :--- |
+| **WebXR runtime, transport & XR-mock unit suite** (`npm --prefix apps/webxr test`) | **PASSED (13/13 tests)** | Verifies all 3 engines against the upstream geometry fixture, finite/unit runtime normals, 7-module selection/separation/reset, GPU disposal on switch, cutaway ray filtering, hidden liner markings, recenter math, static packaging, and mocked WebXR session/error lifecycles. |
+| **Isolated headless Edge desktop WebGL suite** (`npm --prefix apps/webxr run test:browser`) | **PASSED (6/6 scenario groups)** | Verified in `Edg/156.0.4314.50` ([2026-11-01-webxr-desktop.json](../evidence/2026-11-01-webxr-desktop.json)): desktop + in-world 3D panel ray-picking across all 3 engines, repeated engine-switch resource cleanup (`activeEngineCount: 1`), local telemetry POST saving, and denied-XR error UI. |
+| **Production static build & preservation audit** (`tools/Verify-WebXRCheckpoint.mjs`) | **PASSED** | `apps/webxr/dist/` built cleanly; all 31 protected asset/Blender/evidence files verified SHA-256 unchanged ([2026-11-01-webxr-build.json](../evidence/2026-11-01-webxr-build.json)). |
+| **Turbofan GLB pipeline & Blender 4.5.15 LTS audit** (`asset-pipeline/`, `tools/`) | **PASSED (Preserved)** | 7 Node pipeline tests, 15 Python unit tests, 12 in-Blender regressions, and full `source-free-v1` candidate save/reopen audit passed. Visual review documented in [VISUAL_REVIEW.md](VISUAL_REVIEW.md). |
+| **Physical Meta Quest 3 acceptance & in-VR telemetry** | **PENDING** | **Not yet run on the completed build.** Physical VR entry/exit, dual-controller trigger selection, spatial panel legibility, recenter comfort, and >=30s per-engine in-VR frame-interval recordings (`.local/webxr-measurements/*.json`) remain pending user hardware testing. Desktop FPS and XR mocks do not substitute for physical headset results. |
 
-## Launch and remaining work
+---
 
-From `C:\Users\Sanjeev\Desktop\AEROLENS`, run `npm.cmd --prefix apps/webxr run dev`, then open `http://localhost:5173/`. For Quest, use the USB connection helper and the same localhost URL in Meta Quest Browser. Exact instructions: [Argon handoff](ARGON_HANDOFF.md) and [runtime handoff](../WEBXR_DEADLINE.md). No external publication or remote push has occurred.
+## 5. Mechanica Attribution and Specific Adaptations
 
-The next task is physical acceptance on the completed build: entry/exit, both controller rays, text and placement comfort, all three engines and controls, and >=30 seconds of in-VR measurements per engine saved locally with device/browser details. Quest performance and APK delivery remain unestablished. There is no airflow overlay, guided station player, individual-piece inventory, hand tracking or per-fastener physics in this deadline scope.
+- **Upstream Attribution:** Derived from [Mechanica](https://github.com/PouyanJay/mechanica) by **Pouyan Jahangiri (`PouyanJay`)**, pinned at commit `a1d52be81b5e9ea125df337a3b30039ff996edc8` under the MIT License. Unmodified `mechanica.LICENSE` and `three.LICENSE` are included in `third-party/`, `assets/generated/turbofan/`, and `apps/webxr/dist/` (see [third-party/NOTICE.md](../../third-party/NOTICE.md)).
+- **AeroLens Adaptations:**
+  1. Extracted renderer-independent procedural builders for `Turbofan` (`asset-pipeline/src/builders/turbofan.mjs`), `Turbojet`, and `Turboprop` (`apps/webxr/src/engines/`) with automated numeric verification against the untouched upstream fixture.
+  2. Built the standalone Three.js + WebXR studio (`apps/webxr/`) featuring three-engine switching with deterministic GPU disposal, `Detail: light` runtime geometry reduction preserving sampled airfoil normals, true longitudinal core/shaft clipping, 7-module separation/reassembly, dual controller ray-picking, an in-world `1024 × 1280` canvas control panel, and local telemetry recording.
+  3. Built the USB reverse-forwarding workflow (`tools/Connect-QuestWebXR.ps1`) for zero-cloud localhost Quest testing.
+  4. Built the headless GLB + v0.1.0 component manifest exporter and Blender 4.5.15 LTS audit/normal-correction workflow (`source-free-v1`) for downstream asset production.
 
-## Attribution
+---
 
-Engine code/derived geometry comes from [Mechanica by PouyanJay](https://github.com/PouyanJay/mechanica), pinned to `a1d52be81b5e9ea125df337a3b30039ff996edc8`, under MIT. AeroLens adds the separated asset pipeline, Blender audits and candidate workflow, and this local three-engine WebXR implementation. Unmodified Mechanica and Three.js MIT licenses are included in production output. See [third-party notices](../../third-party/NOTICE.md).
+## 6. Known Limitations and Future Development
 
-Earlier submission drafts are preserved at `.local/backups/Argon-drafts-before-WebXR-handoff-20261101.zip`.
+### Known Limitations
+1. **Pending physical Quest validation:** Physical headset entry/exit, controller rays, text legibility, comfort, and sustained 72 Hz stereo frame timing remain unverified until the physical Quest checklist is completed.
+2. **Educational & mechanical simplifications:** Engine dimensions are scaled uniformly for tabletop inspection (`<= 1.8 m`). Rotor/propeller speeds and concentric shafts are illustrative and not mechanically coupled spools. Module separation moves 7 functional groups along schematic offsets (`[-1.8..+2.2]` axial, `+1.8` casing, `-1.35` shaft) rather than spreading 1,835 individual parts or simulating fastener physics.
+3. **Excluded upstream/draft features:** No schematic airflow streaklines, guided walkthrough station player, per-piece inventory shelf, hand tracking, or native Unity/Android APK are included in this deadline build.
+4. **Deferred geometry cosmetics:** Open single-sheet section edges along the longitudinal clipping plane (no solid section caps), uncapped tube ends on fuel injectors and turboprop exhaust stubs, floating outer retaining rings when separated, sparse axial lathe profile transitions, and minor visual proximity between the bottom turboprop propeller blade / separated shaft module and the display pedestal.
+
+### Future Development
+1. **Execute Physical Quest 3 Acceptance:** Complete the 4-step on-device checklist in [WEBXR_DEADLINE.md](../WEBXR_DEADLINE.md), capturing >=30s of in-VR metrics per engine via `Record test` / `Save test`.
+2. **Cosmetic & Geometry Refinement:** Add stencil/cap rendering for cutaway cross-sections, cap open fuel-injector and exhaust tubes, project or texture combustor liner perforations, and refine axial lathe spline profiles.
+3. **Standalone Unity / OpenXR Route (`apps/AeroLens/`):** Carry the audited GLB + v0.1.0 component manifest into Unity 6.3 LTS + OpenXR with reviewed two-spool mechanical coupling, grab-and-inspect module physics, and interactive student assessments.

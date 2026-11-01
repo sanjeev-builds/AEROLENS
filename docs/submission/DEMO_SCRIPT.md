@@ -1,43 +1,82 @@
-# AeroLens three-minute deadline demonstration
+# AeroLens Three-Minute Deadline Demonstration Script
 
-Current implementation: local three-engine WebXR application, desktop verified. Physical Quest acceptance remains pending. [Exact launch, connection and controls](ARGON_HANDOFF.md). Earlier drafts describing upstream airflow, station walkthroughs and individual-piece inventory are preserved in `.local/backups/Argon-drafts-before-WebXR-handoff-20261101.zip`; those features are not in this deadline build.
+> **Verification & Scope Status (`cad8e41`):**
+> - **Desktop WebGL & Controls:** **VERIFIED** across `Turbofan`, `Turbojet`, and `Turboprop` in isolated headless Edge checks ([2026-11-01-webxr-desktop.json](../evidence/2026-11-01-webxr-desktop.json)) and 13 Node runtime/XR-mock tests.
+> - **Physical Meta Quest 3 Session:** **PENDING.** Do not present the headset segment as physically verified until the 4-step Quest checklist below is completed and actual `.local/webxr-measurements/*.json` results are recorded.
+> - **Feature Boundary:** This deadline build is a **local browser WebXR application** (not a native APK). Do **not** promise airflow streaklines, an automated station-walkthrough player, or a 1,835-piece inventory shelf; those upstream features are outside this deadline build.
 
-## Prepare
+---
 
-Run `npm.cmd --prefix apps/webxr run dev` at the repository root and open `http://localhost:5173/`. Use **Detail: light**. For the later Quest session, follow the USB helper instructions in the handoff. Complete physical acceptance before advertising the live headset segment as verified. Desktop remains a complete fallback.
+## 1. Pre-Demo Launch & Pre-Flight Checklist
 
-## 0:00-0:35 - architecture and purpose
+### Host Launch (Desktop & Headset Server)
+From a standard PowerShell terminal at `C:\Users\Sanjeev\Desktop\AEROLENS`:
 
-Start with Turbofan and Reset. Orbit gently on desktop, or view the exhibit from a comfortable position after physical VR acceptance.
+```powershell
+npm.cmd --prefix apps/webxr run dev
+```
 
-> AeroLens helps students understand propulsion as a set of connected spatial systems. This generic turbofan has a large front fan, a compressor, an annular combustor, turbine stages and an exhaust. The exhibit is scaled for inspection rather than presented as a calibrated commercial engine. We can select a module and read the same explanation on desktop or in the spatial panel.
+Open **`http://localhost:5173/`**. Confirm the footer reads `Light runtime geometry · detailed source preserved` (**`Detail: light`** button state).
 
-Select Fan, then Compressor, by clicking a visible surface or using **Next part** in VR. Point out the module highlight and explanation.
+### Headset Connection & Pre-Presentation Checklist (Pending Physical Run)
+If presenting with Meta Quest 3, connect the USB data cable, enable Developer Mode + USB debugging, and run in a second PowerShell terminal:
 
-## 0:35-1:25 - inside the core
+```powershell
+.\tools\Connect-QuestWebXR.ps1 -OpenBrowser
+```
 
-Choose **Cutaway**, then select Compressor, Combustor, Turbine and Shafts. Keep a medium overview framing. The clip slices internal housings, not just casing. Use **Next part** if direct picking is difficult.
+Verify these items before going live (mark pass/fail only from actual hardware):
+- [ ] **1. Loopback & Enter/Exit VR [PENDING]:** Open `http://localhost:5173/` in **Meta Quest Browser**, select **Enter VR**, confirm comfortable exhibit placement (~2.5 m ahead) and legible spatial panel text (~2.0 m ahead-right), then test **Exit VR** and re-entry.
+- [ ] **2. Dual-Controller Ray Selection [PENDING]:** Confirm both left and right controller trigger rays highlight and select engine modules directly on the 3D model and activate buttons on the in-world panel.
+- [ ] **3. All Controls Across All Three Engines [PENDING]:** Test `Turbofan` / `Turbojet` / `Turboprop` tabs, `Play` / `Pause`, `Cutaway` (confirming central `Shafts` visibility), `Separate` / `Reassemble`, `Next part`, `Reset`, and `Recenter` with no stale highlights or forced camera rotation.
+- [ ] **4. In-VR Telemetry Recording (>= 30s per engine) [PENDING]:** In VR, trigger **`Record test`**, exercise each engine in `Detail: light` for at least 30 seconds (orbit/head movement, cutaway, separation), then trigger **`Save test`** to write `.local/webxr-measurements/*.json`.
 
-> The longitudinal cut reveals the core and central shaft. The compressor raises air pressure, combustion adds thermal energy, and the turbine extracts work before the remaining gas leaves through the exhaust. Shafts transmit torque upstream. These explanations teach the architecture; the model's coupling and speeds are illustrative rather than a mechanically reviewed engine design.
+---
 
-Choose **Play**, show motion briefly, then **Pause**. Do not refer to an airflow overlay; none is implemented. The 240 decorative liner discs are intentionally hidden because their source placement intersects or floats above the liner.
+## 2. Three-Minute Demonstration Sequence (0:00 – 3:00)
 
-## 1:25-2:10 - modules and restoration
+The exact same button labels and component explanations appear on the **desktop UI** (left sidebar + bottom control dock) and on the **in-world 3D spatial panel** in VR.
 
-Choose **Separate**, allow the animation to finish, select a module, then choose **Reassemble**. Choose **Reset** to return to the assembled, unselected, paused exterior.
+### Segment 1 — Exterior Turbofan Architecture & Module Selection (0:00 – 0:35)
+- **Controls Used:** **`Turbofan`** tab → **`Reset`** → click the front fan blades or press **`Fan`** (sidebar) / **`Next part`** (panel), then **`Compressor`**.
+- **Visual State:** Assembled `Turbofan` (`Assembled exterior`, `Motion paused`), matching [webxr-turbofan.png](screenshots/webxr-turbofan.png).
+- **Spoken Narration (~80 words):**
+  > "AeroLens is a spatial aircraft-engine learning studio built to help students inspect how gas-turbine propulsion systems fit together in three dimensions. We're starting with our generic high-bypass turbofan architecture, scaled to a comfortable 1.8-meter workbench exhibit rather than a manufacturer-specific replica. Whether we click directly on the engine on desktop or pull the controller trigger in WebXR, selecting **Fan** and then **Compressor** highlights the assembly in teal and brings up the exact same functional explanation on the spatial panel."
 
-> Module separation opens space between the functional groups so their arrangement is easier to inspect. Reassembly restores the original positions. Reset also clears the selection, stops motion and restores the viewing setup. This deadline version separates seven modules; it does not spread every blade or fastener into an inventory.
+---
 
-## 2:10-3:00 - compare three architectures
+### Segment 2 — Longitudinal Core Cutaway & Illustrative Motion (0:35 – 1:25)
+- **Controls Used:** **`Cutaway`** → select **`Compressor`**, **`Combustor`**, **`Turbine`**, and **`Shafts`** (via direct ray/click, sidebar buttons, or **`Next part`**) → **`Play`** → **`Pause`**.
+- **Visual State:** Longitudinal cross-section slicing through both outer casings and internal core drums ([webxr-turbofan-cutaway.png](screenshots/webxr-turbofan-cutaway.png)), exposing the 9 compressor stages, combustor chamber and fuel injectors, 5 turbine stages, central concentric shafts, and rear exhaust cone. (The 240 misplaced combustor surface discs from the raw source are intentionally hidden for clean close-up inspection.)
+- **Spoken Narration (~105 words):**
+  > "When we toggle **Cutaway**, a longitudinal clipping plane slices through both the outer nacelle and the internal core housings so the entire gas path and central shaft are exposed. Stepping from **Compressor** to **Combustor**, **Turbine**, and **Shafts**, students can see how nine compressor rows feed the annular combustion chamber, and how five turbine rows extract work to drive the central shaft assembly. Toggling **Play** starts illustrative rotor motion across the stages while sliced open, and **Pause** freezes the phase for inspection. We explicitly note in the studio panel that rotor speeds and shaft couplings are illustrative for teaching rather than a mechanically coupled spool simulation."
 
-Select Turbojet, then Turboprop. Briefly play the propeller and pause. Explain the changed inlet/fan/propeller module. End with Reset.
+---
 
-> A turbojet emphasizes the core's exhaust stream. A turboprop extracts shaft power through a reduction gearbox to turn a propeller. We can compare all three using the same controls and explanations. The current delivery runs in a browser with WebXR entry and spatial controls. Desktop verification is complete; physical Quest comfort and performance must be recorded separately. A preserved, independently audited Blender candidate supports later asset production.
+### Segment 3 — Seven-Module Separation, Reassembly & Reset (1:25 – 2:10)
+- **Controls Used:** **`Separate`** (button label changes to **`Reassemble`**) → select an individual separated module (e.g., **`Combustor`** or **`Turbine`**) → **`Reassemble`** → **`Reset`**.
+- **Visual State:** The seven functional modules (`Fan`, `Compressor`, `Combustor`, `Turbine`, `Exhaust`, `Casing`, `Shafts`) animate smoothly apart along axial and vertical offsets, then return to their exact rest transforms.
+- **Spoken Narration (~80 words):**
+  > "Pressing **Separate** moves all seven functional modules apart—spreading the fan, compressor, combustor, turbine, and exhaust along the centerline while lifting the casing and lowering the shaft group so students can inspect clearances and interfaces. Every module remains individually selectable while separated. Clicking **Reassemble** smoothly animates the assemblies back together, and **Reset** clears our selection, stops motion, exits cutaway, and restores the exact rest pose."
 
-If physical Quest tests have passed before the demonstration, replace only the pending-test sentence with the exact tested device, session result and measured observation. Do not invent a performance claim.
+---
 
-## Fallback and final checks
+### Segment 4 — Multi-Engine Architecture Comparison: Turbojet & Turboprop (2:10 – 3:00)
+- **Controls Used:** **`Turbojet`** tab → select **`Inlet`** or **`Cutaway`** briefly → **`Turboprop`** tab → select **`Propeller`** → **`Play`** → **`Pause`** → **`Reset`**.
+- **Visual State:** Transitions cleanly to the single-spool axial `Turbojet` ([webxr-turbojet.png](screenshots/webxr-turbojet.png)) and then the geared `Turboprop` ([webxr-turboprop.png](screenshots/webxr-turboprop.png)), disposing the previous engine's GPU resources on each switch.
+- **Spoken Narration (~100 words):**
+  > "Because AeroLens manages one active engine at a time and releases unused GPU buffers on every switch, we can compare three propulsion architectures in the same studio. Switching to **Turbojet** removes the bypass fan and routes all intake air through the **Inlet** and core to produce direct exhaust thrust. Switching to **Turboprop** adds a power-turbine drive, reduction gearbox, and five-blade **Propeller** at the front with twin side exhaust ducts at the rear. This three-engine WebXR build is fully verified on desktop today, alongside our audited Blender 4.5 LTS turbofan candidate master, with physical Quest 3 telemetry recording ready for device sign-off."
 
-If headset entry, casting or comfort fails, continue the same controls on desktop; no alternate feature script is needed. For a no-server fallback, show `screenshots/webxr-turbofan.png`, `webxr-turbofan-cutaway.png`, `webxr-turbojet.png` and `webxr-turboprop.png`. These are actual application captures, not evidence of immersive operation. The distinct Blender renders are asset-production evidence and should retain that label.
+---
 
-Before presenting, check all three engine switches, cutaway and shaft visibility, selection/explanations, play/pause, separation/reassembly, reset and recenter. On Quest also check both triggers, panel legibility and enter/exit. Record at least 30 seconds per engine through **Record test / Save test** and attach `.local/webxr-measurements/*.json` with device/browser details. Preserve normal boundary/safety settings; no Guardian changes are required by this application.
+## 3. Fallback Sequence (If Headset Session Is Unavailable)
+
+1. **Primary Live Fallback — Desktop Browser (`http://localhost:5173/`):**
+   - Because desktop and VR share the exact same 3D scene, in-world panel, and 12 controls (`Turbofan`, `Turbojet`, `Turboprop`, `Play`/`Pause`, `Cutaway`, `Separate`/`Reassemble`, `Reset`, `Recenter`, `Next part`, `Detail: light`/`Detail: full`, `Record test`/`Save test`), execute the **exact 3-minute sequence above** using mouse orbit, scroll zoom, and click selection in desktop Edge/Chrome.
+   - Note that the sidebar button **`Desktop preview · VR unavailable`** clearly communicates when running on a non-XR desktop browser without blocking any inspection control.
+2. **Zero-Server Static Fallback — Verified Application Captures & Blender Evidence:**
+   - If a live localhost server cannot be run on the presentation display, step through the four verified desktop application screenshots in `docs/submission/screenshots/`:
+     1. [webxr-turbofan.png](screenshots/webxr-turbofan.png) (Segment 1 — Assembled Turbofan & spatial UI)
+     2. [webxr-turbofan-cutaway.png](screenshots/webxr-turbofan-cutaway.png) (Segment 2 — Longitudinal core & shaft cutaway)
+     3. [webxr-turbojet.png](screenshots/webxr-turbojet.png) & [webxr-turboprop.png](screenshots/webxr-turboprop.png) (Segment 4 — Multi-engine comparison)
+   - Supplement with the preserved Blender 4.5.15 LTS candidate renders in `assets/blender/turbofan-source-free-v002/` (`assembled.png`, `interior-casing-hidden.png`, `combustor-closeup-casing-hidden.png`), keeping them clearly labeled as offline asset-production evidence rather than live WebXR captures.
