@@ -1,6 +1,22 @@
 # AeroLens project status — 2026-11-01
 
-## Current visual and learning redesign
+## Current operating test bench - 2026-11-02 local / 2026-11-01 UTC
+
+**The shared three-engine operating demonstration is implemented and desktop verified. Physical Quest acceptance and audible sound review remain pending.** Preserved start `695ffaa`; recovery archive `.local/backups/AeroLens-before-test-bench-20261101.zip`; first connected milestone `a77d4e0`. [Current launch/controls/evidence and exact device checklist](OPERATING_BENCH.md), [equations/references/assumptions](OPERATING_MODEL.md), [Argon handoff](submission/ARGON_HANDOFF.md).
+
+Separation now measures module bounds, uses explicit axial clearances and dedicated upper/depth casing and lower/depth shaft lanes. All 21 pairs per engine pass at full separation; eight cycles per engine show no drift; nine multi-angle captures supplement the checks. IDs/internal parts/home transforms and moving selection/annotation anchors remain intact. Desktop fits the separated bounds; explicit Workspace controls position/scale only the exhibit in VR.
+
+One fixed-step renderer-independent state drives commanded-versus-actual spool response, approximate total station gas conditions, estimated air/fuel flow, separate liner-wall thermal lag, logical rotor/gear bindings, bounded schematic flow, gas-colour rings and original synthesized sound. TF HP/LP, TJ common core and TP gas-generator/power/4:1 prop roles are distinct. Test Bench adds start/stop, pause/resume, throttle, readings, flow/thermal/sound, volume, separate visual playback, idle-high-idle experiment and bounded trend/model notes. Shared desktop/spatial commands preserve inspection/tours. Exploded inspection freezes the demonstration and mutes sound; reassembly requires explicit Resume. Switching disposes old operating resources and returns Off without stale history/highlights.
+
+**Verified:** 36 Node tests, seven pipeline tests, upstream engine suite, 32-file build, all-three-engine operating browser journeys and final inspection/tour regressions pass. Startup/lag/shutdown, finite units, frame-rate equivalence, declared energy balance, wall cooling, shaft/gear ratios, common projections, effects/audio disposal, switching, freeze/resume and bounded recording are checked. The server now accepts <=1 MiB / <=300 samples; restart any older server to apply that limit. [Current verification inventory](evidence/2026-11-01-operating-bench.json). Synthetic model-clock advances, muted AudioContext checks, desktop spatial previews and mocked XR lifecycle are explicitly distinguished from actual device operation.
+
+Matched short desktop samples: Edge, 1600x1000, DPR1, light detail, cutaway, sound off; 3s warm-up + 5s actual RAF. Inspection vs operating+flow/thermal stays ~59.9 FPS /16.8ms p95 for all engines, max <=16.9ms; scene draws fan141->143, jet130->132, prop237->239. These are VSync-limited mode comparisons, not a package speedup or Quest results. [Raw intervals](evidence/2026-11-01-bench-performance.json).
+
+Runtime remains procedural geometry, separate from preserved validated GLB/Blender assets. NASA-sourced component relations use explicitly assumed maps/lags; no calibrated torque/inertia, commercial performance, CFD, thrust or consumption claims. Continuous multi-spool source drum remains static/unresolved. Cutaway caps and cosmetics remain deferred. No known blocking desktop defect remains in tested journeys; physical headset operation/readability, audible synthesis and sustained performance are unpassed gates. Nothing published or pushed.
+
+**Exact next reviewable task:** execute the [finished-build physical Quest checklist](OPERATING_BENCH.md#known-limitations-and-exact-next-reviewable-task), including sound audition, controller throttle/linked effects, frozen separation/workspace/resume and >=30s per-engine Diagnostics recording with device/browser details and physical pass/fail observations.
+
+## Preserved visual and learning redesign (`695ffaa`)
 
 **The redesigned three-engine WebXR application and all three manual tours pass desktop verification. Physical Quest acceptance remains pending.** Starting HEAD `cad8e41` was preserved; newer Argon edits were checkpointed as `8189e60` before implementation. Layout checkpoint `a72da59`; material checkpoint `05e9713`. Recovery archive and current launch/connection details: [WEBXR_REDESIGN.md](WEBXR_REDESIGN.md).
 

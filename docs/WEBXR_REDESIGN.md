@@ -1,5 +1,7 @@
 # AeroLens visual and learning redesign - 2026-11-01
 
+Historical redesign/tour handoff for `695ffaa`. The subsequent [operating test bench](OPERATING_BENCH.md) is now the current build and verification/Quest checklist. Evidence below is retained for its original milestone.
+
 This is the current UI/learning handoff. The earlier `cad8e41` screenshots and reports remain intact. **Desktop verification passes; physical Quest operation, readability, comfort and performance remain pending.** This is WebXR, not a native APK. No publication or remote push occurred.
 
 ## Recovery and launch

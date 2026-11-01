@@ -110,7 +110,7 @@ function refresh(){
   $('#component-name').textContent=content.title;$('#component-description').textContent=content.description;
   $('#selection-indicator').textContent=lesson?'Guided tour':selected?'Selected':'Explore';$('#component-relation').hidden=!content.relation;$('#component-relation').textContent=content.relation;
   $('#inspector-label').textContent=lesson?'WORKING PRINCIPLE':'COMPONENT INSIGHT';$('#start-tour').hidden=!!lesson;
-  if(inBench){$('#inspector-label').textContent='VIRTUAL TEST BENCH';$('#selection-indicator').textContent=operation.state.phase;}
+  if(inBench){$('#inspector-label').textContent='VIRTUAL TEST BENCH';$('#selection-indicator').textContent=operation.frozenReason?'Frozen':operation.state.phase;}
   $('#tour-controls').hidden=!lesson;$('#lesson-progress').hidden=!lesson;$('#lesson-count').textContent=content.progress;$('#lesson-bar').value=(lesson?.index??0)+1;
   for(const button of document.querySelectorAll('[data-action]')){
     const matching=buttons().find(b=>b.id===button.dataset.action);if(!matching)continue;
@@ -119,7 +119,7 @@ function refresh(){
   for(const button of document.querySelectorAll('[data-component]')){const active=engine?.getHighlighted().includes(button.dataset.component)??false;button.disabled=busy;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
   $('#quality-note').textContent=quality==='mobile'?'Light runtime geometry · detailed source preserved':'Reference geometry · use for comparison';
   $('#metrics').textContent=statsText;
-  $('#state-cutaway').textContent=state.cutaway?'Longitudinal cutaway':'Assembled exterior';
+  $('#state-cutaway').textContent=state.targetSeparation||state.separation>0?'Separated inspection':state.cutaway?'Longitudinal cutaway':'Assembled exterior';
   $('#state-motion').textContent=inBench?benchUi.status:state.playing?'Inspection playback (not engine RPM)':operation?.state.phase!=='Off'?'Operating demo frozen · inspection':'Motion paused';
   $('#preview-toggle').textContent=spatialPreview?'Close spatial preview':'Spatial UI preview';$('#preview-toggle').setAttribute('aria-pressed',String(spatialPreview));
 }
@@ -233,10 +233,13 @@ renderer.setAnimationLoop((time,frame)=>{
   const delta=lastTime===null?0:Math.min((time-lastTime)/1000,.1);
   if(lastTime!==null&&time-lastTime<500){samples.push(time-lastTime);if(samples.length>180)samples.shift();}lastTime=time;
   if(!immersive)orbit.update();if(frame&&needRecenter){recenter();needRecenter=false;}
+  // Finish the inspection transform for this frame before publishing its freeze
+  // condition, so reassembly and operating status cannot disagree for one frame.
+  engine?.update(delta,{playback:bench?.settings.playback??1});
   if(bench&&engine){bench.setSeparated(!!engine.snapshot().targetSeparation||engine.snapshot().separation>0);if(elapsed>5){bench.suspend();bench.command('sound',false);engineAudio.suspend();}else bench.advance(elapsed);const operation=bench.view({includeHistory:false});
     if(operation.mode==='bench')engine.applyOperating(operation.projection,operation.settings.playback);effects.update(operation);engineAudio.update(operation);
     if(time-lastBenchUi>250&&operation.mode==='bench'){lastBenchUi=time;refresh();}}
-  engine?.update(delta*(bench?.settings.playback??1));if(autoFitSeparation&&!immersive&&engine){fitDesktop({preserveDirection:true});if(engine.snapshot().separation===engine.snapshot().targetSeparation)autoFitSeparation=false;}let hover=null;
+  if(autoFitSeparation&&!immersive&&engine){fitDesktop({preserveDirection:true});if(engine.snapshot().separation===engine.snapshot().targetSeparation)autoFitSeparation=false;}let hover=null;
   $('#assembly-labels').hidden=immersive||spatialPreview||!engine||engine.snapshot().separation<.2;
   if(!$('#assembly-labels').hidden)for(const label of $('#assembly-labels').children){const point=engine.moduleAnchor(label.dataset.assembly).project(camera);label.style.left=(viewRect.left+(point.x+1)*viewRect.width/2)+'px';label.style.top=(viewRect.top+(1-point.y)*viewRect.height/2)+'px';}
   if(immersive)for(const {controller,line,cursor} of controllers){if(!controller.visible){cursor.visible=false;continue;}setControllerRay(controller);const hit=pick();line.scale.z=hit?.distance??4;cursor.visible=!!hit;if(hit)cursor.position.copy(hit.point);if(hit?.object===panel.mesh)hover=hit.uv;}

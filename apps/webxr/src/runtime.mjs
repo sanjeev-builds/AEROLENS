@@ -83,8 +83,8 @@ export function createEngine({kind='turbofan',quality='mobile'}={}) {
     moduleAnchor(id){return anchors.get(id)?.getWorldPosition(new T.Vector3());},
     snapshot:()=>({kind,quality,selected,playing,cutaway,separation,targetSeparation,phase,disposed}),
     raycast(raycaster){root.updateWorldMatrix(true,true);return raycaster.intersectObjects(picks,false).filter(hit=>!cutaway||clipPlane.distanceToPoint(hit.point)>=-1e-7);},
-    update(delta=0){if(disposed)throw new Error('Disposed engine cannot update');
-      if(playing){phase+=Math.max(0,Math.min(delta,.1));assembly.rotors.forEach((r,i)=>r.rotation.x=rotorHomes[i]+phase*(assembly.rotorDefinitions?.[i]?.illustrativeRate??(i===0?.7:1.1)));assembly.animateMechanism?.(phase);}
+    update(delta=0,{playback=1}={}){if(disposed)throw new Error('Disposed engine cannot update');
+      if(playing){phase+=Math.max(0,Math.min(delta,.1))*playback;assembly.rotors.forEach((r,i)=>r.rotation.x=rotorHomes[i]+phase*(assembly.rotorDefinitions?.[i]?.illustrativeRate??(i===0?.7:1.1)));assembly.animateMechanism?.(phase);}
       if(separation!==targetSeparation){separation+=(targetSeparation-separation)*(1-Math.exp(-Math.max(0,delta)*7));if(Math.abs(separation-targetSeparation)<1e-5)separation=targetSeparation;layout();}
       if(cutaway){root.updateWorldMatrix(true,false);clipPlane.copy(localPlane).applyMatrix4(root.matrixWorld);}},
     dispose(){if(disposed)return;disposed=true;root.removeFromParent();assembly.dispose();}};

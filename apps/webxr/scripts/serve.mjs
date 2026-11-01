@@ -5,6 +5,9 @@ import { resolve,sep,extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const publicRoot=fileURLToPath(new URL('../dist/',import.meta.url));
 export const measurementRoot=fileURLToPath(new URL('../../../.local/webxr-measurements/',import.meta.url));
+// Five minutes of bounded operating + frame telemetry exceeds the old 256 KiB
+// inspection-only limit. Keep both the byte and sample ceilings explicit.
+export const measurementByteLimit=1024*1024;
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.LICENSE':'text/plain'};
 export function startServer({port=5173,host='127.0.0.1',directory=publicRoot}={}){
   const base=resolve(directory);
@@ -14,7 +17,7 @@ export function startServer({port=5173,host='127.0.0.1',directory=publicRoot}={}
       if(url.pathname==='/api/measurements'&&req.method==='POST'){
         const origin=req.headers.origin,port=server.address().port;
         if(origin&&!['http://localhost:'+port,'http://127.0.0.1:'+port].includes(origin)){res.writeHead(403);res.end();return;}
-        let text='';for await(const chunk of req){text+=chunk;if(Buffer.byteLength(text)>262144){res.writeHead(413);res.end();return;}}
+        let text='';for await(const chunk of req){text+=chunk;if(Buffer.byteLength(text)>measurementByteLimit){res.writeHead(413);res.end();return;}}
         const report=JSON.parse(text);
         if(report.kind!=='aerolens.webxr.measurement.v1'||!Array.isArray(report.samples)||report.samples.length>300){res.writeHead(400);res.end();return;}
         const file=`${new Date().toISOString().replaceAll(':','-')}-${randomUUID().slice(0,8)}.json`;

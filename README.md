@@ -4,7 +4,7 @@ Aircraft-engine learning studio with a completed local **WebXR deadline build** 
 
 Launch from this repository: `npm.cmd --prefix apps/webxr run dev`, then open `http://localhost:5173/`. See [the application README](apps/webxr/README.md), [Quest USB connection and implemented controls](docs/WEBXR_DEADLINE.md), and [Argon's submission handoff](docs/submission/ARGON_HANDOFF.md). No installation is needed with this workspace's existing dependencies. No external deployment or remote push has occurred.
 
-Current redesigned UI, tour behaviour, measured desktop comparison and precise physical retest checklist: [visual and learning handoff](docs/WEBXR_REDESIGN.md).
+Current build adds a connected educational **Test Bench**: start/stop and lagged throttle/spools, station readings, schematic flow/thermal overlay, synthesized sound, bounded experiment/trend and bounds-separated inspection. [Current operating handoff and physical Quest checklist](docs/OPERATING_BENCH.md), [equations, primary references and assumptions](docs/OPERATING_MODEL.md). The earlier [visual and learning handoff](docs/WEBXR_REDESIGN.md) is preserved history.
 
 Read [project status](docs/PROJECT_STATUS.md), [local setup](docs/SETUP.md) and the [bounded turbofan milestone](docs/TURBOFAN_EXPORT_MILESTONE.md).
 

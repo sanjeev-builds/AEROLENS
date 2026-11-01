@@ -1,0 +1,971 @@
+{
+  "kind": "Desktop operating-bench journeys and spatial preview; not physical Quest",
+  "recordedAt": "2026-11-01T18:45:20.454Z",
+  "checks": [
+    {
+      "kind": "turbofan",
+      "status": "passed",
+      "model": {
+        "kind": "turbofan",
+        "phase": "Idle",
+        "elapsedSeconds": 112.3333333333688,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "hp": {
+            "rpm": 7200.000891919672,
+            "normalized": 0.6000000743266393,
+            "angleRad": 65142.823535194635
+          },
+          "lp": {
+            "rpm": 1400.3123671947803,
+            "normalized": 0.28006247343895607,
+            "angleRad": 16174.109113691535
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 292.41607806245463,
+            "pressurePa": 105696.08389483573
+          },
+          "compressor": {
+            "temperatureK": 499.31441370327843,
+            "pressurePa": 524252.6798180497
+          },
+          "burner": {
+            "temperatureK": 808.1490247954978,
+            "pressurePa": 520478.05958817713
+          },
+          "highTurbine": {
+            "temperatureK": 596.4417288464896,
+            "pressurePa": 151097.4681912244,
+            "workJkg": 212765.8324287532,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 583.9262381875577,
+            "pressurePa": 138858.6504742927,
+            "workJkg": 12578.068112226476,
+            "limited": false
+          }
+        },
+        "air": {
+          "coreKgS": 12.000001486532785,
+          "bypassKgS": 22.404997875116486,
+          "totalKgS": 34.404999361649274
+        },
+        "fuelKgS": 0.09012202317096117,
+        "workLimited": false,
+        "estimatedLinerWallK": 702.955756457934,
+        "fuelAirRatio": 0.007510167667237559,
+        "flowTravel": {
+          "core": 51.84150968258929,
+          "bypass": 30.89143159326589
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "tf01.fan.rotor-stage01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage02",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage03",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage04",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage05",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage06",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage07",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage08",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage09",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage01",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage02",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage03",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage04",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage05",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.fan.spinner-cone01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Fan spinner/hub"
+          },
+          {
+            "name": "tf01.fan.retaining-ring01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Fan spinner/hub"
+          },
+          {
+            "name": "tf01.compressor.housing01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring03",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring05",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring07",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring09",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring11",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring13",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring15",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring17",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring01",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring03",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring05",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring07",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring09",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.shaft.shaft-sleeve01",
+            "component": "shaft",
+            "spool": "lp",
+            "role": "Shaft"
+          },
+          {
+            "name": "tf01.shaft.shaft-sleeve02",
+            "component": "shaft",
+            "spool": "hp",
+            "role": "Shaft"
+          }
+        ],
+        "visualAngles": {
+          "hp": 204.9385743506381,
+          "lp": 49.91665670606728
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 240,
+        "thermalSegments": 192,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "lastSample": {
+          "sourceTime": 112.3333333333688,
+          "coreFlowRatio": 0.6000000743266393,
+          "bypassFlowRatio": 0.28006247343895607,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 499.31441370327843,
+            "combustion": 808.1490247954978,
+            "turbine": 596.4417288464896,
+            "exhaust": 583.9262381875577,
+            "bypass": 292.41607806245463
+          },
+          "flowVisible": true,
+          "thermalVisible": true
+        }
+      }
+    },
+    {
+      "kind": "turbojet",
+      "status": "passed",
+      "model": {
+        "kind": "turbojet",
+        "phase": "Idle",
+        "elapsedSeconds": 127.35000000004742,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "core": {
+            "rpm": 5800.00171930465,
+            "normalized": 0.5800001719304649,
+            "angleRad": 62035.62599251123
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "compressor": {
+            "temperatureK": 433.334496968421,
+            "pressurePa": 339925.25145735836
+          },
+          "burner": {
+            "temperatureK": 808.1499728575112,
+            "pressurePa": 337638.2330096637
+          },
+          "highTurbine": {
+            "temperatureK": 659.8271480694771,
+            "pressurePa": 148906.0870587087,
+            "workJkg": 149064.43891197428,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 659.8271480694771,
+            "pressurePa": 148906.0870587087,
+            "workJkg": 149064.43891197428,
+            "limited": false
+          }
+        },
+        "air": {
+          "coreKgS": 10.440003094748368,
+          "bypassKgS": 0,
+          "totalKgS": 10.440003094748368
+        },
+        "fuelKgS": 0.09515723602714737,
+        "workLimited": false,
+        "estimatedLinerWallK": 691.5364475174894,
+        "fuelAirRatio": 0.009114675078498233,
+        "flowTravel": {
+          "core": 59.242067490686814,
+          "bypass": 0
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "webxr.turbojet.fan.piece1",
+            "component": "fan",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece3",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece7",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece11",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece15",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece19",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece23",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece27",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece31",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece35",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece80",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece84",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece88",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece92",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece96",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece2",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece4",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece8",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece12",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece16",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece20",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece24",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece28",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece32",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece36",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece81",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece85",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece89",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece93",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece97",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.shaft.piece123",
+            "component": "shaft",
+            "spool": "core",
+            "role": "Shaft"
+          }
+        ],
+        "visualAngles": {
+          "core": 212.04523005215626
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 160,
+        "thermalSegments": 192,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "lastSample": {
+          "sourceTime": 127.35000000004742,
+          "coreFlowRatio": 0.5800001719304649,
+          "bypassFlowRatio": 0,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 433.334496968421,
+            "combustion": 808.1499728575112,
+            "turbine": 659.8271480694771,
+            "exhaust": 659.8271480694771,
+            "bypass": 288.15
+          },
+          "flowVisible": true,
+          "thermalVisible": true
+        }
+      }
+    },
+    {
+      "kind": "turboprop",
+      "status": "passed",
+      "model": {
+        "kind": "turboprop",
+        "phase": "Idle",
+        "elapsedSeconds": 127.48333333338086,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "gas": {
+            "rpm": 7200.00197472288,
+            "normalized": 0.60000016456024,
+            "angleRad": 76289.63401373847
+          },
+          "power": {
+            "rpm": 2560.548489193413,
+            "normalized": 0.32006856114917664,
+            "angleRad": 31611.899097186226
+          },
+          "prop": {
+            "rpm": 640.1371222983532,
+            "normalized": 0.32006856114917664,
+            "angleRad": 7902.9747742965565
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "compressor": {
+            "temperatureK": 424.91921241707615,
+            "pressurePa": 320187.12005329394
+          },
+          "burner": {
+            "temperatureK": 808.149974246855,
+            "pressurePa": 317881.7715243484
+          },
+          "highTurbine": {
+            "temperatureK": 668.4526695198762,
+            "pressurePa": 147857.66940414353,
+            "workJkg": 140395.7912506137,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 608.2458258348379,
+            "pressurePa": 101325,
+            "workJkg": 60507.87790346343,
+            "limited": true
+          }
+        },
+        "air": {
+          "coreKgS": 4.80000131648192,
+          "bypassKgS": 0,
+          "totalKgS": 4.80000131648192
+        },
+        "fuelKgS": 0.044732729232388115,
+        "workLimited": true,
+        "estimatedLinerWallK": 687.7813130623972,
+        "fuelAirRatio": 0.009319316034099386,
+        "flowTravel": {
+          "core": 60.71185966033412,
+          "bypass": 0
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "webxr.turboprop.compressor.piece106",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece108",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece112",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece116",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece120",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece124",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece128",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece132",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece136",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece140",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece185",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece189",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece193",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece197",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece201",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece107",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece109",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece113",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece117",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece121",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece125",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece129",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece133",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece137",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece141",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece186",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece190",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece194",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece198",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece202",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.shaft.piece229",
+            "component": "shaft",
+            "spool": "power",
+            "role": "Shaft"
+          },
+          {
+            "name": "webxr.turboprop.shaft.piece230",
+            "component": "shaft",
+            "spool": "gas",
+            "role": "Shaft"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece1",
+            "component": "fan",
+            "spool": "power",
+            "role": "20-tooth sun gear"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece2",
+            "component": "fan",
+            "spool": "prop",
+            "role": "Planet carrier"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece8",
+            "component": "fan",
+            "spool": "prop",
+            "role": "Propeller output"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece2",
+            "component": "fan",
+            "spool": "power",
+            "role": "Planet relative spin"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece4",
+            "component": "fan",
+            "spool": "power",
+            "role": "Planet relative spin"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece6",
+            "component": "fan",
+            "spool": "power",
+            "role": "Planet relative spin"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece81",
+            "component": "fan",
+            "spool": "prop",
+            "role": "Output spindle"
+          }
+        ],
+        "visualAngles": {
+          "gas": 260.856812851655,
+          "power": 105.05870240208303,
+          "prop": 26.264675600520757
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 160,
+        "thermalSegments": 192,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "lastSample": {
+          "sourceTime": 127.48333333338086,
+          "coreFlowRatio": 0.60000016456024,
+          "bypassFlowRatio": 0,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 424.91921241707615,
+            "combustion": 808.149974246855,
+            "turbine": 668.4526695198762,
+            "exhaust": 608.2458258348379,
+            "bypass": 288.15
+          },
+          "flowVisible": true,
+          "thermalVisible": true
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/submission/screenshots/test-bench-v1/turbofan-bench-running.png",
+    "docs/submission/screenshots/test-bench-v1/turbofan-bench-frozen.png",
+    "docs/submission/screenshots/test-bench-v1/turbofan-bench-trend.png",
+    "docs/submission/screenshots/test-bench-v1/turbojet-bench-running.png",
+    "docs/submission/screenshots/test-bench-v1/turbojet-bench-frozen.png",
+    "docs/submission/screenshots/test-bench-v1/turbojet-bench-trend.png",
+    "docs/submission/screenshots/test-bench-v1/turboprop-bench-running.png",
+    "docs/submission/screenshots/test-bench-v1/turboprop-bench-frozen.png",
+    "docs/submission/screenshots/test-bench-v1/turboprop-bench-trend.png",
+    "docs/submission/screenshots/test-bench-v1/spatial-bench-options-preview.png",
+    "docs/submission/screenshots/test-bench-v1/spatial-bench-preview.png",
+    "docs/submission/screenshots/test-bench-v1/spatial-trend-preview.png",
+    "docs/submission/screenshots/test-bench-v1/small-bench.png"
+  ],
+  "clock": "Turbofan startup uses real RAF; subsequent deterministic state tests use labelled synthetic model-clock advances",
+  "physicalQuestValidation": "pending",
+  "audioAudition": "Not performed; isolated browser is muted",
+  "errors": [],
+  "status": "passed"
+}

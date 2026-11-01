@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import { createSimulation,ENGINE_CONFIGS,MODEL,operatingProjection } from '../src/simulation.mjs';
 import { createBench } from '../src/bench.mjs';import { createEngine } from '../src/runtime.mjs';
+import { benchDisplay } from '../src/bench-display.mjs';
 const run=(s,seconds,dt=1/60)=>{for(let t=0;t<seconds-1e-8;t+=dt)s.advance(Math.min(dt,seconds-t));return s.read();};
 for(const kind of Object.keys(ENGINE_CONFIGS))test(`${kind}: bounded transient startup/idle/running/shutdown, finite SI outputs and thermal cooldown`,()=>{
   const s=createSimulation(kind);assert.equal(s.read().phase,'Off');s.throttle(-1);assert.equal(s.read().commandThrottle,0);s.throttle(2);assert.equal(s.read().commandThrottle,1);assert.throws(()=>s.throttle(NaN),/Finite/);s.throttle(0);s.start();assert.equal(s.read().phase,'Starting');
@@ -28,4 +29,9 @@ test('every actual rotor is bound to coherent engine-specific shafts and gearbox
 });
 test('bench inspection/separation/suspension freezes all model time; experiments and history are bounded',()=>{
   const b=createBench('turbofan');b.command('mode','bench');b.command('start');b.advance(25);b.setSeparated(true);const before=b.view().state;b.advance(10);assert.deepEqual(b.view().state,before);assert.match(b.view().frozenReason,/Exploded/);assert.throws(()=>b.command('pause'),/Reassemble/);b.setSeparated(false);b.command('experiment');b.advance(55);assert.equal(b.view().experiment.stage,'Complete');assert.equal(b.view().state.commandThrottle,0);b.advance(60);assert.ok(b.view().history.length<=240);b.suspend();const t=b.view().state.elapsedSeconds;b.advance(5);assert.equal(b.view().state.elapsedSeconds,t);b.command('pause');b.advance(1);assert.ok(b.view().state.elapsedSeconds>t);b.command('reset');assert.equal(b.view().state.phase,'Off');assert.equal(b.view().history.length,0);b.dispose();assert.throws(()=>b.advance(.1),/Disposed/);
+});
+test('instrument conversions and visual settings preserve the model clock and physical readings',()=>{
+  const a=createBench('turbofan'),b=createBench('turbofan');for(const c of [a,b]){c.command('mode','bench');c.command('start');c.advance(25);c.command('throttle',.7);}a.command('playback',.25);b.command('playback',2);a.advance(5);b.advance(5);assert.deepEqual(a.view().state,b.view().state);
+  const v=a.view(),display=benchDisplay(v);assert.equal(display.commandPercent,70);assert.equal(display.rows.find(r=>r.label.startsWith('Tt4')).value,Math.round(v.state.stations.burner.temperatureK-273.15));assert.equal(display.rows.find(r=>r.label.startsWith('Pt3')).value,Math.round(v.state.stations.compressor.pressurePa/1000));
+  const ea=createEngine(),eb=createEngine();try{ea.setSeparated(true);eb.setSeparated(true);ea.update(.1,{playback:.25});eb.update(.1,{playback:2});assert.equal(ea.snapshot().separation,eb.snapshot().separation);}finally{ea.dispose();eb.dispose();a.dispose();b.dispose();}
 });

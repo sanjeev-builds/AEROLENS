@@ -47,5 +47,12 @@ test('static build serves only packaged application/dependencies with XR permiss
     assert.equal((await fetch(origin+'/upstream/mechanica/package.json')).status,404);
     assert.equal((await fetch(origin+'/api/measurements',{method:'POST',headers:{Origin:'https://example.invalid','Content-Type':'application/json'},body:'{}'})).status,403);
     assert.equal((await fetch(origin+'/api/measurements',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{"kind":"invalid","samples":[]}'})).status,400);
+    // A full bounded operating recording exceeds the old inspection-only cap.
+    const sample={verificationMode:'desktop only',operating:{source:'Educational model, not measurements',rpm:7200},diagnostic:'x'.repeat(1400)};
+    const payload={kind:'aerolens.webxr.measurement.v1',samples:Array(300).fill(sample)};
+    assert.ok(JSON.stringify(payload).length>262144);
+    assert.equal((await fetch(origin+'/api/measurements',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(payload)})).status,201);
+    assert.equal((await fetch(origin+'/api/measurements',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({...payload,samples:Array(301).fill(sample)})})).status,400);
+    assert.equal((await fetch(origin+'/api/measurements',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'x'.repeat(1024*1024+1)})).status,413);
   }finally{await new Promise(resolve=>server.close(resolve));}
 });

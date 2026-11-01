@@ -9,7 +9,9 @@
     "start": "node scripts/serve.mjs",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
     "test:browser": "node tests/redesign-smoke.mjs",
-    "test:performance": "node tests/performance.mjs after"
+    "test:bench": "node tests/bench-browser.mjs",
+    "test:separation": "node tests/separation-browser.mjs",
+    "test:performance": "node tests/bench-performance.mjs"
   },
   "engines": {"node": ">=24"},
   "description": "Private local WebXR proof using the existing pinned Three.js installation; no additional install."

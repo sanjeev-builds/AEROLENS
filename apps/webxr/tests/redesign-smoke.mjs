@@ -2,11 +2,12 @@ import { browserDriver,delay,root } from './browser-driver.mjs';
 import { mkdir,writeFile,readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-const browser=await browserDriver(),output=join(root,'docs/submission/screenshots/redesign-v1');await mkdir(output,{recursive:true});
+const captureFolder='docs/submission/screenshots/test-bench-v1/inspection';
+const browser=await browserDriver(),output=join(root,captureFolder);await mkdir(output,{recursive:true});
 const stage=process.argv[2]??'final',report={stage,kind:'Isolated desktop WebGL checks and spatial preview; not physical Quest',recordedAt:new Date().toISOString(),checks:[],screenshots:[],physicalQuestValidation:'pending'};
 const snap=()=>browser.evaluate('window.AeroLens.snapshot()');
 async function action(id){await browser.evaluate(`window.AeroLens.action(${JSON.stringify(id)})`);await browser.waitFor('!window.AeroLens.snapshot().busy');}
-async function capture(name){const file='docs/submission/screenshots/redesign-v1/'+name+'.png';await browser.screenshot(join(root,file));report.screenshots.push(file);}
+async function capture(name){const file=captureFolder+'/'+name+'.png';await browser.screenshot(join(root,file));report.screenshots.push(file);}
 function framed(s){assert.ok(s.engineProjectedCorners.every(p=>Math.abs(p[0])<.98&&Math.abs(p[1])<.98&&p[2]>-1&&p[2]<1),'Engine exceeds usable viewport');}
 try{
   await browser.navigate();
@@ -55,5 +56,5 @@ try{
   }
   report.status='passed';report.errors=browser.events.filter(e=>e.method==='Runtime.exceptionThrown');assert.equal(report.errors.length,0);
 }catch(error){report.status='failed';report.error=error.stack;await capture('failure');throw error;}
-finally{await browser.close();await writeFile(join(root,'docs/evidence/2026-11-01-redesign-'+stage+'.json'),JSON.stringify(report,null,2)+'\n');}
+finally{await browser.close();await writeFile(join(root,'docs/evidence/2026-11-01-operating-inspection-'+stage+'.json'),JSON.stringify(report,null,2)+'\n');}
 console.log(JSON.stringify({stage,status:report.status,engines:report.checks.length,screenshots:report.screenshots.length,physicalQuestValidation:'pending'}));
