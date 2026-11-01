@@ -1,5 +1,6 @@
 import * as T from './three.mjs';
 import { DESIGN as d } from './design.mjs';
+import { drawTrend } from './bench-display.mjs';
 export function createPanel(onAction){
   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=1280;
   const context=canvas.getContext('2d'),texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
@@ -15,14 +16,43 @@ export function createPanel(onAction){
       context.textAlign='center';text((button.active?'✓ ':'')+button.label,x+width/2,y+50,28,button.disabled?'#80949E':d.text,600);context.textAlign='left';regions.push({...button,x,y,w:width,h});
     });
   }
-  function draw(data){const signature=JSON.stringify({...data,hover});if(signature===last)return;last=signature;regions=[];
+  function slider(id,label,value,min,max,y){text(label,56,y-14,27,d.muted);context.fillStyle=d.surface;context.fillRect(56,y,912,65);context.fillStyle=d.accent;const t=Math.min(1,Math.max(0,(value-min)/(max-min)));context.fillRect(56,y+29,912*t,6);context.fillRect(56+912*t-6,y+10,12,45);regions.push({id,x:56,y,w:912,h:65,slider:true,min,max});}
+  function draw(data){let visibleBench;
+    if(data.page==='bench')visibleBench={...data.bench,history:undefined};
+    if(data.page==='bench-options')visibleBench={settings:data.bench?.settings};
+    if(data.page==='bench-trends')visibleBench=data.bench;
+    const signature=JSON.stringify({...data,bench:visibleBench,hover});if(signature===last)return;last=signature;regions=[];
     context.fillStyle=d.bg;context.fillRect(0,0,1024,1280);context.fillStyle=d.accent;context.fillRect(0,0,6,1280);
     text('AEROLENS / PROPULSION STUDIO',56,50,24,d.accent,600);text(data.title,56,111,48,d.text,600);
     row(data,['engine:turbofan','engine:turbojet','engine:turboprop'],140);
-    if(data.page==='diagnostics'){
+    if(data.page==='bench'&&data.bench){const b=data.bench;
+      text(b.status,56,268,26,b.frozen?d.attention:d.accent,600);
+      b.rpmRows.forEach((r,i)=>text(r.label+' ~'+r.value+' RPM',56,316+i*39,31,d.text,600));
+      text(b.temperatureLine,56,465,27,d.attention);text(b.wallLine,56,509,25,d.muted);text(b.flowLine,56,550,27,d.text);text(b.pressureFuelLine,56,591,25,d.muted);
+      slider('bench:throttle','Commanded throttle: '+b.commandPercent+'%',b.commandPercent/100,0,1,647);
+      row(data,['bench:start-stop','bench:pause'],745);row(data,['bench:flow','bench:thermal','cutaway'],835);
+      row(data,['bench:inspect','bench:options','bench:trends'],925);row(data,['reset','recenter','exit'],1015);
+    }else if(data.page==='bench-options'&&data.bench){const b=data.bench;
+      text('View and synthesized sound',56,290,37,d.text,600);wrap('Visualization settings do not change simulated RPM, model time or station readings.',350,30,3,d.muted);
+      slider('bench:playback','Visual speed: '+b.settings.playback.toFixed(2)+'× (200× slower at 1×)',b.settings.playback,.25,2,520);
+      slider('bench:volume','Synthesized sound volume: '+Math.round(b.settings.volume*100)+'%',b.settings.volume,0,1,690);
+      row(data,['bench:sound','panel:back'],840);row(data,['workspace','diagnostics','about'],940);row(data,['bench:model','exit'],1040);
+    }else if(data.page==='bench-trends'&&data.bench){const b=data.bench;
+      text('Idle → higher throttle → idle',56,290,38,d.text,600);wrap(b.experiment??'Start the experiment to observe spool and thermal lag.',350,30,3,d.accent);
+      drawTrend(context,b.history,{x:56,y:460,width:912,height:290,maxRPM:b.primaryMaxRPM,maxK:b.maxGasK});
+      wrap('Spool control lag and liner thermal lag are assumed teaching approximations. The last 60 seconds are retained; advancing the visual speed does not accelerate this experiment.',810,29,4,d.muted);
+      row(data,['bench:experiment','bench:reset'],1010);row(data,['panel:back','exit'],1100);
+    }else if(data.page==='bench-model'){
+      text('Simplified educational model',56,290,37,d.text,600);wrap('Fixed 288 K / 101 kPa ambient; assumed speed, flow and load maps. Constant-property Brayton relations couple compression, fuel heat addition and turbine work.',360,31,6);
+      wrap('T3/T4/T5 are gas total temperatures. T4 is mixed burner outlet, not flame. Liner wall temperature is a separate lag estimate; dilution jets are not resolved.',660,30,6,d.muted);
+      row(data,['panel:back','exit'],1040);
+    }else if(data.page==='diagnostics'){
       text('Diagnostics',56,290,40,d.text,600);wrap(data.diagnostics??'Measuring runtime frames.',360,32,10);
       wrap('Runtime samples do not establish physical Quest acceptance.',720,30,3,d.muted);
       row(data,['record','metrics'],900);row(data,['panel:back','exit'],1010);
+    }else if(data.page==='workspace'){
+      text('Inspection workspace',56,290,40,d.text,600);wrap('Move or resize the exhibit explicitly. Your tracked viewpoint is unchanged; separated casing and shafts use their own inspection lanes.',360,32,5);
+      row(data,['workspace:left','workspace:right'],650);row(data,['workspace:up','workspace:down'],750);row(data,['workspace:near','workspace:far'],850);row(data,['workspace:smaller','workspace:larger'],950);row(data,['panel:back','recenter','exit'],1050);
     }else if(data.page==='about'){
       text('About this model',56,290,40,d.text,600);
       wrap('Generic educational architecture, illustrative motion and schematic shaft coupling. This procedural version is separate from the preserved Blender candidate.',370,32,6);
@@ -32,16 +62,16 @@ export function createPanel(onAction){
       text(data.busy?'Preparing engine…':data.content.progress,56,265,26,d.accent,600);
       wrap(data.content.title,320,38,2);wrap(data.content.description,411,32,6);
       if(data.content.relation)wrap(data.content.relation,590,27,2,d.accent);
-      row(data,data.lesson?['tour:prev','tour:next','tour:exit']:['tour:start'],700);
+      row(data,data.lesson?['tour:prev','tour:next','tour:exit']:['tour:start','bench:enter'],700);
       row(data,['play','cutaway','separate'],790);row(data,['reset','recenter','next'],880);
-      row(data,['quality','diagnostics','about'],970);row(data,['exit'],1060);
+      row(data,['quality','diagnostics','about'],970);row(data,['workspace','exit'],1060);
     }
-    wrap(data.error??'Generic model · Motion and separation are illustrative.',1190,25,2,data.error?d.attention:d.muted);
+    wrap(data.error??(data.page?.startsWith('bench')?'Educational estimates · schematic gas, not CFD · synthesized sound':'Generic model · Motion and separation are illustrative.'),1190,25,2,data.error?d.attention:d.muted);
     texture.needsUpdate=true;updates++;
   }
   function buttonAt(uv){const x=uv.x*1024,y=(1-uv.y)*1280;return regions.find(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);}
-  return {mesh,draw,get textureUpdates(){return updates;},buttonUv(id){const r=regions.find(r=>r.id===id);return r?new T.Vector2((r.x+r.w/2)/1024,1-(r.y+r.h/2)/1280):null;},
+  return {mesh,draw,get textureUpdates(){return updates;},buttonUv(id,value){const r=regions.find(r=>r.id===id),t=r?.slider&&value!==undefined?Math.max(0,Math.min(1,(value-r.min)/(r.max-r.min))):.5;return r?new T.Vector2((r.x+r.w*t)/1024,1-(r.y+r.h/2)/1280):null;},
     hover(uv){const next=uv?buttonAt(uv)?.id??null:null;if(next===hover)return false;hover=next;last='';return true;},
-    activate(uv){const b=buttonAt(uv);if(!b||b.disabled)return false;onAction(b.id);return true;},
+    activate(uv){const b=buttonAt(uv);if(!b||b.disabled)return false;if(b.slider)onAction(b.id,b.min+(b.max-b.min)*Math.max(0,Math.min(1,(uv.x*1024-b.x)/b.w)));else onAction(b.id);return true;},
     dispose(){mesh.geometry.dispose();mesh.material.dispose();texture.dispose();}};
 }

@@ -2,6 +2,8 @@ import * as T from './three.mjs';
 import { buildTurbofan } from '../../../asset-pipeline/src/builders/turbofan.mjs';
 import { buildGasEngine } from './engines/gas.mjs';
 import { styleRuntimeMaterials } from './runtime-style.mjs';
+import { moduleRestBounds,planSeparation,separationAudit } from './separation.mjs';
+import { createDriveRig } from './drive-rig.mjs';
 
 export const ENGINE_OPTIONS=[{id:'turbofan',name:'Turbofan',summary:'A large fan moves air through the core and around a bypass duct.'},
   {id:'turbojet',name:'Turbojet',summary:'The core accelerates exhaust directly to produce jet thrust.'},
@@ -57,24 +59,28 @@ export function createEngine({kind='turbofan',quality='mobile'}={}) {
   const root=assembly.root,picks=[];
   root.traverse(o=>{if(o.isMesh&&o.visible){picks.push(o);o.frustumCulled=true;}});
   const appearance=styleRuntimeMaterials(root);
+  const drive=createDriveRig(assembly,kind);
   const localPlane=new T.Plane(new T.Vector3(0,0,-1),0),clipPlane=localPlane.clone();let cutaway=false;
   const homes=new Map(Object.entries(assembly.groups).map(([id,g])=>[id,g.position.clone()]));
   const rotorHomes=assembly.rotors.map(r=>r.rotation.x);
   const homeBounds=new T.Box3().setFromObject(root),center=homeBounds.getCenter(new T.Vector3());
-  const offsets={fan:[-1.8,0,0],compressor:[-.85,0,0],combustor:[.35,0,0],turbine:[1.3,0,0],nozzle:[2.2,0,0],casing:[0,1.8,0],shaft:[0,-1.35,0]};
-  const components=assembly.components.map(c=>({...c,description:c.id==='shaft'?'Shafts transmit torque between turbine and compressor. Bearings support rotation. This generic demonstration does not show a mechanically reviewed spool coupling.':c.description}));
-  const offsetVectors=Object.fromEntries(Object.entries(offsets).map(([id,offset])=>[id,new T.Vector3(...offset)]));
+  let separationPlan=planSeparation(moduleRestBounds(root,assembly.groups,homes));
+  const anchors=new Map();for(const [id,group] of Object.entries(assembly.groups)){const anchor=new T.Object3D();anchor.name='inspection.anchor.'+id;anchor.userData.componentId=id;group.add(anchor);anchors.set(id,anchor);}
+  const components=assembly.components.map(c=>({...c,name:kind==='turbojet'&&c.id==='fan'?'Inlet & first rotor':c.name,description:c.id==='shaft'?'Shafts transmit torque between turbine and compressor. Bearings support rotation. This generic demonstration does not show a mechanically reviewed spool coupling.':c.description}));
   let phase=0,playing=false,separation=0,targetSeparation=0,disposed=false,selected=null,highlighted=[];
-  function layout(){for(const [id,g] of Object.entries(assembly.groups)){g.position.copy(homes.get(id));if(offsetVectors[id])g.position.addScaledVector(offsetVectors[id],separation);}}
+  function layout(){for(const [id,g] of Object.entries(assembly.groups))g.position.copy(homes.get(id)).addScaledVector(separationPlan.deltas[id],separation);}
   function setCutaway(value){if(cutaway===value)return;cutaway=value;for(const m of assembly.materialMap.values()){m.clippingPlanes=value?[clipPlane]:[];m.needsUpdate=true;}}
   function setHighlights(ids){if(ids.some(id=>!components.some(c=>c.id===id)))throw new Error('Unknown component');highlighted=[...new Set(ids)];selected=highlighted[0]??null;appearance.highlight(highlighted);}
   function setSelected(id){setHighlights(id===null?[]:[id]);}
-  function setPlaying(value){playing=!!value;}
-  function reset(){phase=0;playing=false;separation=targetSeparation=0;setCutaway(false);setSelected(null);layout();assembly.rotors.forEach((r,i)=>r.rotation.x=rotorHomes[i]);assembly.animateMechanism?.(0);}
+  function setPlaying(value){playing=!!value&&!separation&&!targetSeparation;}
+  function reset(){phase=0;playing=false;separation=targetSeparation=0;setCutaway(false);setSelected(null);layout();assembly.rotors.forEach((r,i)=>r.rotation.x=rotorHomes[i]);assembly.animateMechanism?.(0);drive.reset();}
   return {root,groups:assembly.groups,components,picks,reference,stats:measure(root),quality,kind,markingDiagnostics,
     buildMilliseconds:performance.now()-started,center,length:homeBounds.max.x-homeBounds.min.x,homeBounds,
     setSelected,setHighlights,getHighlighted:()=>[...highlighted],reset,setCutaway,setPlaying,
-    setSeparated(value,{immediate=false}={}){targetSeparation=value?1:0;if(immediate){separation=targetSeparation;layout();}},
+    drive,applyOperating(projection,playback){if(separation||targetSeparation)return;playing=false;drive.apply(projection,playback);},resetMotion(){drive.reset();phase=0;},clippingPlanes:()=>cutaway?[clipPlane]:[],
+    setSeparated(value,{immediate=false}={}){if(value){playing=false;if(!targetSeparation){const rest=moduleRestBounds(root,assembly.groups,homes);separationPlan=planSeparation(rest);for(const [id,anchor] of anchors){const b=rest[id],group=assembly.groups[id],point=b.getCenter(new T.Vector3());point.y=b.max.y+.12;point.add(group.position.clone().sub(homes.get(id)));root.localToWorld(point);group.worldToLocal(point);anchor.position.copy(point);}}}targetSeparation=value?1:0;if(immediate){separation=targetSeparation;layout();}},
+    separationAudit(){root.updateWorldMatrix(true,true);const measured=moduleRestBounds(root,assembly.groups,new Map(Object.entries(assembly.groups).map(([id,g])=>[id,g.position.clone()])));return separationAudit(measured,separationPlan.clearance);},
+    moduleAnchor(id){return anchors.get(id)?.getWorldPosition(new T.Vector3());},
     snapshot:()=>({kind,quality,selected,playing,cutaway,separation,targetSeparation,phase,disposed}),
     raycast(raycaster){root.updateWorldMatrix(true,true);return raycaster.intersectObjects(picks,false).filter(hit=>!cutaway||clipPlane.distanceToPoint(hit.point)>=-1e-7);},
     update(delta=0){if(disposed)throw new Error('Disposed engine cannot update');

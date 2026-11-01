@@ -7,6 +7,10 @@ import { probeXR,beginXR,endXR } from './xr-session.mjs';
 import { DESIGN,installDesign,presentation } from './design.mjs';
 import { fitPoints,meshBoundsPoints,boundsCorners } from './framing.mjs';
 import { createInspectionController } from './learning.mjs';
+import { createBench } from './bench.mjs';
+import { benchDisplay,drawTrend } from './bench-display.mjs';
+import { createOperatingEffects } from './operating-effects.mjs';
+import { createEngineAudio } from './engine-audio.mjs';
 
 installDesign(document.documentElement);
 const $=selector=>document.querySelector(selector);
@@ -19,6 +23,8 @@ let spatialPreview=parameters.get('spatialPreview')==='1',viewRect=null;
 let inspection=null,spatialPage='explore',lastSemantic='';
 let autoFitSeparation=false;
 let needsCanvasClear=true;
+let workspaceOffset=new T.Vector3(),workspaceScale=1;
+let bench=null,effects=null,engineAudio=null,lastBenchUi=0,benchPrior=null;
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;
@@ -47,7 +53,7 @@ function fitDesktop({preserveDirection=false}={}){if(immersive)return;const next
   const direction=preserveDirection?camera.position.clone().sub(orbit.target):new T.Vector3(0,.16,1);
   const fit=fitPoints(desktopPoints(),{aspect:camera.aspect,fov:camera.fov,direction});camera.position.copy(fit.position);orbit.target.copy(fit.center);camera.lookAt(fit.center);orbit.update();}
 function poseDesktop(){lab.position.set(0,0,0);lab.rotation.set(0,0,0);floorGroup.position.y=0;place();applyPresentation();fitDesktop();}
-function place(height=1.65){engineMount.position.set(-.42,height-.22,-2.5);panel.mesh.position.set(1.08,height-.12,-2.03);platform.position.set(-.42,Math.max(.15,height-1.02),-2.5);}
+function place(height=1.65){engineMount.position.set(-.42,height-.22,-2.5).add(workspaceOffset);engineMount.scale.setScalar(workspaceScale);panel.mesh.position.set(1.08,height-.12,-2.03);platform.position.set(-.42,Math.max(.15,height-1.02),-2.5);}
 function recenter(){if(!immersive){poseDesktop();return;}const head=renderer.xr.getCamera();
   const pose=recenterPose(head.getWorldPosition(new T.Vector3()),head.getWorldDirection(new T.Vector3()),{floorAvailable:!immersive||floorAvailable});
   lab.position.copy(pose.position);lab.rotation.y=pose.yaw;floorGroup.position.y=pose.position.y;place(pose.eyeHeight);
@@ -66,9 +72,9 @@ for(let index=0;index<2;index++){
   controllers.push({controller,line,cursor});
 }
 
-function buttons(){const state=engine?.snapshot()??{},lesson=inspection?.view();return [
+function buttons(){const state=engine?.snapshot()??{},lesson=inspection?.view(),operation=bench?.view({includeHistory:false}),inBench=operation?.mode==='bench',setting=operation?.settings??{},phase=operation?.state.phase??'Off',broken=!!state.targetSeparation||state.separation>0;return [
   ...ENGINE_OPTIONS.map(e=>({id:'engine:'+e.id,label:e.name,active:kind===e.id})),
-  {id:'play',label:state.playing?'Pause':'Play',active:state.playing},{id:'cutaway',label:'Cutaway',active:state.cutaway},
+  {id:'play',label:inBench?'Inspection play':state.playing?'Pause':'Play',active:state.playing,disabled:inBench||broken},{id:'cutaway',label:'Cutaway',active:state.cutaway},
   {id:'separate',label:state.targetSeparation?'Reassemble':'Separate',active:!!state.targetSeparation},
   {id:'reset',label:'Reset'},{id:'recenter',label:'Recenter'},{id:'next',label:'Next part'},
   {id:'quality',label:quality==='mobile'?'Detail: light':'Detail: full',active:quality==='reference'},
@@ -76,21 +82,35 @@ function buttons(){const state=engine?.snapshot()??{},lesson=inspection?.view();
   {id:'tour:start',label:'Start guided tour'},{id:'tour:prev',label:'Previous',disabled:!lesson||lesson.atStart},
   {id:'tour:next',label:'Next station',disabled:!lesson||lesson.atEnd},{id:'tour:exit',label:'Exit tour',disabled:!lesson},
   {id:'diagnostics',label:'Diagnostics'},{id:'about',label:'About'},{id:'panel:back',label:'Back to engine'},{id:'metrics',label:'Save metrics'}
+  ,{id:'workspace',label:'Workspace'},{id:'workspace:left',label:'Move left'},{id:'workspace:right',label:'Move right'},{id:'workspace:up',label:'Move up'},{id:'workspace:down',label:'Move down'},
+  {id:'workspace:near',label:'Move closer'},{id:'workspace:far',label:'Move farther'},{id:'workspace:smaller',label:'Smaller'},{id:'workspace:larger',label:'Larger'}
+  ,{id:'bench:enter',label:'Test bench',active:inBench},{id:'bench:inspect',label:'Inspect',active:!inBench},
+  {id:'bench:start-stop',label:phase==='Off'?'Start engine':'Stop engine',disabled:broken&&phase==='Off'},
+  {id:'bench:pause',label:operation?.paused||operation?.suspended?'Resume bench':'Pause bench',disabled:broken},
+  {id:'bench:flow',label:'Airflow',active:setting.flow},{id:'bench:thermal',label:'Gas thermal',active:setting.thermal},
+  {id:'bench:sound',label:setting.sound?'Sound on':'Sound off',active:setting.sound},
+  {id:'bench:options',label:'View / sound'},{id:'bench:trends',label:'Experiment / trend'},
+  {id:'bench:experiment',label:'Idle → high → idle',disabled:broken},{id:'bench:reset',label:'Reset experiment'},
+  {id:'bench:model',label:'Model notes'},{id:'bench:model-close',label:'Close'}
   ].map(b=>({...b,disabled:b.disabled||busy}));}
 function refresh(){
   const metadata=ENGINE_OPTIONS.find(e=>e.id===kind),state=engine?.snapshot()??{},lesson=inspection?.view();selected=inspection?.selected()??null;
+  const operation=bench?.view(),benchUi=operation?benchDisplay(operation):null,inBench=operation?.mode==='bench';
   const content={title:lesson?.title??selected?.name??'Explore the engine',description:lesson?.description??selected?.description??'Select a component on the engine or choose one below. Take a short guided tour to trace the working principle.',relation:lesson?'':selected?.relation??'',progress:lesson?`Station ${lesson.index+1} of ${lesson.count} · Working principle`:'Component insight'};
-  if(panel.mesh.visible)panel.draw({title:metadata.name,content,page:spatialPage,lesson,busy,buttons:buttons(),error:errorMessage,
+  if(panel.mesh.visible)panel.draw({title:metadata.name,content,page:spatialPage==='explore'&&inBench?'bench':spatialPage,lesson,busy,buttons:buttons(),error:errorMessage,
+    bench:inBench?benchUi:null,
     diagnostics:spatialPage==='diagnostics'?`${statsText}. ${recording?'Recording locally':lastReport?'Saved: '+lastReport.file:'Physical Quest validation pending'}.`:null});
   $('#record-status').textContent=recording?`Recording locally · ${recorded.length} samples`:lastReport?`Saved locally: ${lastReport.file}`:'Physical Quest validation pending';
   $('#metrics').textContent=statsText;
-  const semantic=JSON.stringify({kind,quality,busy,selected:content,lesson:lesson?.index,playing:state.playing,cutaway:state.cutaway,targetSeparation:state.targetSeparation,preview:spatialPreview,recording,immersive});
+  if(benchUi)renderBench(benchUi,inBench);
+  const semantic=JSON.stringify({kind,quality,busy,selected:content,lesson:lesson?.index,playing:state.playing,cutaway:state.cutaway,targetSeparation:state.targetSeparation,preview:spatialPreview,recording,immersive,mode:operation?.mode,operationStatus:benchUi?.status,settings:operation?.settings,phase:operation?.state.phase});
   if(semantic===lastSemantic)return;lastSemantic=semantic;
   $('#engine-name').textContent=metadata.name;$('#engine-summary').textContent=metadata.summary;
   $('#engine-code').textContent=`ARCHITECTURE 0${ENGINE_OPTIONS.findIndex(e=>e.id===kind)+1} / 03`;
   $('#component-name').textContent=content.title;$('#component-description').textContent=content.description;
   $('#selection-indicator').textContent=lesson?'Guided tour':selected?'Selected':'Explore';$('#component-relation').hidden=!content.relation;$('#component-relation').textContent=content.relation;
   $('#inspector-label').textContent=lesson?'WORKING PRINCIPLE':'COMPONENT INSIGHT';$('#start-tour').hidden=!!lesson;
+  if(inBench){$('#inspector-label').textContent='VIRTUAL TEST BENCH';$('#selection-indicator').textContent=operation.state.phase;}
   $('#tour-controls').hidden=!lesson;$('#lesson-progress').hidden=!lesson;$('#lesson-count').textContent=content.progress;$('#lesson-bar').value=(lesson?.index??0)+1;
   for(const button of document.querySelectorAll('[data-action]')){
     const matching=buttons().find(b=>b.id===button.dataset.action);if(!matching)continue;
@@ -100,8 +120,17 @@ function refresh(){
   $('#quality-note').textContent=quality==='mobile'?'Light runtime geometry · detailed source preserved':'Reference geometry · use for comparison';
   $('#metrics').textContent=statsText;
   $('#state-cutaway').textContent=state.cutaway?'Longitudinal cutaway':'Assembled exterior';
-  $('#state-motion').textContent=state.playing?'Illustrative motion playing':'Motion paused';
+  $('#state-motion').textContent=inBench?benchUi.status:state.playing?'Inspection playback (not engine RPM)':operation?.state.phase!=='Off'?'Operating demo frozen · inspection':'Motion paused';
   $('#preview-toggle').textContent=spatialPreview?'Close spatial preview':'Spatial UI preview';$('#preview-toggle').setAttribute('aria-pressed',String(spatialPreview));
+}
+function renderBench(ui,inBench){document.body.classList.toggle('bench-mode',inBench);$('#inspection-content').hidden=inBench;$('#bench-section').hidden=!inBench;
+  $('#bench-status').textContent=ui.status;$('#bench-status').classList.toggle('frozen',ui.frozen);const list=$('#bench-instruments');
+  if(list.children.length!==ui.rows.length)list.replaceChildren(...ui.rows.map(()=>{const row=document.createElement('div');row.className='bench-row';row.append(document.createElement('dt'),document.createElement('dd'));return row;}));
+  ui.rows.forEach((row,i)=>{list.children[i].children[0].textContent=row.label;list.children[i].children[1].textContent=`~${row.value} ${row.unit}`;});
+  for(const [id,value] of [['throttle',ui.commandPercent/100],['volume',ui.settings.volume],['playback',ui.settings.playback]]){const input=$('#bench-'+id);if(document.activeElement!==input)input.value=value;}
+  $('#bench-throttle-value').textContent=ui.commandPercent+'%';$('#bench-volume-value').textContent=Math.round(ui.settings.volume*100)+'%';$('#bench-playback-value').textContent=ui.settings.playback.toFixed(2)+'×';
+  $('#experiment-status').textContent=ui.experiment??'Run idle → higher throttle → idle to observe lag. Last 60 s shown.';$('#flow-legend').textContent=ui.legend;
+  if(inBench)drawTrend($('#bench-trend').getContext('2d'),ui.history,{maxRPM:ui.primaryMaxRPM,maxK:ui.maxGasK});
 }
 async function loadEngine(nextKind=kind,nextQuality=quality){
   if(busy)return;inspection?.abandon();inspection=null;spatialPage='explore';busy=true;kind=nextKind;quality=nextQuality;selected=null;errorMessage=null;
@@ -109,19 +138,21 @@ async function loadEngine(nextKind=kind,nextQuality=quality){
   // Timer works in immersive sessions too; window RAF may be suspended there.
   await new Promise(resolve=>setTimeout(resolve,40));
   try{
+    engineAudio?.dispose();effects?.dispose();bench?.dispose();engineAudio=effects=bench=null;benchPrior=null;
     if(engine){engine.dispose();engine=null;}
     renderer.renderLists.dispose();
-    engine=createEngine({kind,quality});inspection=createInspectionController(engine);engineMount.add(engine.root);
+    engine=createEngine({kind,quality});inspection=createInspectionController(engine);bench=createBench(kind);engineAudio=createEngineAudio();effects=createOperatingEffects(engine);engineMount.add(engine.root);
     const scale=Math.min(1.8/engine.length,1.35/(engine.homeBounds.max.y-engine.homeBounds.min.y));
     engine.root.scale.setScalar(scale);engine.root.position.copy(engine.center).multiplyScalar(-scale);
     if(!immersive)poseDesktop();
     $('#component-list').replaceChildren(...engine.components.map(component=>{const b=document.createElement('button');b.type='button';b.dataset.component=component.id;b.textContent=component.short??component.name;b.onclick=()=>select(component.id);return b;}));
+    $('#assembly-labels').replaceChildren(...engine.components.map(c=>{const label=document.createElement('span');label.textContent=c.short??c.name;label.dataset.assembly=c.id;return label;}));
     samples=[];lastTime=null;currentMetrics={};statsText=`${engine.stats.visibleTriangles.toLocaleString()} visible triangles · ${engine.stats.visibleDrawObjects} engine draws`;
   }catch(error){errorMessage=`Could not load ${kind}: ${error.message}`;showError(error);}
   finally{busy=false;loading.hidden=true;refresh();}
 }
 function showError(error){errorMessage=error.message??String(error);connection.textContent=errorMessage;window.AeroLensBoot.errors.push(errorMessage);$('#toast-message').textContent=errorMessage;$('#toast').hidden=false;}
-async function action(id){
+async function action(id,value){
   if(busy)return;
   try{
     if(id==='diagnostics'){if(immersive||spatialPreview){spatialPage='diagnostics';refresh();}else $('#diagnostics-dialog').showModal();return;}
@@ -131,12 +162,28 @@ async function action(id){
     if(id==='preview'){if(immersive)return;spatialPreview=!spatialPreview;spatialPage='explore';$('#diagnostics-dialog').close();applyPresentation();fitDesktop();refresh();return;}
     if(id==='panel:back'){spatialPage='explore';refresh();return;}
     if(id==='metrics'){$('#download-metrics').click();return;}
+    if(id.startsWith('bench:')&&bench){const cmd=id.slice(6);
+      if(cmd==='enter'){inspection.dispatch('tour:exit');benchPrior={cutaway:engine.snapshot().cutaway};engine.setPlaying(false);engine.setCutaway(true);engine.drive.invalidate();bench.command('mode','bench');spatialPage='explore';}
+      else if(cmd==='inspect'){bench.command('mode','inspect');bench.command('sound',false);engineAudio.suspend();if(benchPrior)engine.setCutaway(benchPrior.cutaway);spatialPage='explore';}
+      else if(['options','trends','model'].includes(cmd)){if(immersive||spatialPreview)spatialPage='bench-'+cmd;else if(cmd==='model')$('#model-dialog').showModal();}
+      else if(cmd==='model-close')$('#model-dialog').close();
+      else if(cmd==='start-stop')bench.command(bench.simulation().read().phase==='Off'?'start':'stop');
+      else if(cmd==='sound'){if(bench.settings.sound){bench.command('sound',false);engineAudio.mute();}else{await engineAudio.enable();bench.command('sound',true);}}
+      else {bench.command(cmd,value);if(cmd==='reset'){engine.resetMotion();effects.reset();}if(cmd==='pause'&&!bench.view({includeHistory:false}).frozenReason&&bench.settings.sound)await engineAudio.enable();}
+      refresh();return;
+    }
+    if(id==='workspace'){if(immersive||spatialPreview){spatialPage='workspace';refresh();}else $('#workspace-dialog').showModal();return;}
+    if(id==='workspace:close'){$('#workspace-dialog').close();return;}
+    if(id.startsWith('workspace:')){const axis={left:['x',-.2],right:['x',.2],up:['y',.2],down:['y',-.2],near:['z',.25],far:['z',-.25]}[id.slice(10)];if(axis)workspaceOffset[axis[0]]=T.MathUtils.clamp(workspaceOffset[axis[0]]+axis[1],-3,3);else if(id.endsWith('smaller'))workspaceScale=Math.max(.4,workspaceScale-.1);else if(id.endsWith('larger'))workspaceScale=Math.min(1.5,workspaceScale+.1);place(immersive?floorAvailable?T.MathUtils.clamp(renderer.xr.getCamera().getWorldPosition(new T.Vector3()).y,1.1,1.9):1.65:1.65);if(!immersive)fitDesktop({preserveDirection:true});refresh();return;}
     if(id.startsWith('engine:')){await loadEngine(id.slice(7),quality);return;}
     if(id==='quality'){await loadEngine(kind,quality==='mobile'?'reference':'mobile');return;}
+    if(id.startsWith('tour:')&&id!=='tour:exit'&&bench?.view({includeHistory:false}).mode==='bench'){bench.command('mode','inspect');bench.command('sound',false);engineAudio.suspend();}
+    if(id==='play'&&bench?.view({includeHistory:false}).mode==='bench')return;
     inspection?.dispatch(id);if(id.startsWith('tour:'))spatialPage='explore';
+    if(id==='separate'){bench?.setSeparated(!!engine.snapshot().targetSeparation||engine.snapshot().separation>0);if(engine.snapshot().targetSeparation){bench?.command('sound',false);engineAudio?.suspend();}}
     if(id==='separate'&&!immersive){autoFitSeparation=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){engine.setSeparated(!!engine.snapshot().targetSeparation,{immediate:true});fitDesktop({preserveDirection:true});autoFitSeparation=false;}}
-    if(id==='reset'&&engine){autoFitSeparation=false;selected=null;errorMessage=null;if(immersive)recenter();else poseDesktop();}
-    if(id==='recenter')recenter();
+    if(id==='reset'&&engine){bench.command('reset');bench.command('mode','inspect');effects.reset();engineAudio.mute();workspaceOffset.set(0,0,0);workspaceScale=1;autoFitSeparation=false;selected=null;errorMessage=null;if(immersive)recenter();else poseDesktop();}
+    if(id==='recenter'){workspaceOffset.set(0,0,0);recenter();}
     if(id==='exit')await endXR(renderer.xr);
     if(id==='record')await toggleRecording();
     refresh();
@@ -152,6 +199,7 @@ async function toggleRecording(){
   lastReport=await response.json();connection.textContent=`Test saved: ${lastReport.file}`;
 }
 for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>action(b.dataset.action);
+for(const id of ['throttle','volume','playback'])$('#bench-'+id).oninput=event=>action('bench:'+id,Number(event.target.value));
 $('#dismiss-toast').onclick=()=>{$('#toast').hidden=true;errorMessage=null;};
 $('#connection-details').onclick=()=>{const report=$('#connection-report');report.hidden=!report.hidden;report.textContent=JSON.stringify({...window.AeroLensBoot,runtime:window.AeroLens?.snapshot()},null,2);};
 $('#download-metrics').onclick=()=>{
@@ -172,16 +220,25 @@ enter.onclick=async()=>{
 };
 renderer.xr.addEventListener('sessionstart',()=>{
   immersive=true;needRecenter=true;lastTime=null;samples=[];orbit.enabled=false;camera.position.set(0,0,0);camera.rotation.set(0,0,0);enter.textContent='Exit VR';
-  $('#diagnostics-dialog').close();$('#about-dialog').close();applyPresentation();
+  $('#diagnostics-dialog').close();$('#about-dialog').close();$('#workspace-dialog').close();$('#model-dialog').close();applyPresentation();
   const session=renderer.xr.getSession();if(session.supportedFrameRates?.includes(72))session.updateTargetFrameRate(72).catch(()=>{});refresh();
 });
-renderer.xr.addEventListener('sessionend',()=>{immersive=false;needsCanvasClear=true;orbit.enabled=true;poseDesktop();enter.textContent='Enter VR';lastTime=null;samples=[];controllers.forEach(c=>c.cursor.visible=false);refresh();});
+renderer.xr.addEventListener('sessionend',()=>{bench?.suspend();bench?.command('sound',false);engineAudio?.suspend();immersive=false;needsCanvasClear=true;orbit.enabled=true;poseDesktop();enter.textContent='Enter VR';lastTime=null;samples=[];controllers.forEach(c=>c.cursor.visible=false);refresh();});
+addEventListener('visibilitychange',()=>{if(document.hidden){bench?.suspend();bench?.command('sound',false);engineAudio?.suspend();}lastTime=null;refresh();});
+addEventListener('pagehide',event=>{if(event.persisted){bench?.suspend();bench?.command('sound',false);engineAudio?.suspend();}else{engineAudio?.dispose();effects?.dispose();bench?.dispose();engine?.dispose();}});
+addEventListener('pageshow',event=>{if(event.persisted){lastTime=null;refresh();}});
 addEventListener('resize',()=>{needsCanvasClear=true;renderer.setSize(innerWidth,innerHeight);fitDesktop({preserveDirection:true});});
 renderer.setAnimationLoop((time,frame)=>{
+  const elapsed=lastTime===null?0:Math.max(0,(time-lastTime)/1000);
   const delta=lastTime===null?0:Math.min((time-lastTime)/1000,.1);
   if(lastTime!==null&&time-lastTime<500){samples.push(time-lastTime);if(samples.length>180)samples.shift();}lastTime=time;
   if(!immersive)orbit.update();if(frame&&needRecenter){recenter();needRecenter=false;}
-  engine?.update(delta);if(autoFitSeparation&&!immersive&&engine){fitDesktop({preserveDirection:true});if(engine.snapshot().separation===engine.snapshot().targetSeparation)autoFitSeparation=false;}let hover=null;
+  if(bench&&engine){bench.setSeparated(!!engine.snapshot().targetSeparation||engine.snapshot().separation>0);if(elapsed>5){bench.suspend();bench.command('sound',false);engineAudio.suspend();}else bench.advance(elapsed);const operation=bench.view({includeHistory:false});
+    if(operation.mode==='bench')engine.applyOperating(operation.projection,operation.settings.playback);effects.update(operation);engineAudio.update(operation);
+    if(time-lastBenchUi>250&&operation.mode==='bench'){lastBenchUi=time;refresh();}}
+  engine?.update(delta*(bench?.settings.playback??1));if(autoFitSeparation&&!immersive&&engine){fitDesktop({preserveDirection:true});if(engine.snapshot().separation===engine.snapshot().targetSeparation)autoFitSeparation=false;}let hover=null;
+  $('#assembly-labels').hidden=immersive||spatialPreview||!engine||engine.snapshot().separation<.2;
+  if(!$('#assembly-labels').hidden)for(const label of $('#assembly-labels').children){const point=engine.moduleAnchor(label.dataset.assembly).project(camera);label.style.left=(viewRect.left+(point.x+1)*viewRect.width/2)+'px';label.style.top=(viewRect.top+(1-point.y)*viewRect.height/2)+'px';}
   if(immersive)for(const {controller,line,cursor} of controllers){if(!controller.visible){cursor.visible=false;continue;}setControllerRay(controller);const hit=pick();line.scale.z=hit?.distance??4;cursor.visible=!!hit;if(hit)cursor.position.copy(hit.point);if(hit?.object===panel.mesh)hover=hit.uv;}
   if(panel.hover(hover))refresh();renderer.info.reset();const started=performance.now();
   renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);
@@ -193,6 +250,7 @@ renderer.setAnimationLoop((time,frame)=>{
       geometry:engine.stats,referenceGeometry:engine.reference,buildMs:engine.buildMilliseconds,engineScale:engine.root.scale.x,
       sessionFrameRate:renderer.xr.getSession()?.frameRate??null,xrInputSources:renderer.xr.getSession()?.inputSources.length??0,
       sampleCount:samples.length,state:engine.snapshot(),memory:renderer.info.memory};
+    if(bench){const v=bench.view({includeHistory:false}),s=v.state;currentMetrics.operating={source:'Educational model, not engine measurements',phase:s.phase,commandThrottle:s.commandThrottle,spoolRPM:v.projection.rpm,gasTt3K:s.stations.compressor.temperatureK,gasTt4K:s.stations.burner.temperatureK,gasTt5K:s.stations.exhaust.temperatureK,estimatedWallK:s.estimatedLinerWallK,Pt3Pa:s.stations.compressor.pressurePa,air:s.air,fuelKgS:s.fuelKgS,frozen:v.frozenReason};}
     if(recording&&recorded.length<300)recorded.push(structuredClone({...currentMetrics,elapsedSeconds:(Date.now()-Date.parse(recordStarted))/1000}));
     statsText=`${immersive?'XR':'Desktop'} ${currentMetrics.fps.toFixed(0)} fps · p95 ${currentMetrics.p95FrameIntervalMs.toFixed(1)} ms · ${currentMetrics.drawCalls} draws`;refresh();
   }
@@ -206,16 +264,20 @@ await loadEngine(initial,parameters.get('quality')==='reference'?'reference':'mo
 if(parameters.get('cutaway')==='1')await action('cutaway');
 // Dedicated application test API, scoped to this local implementation.
 window.AeroLens={snapshot:()=>({...currentMetrics,capabilities,state:engine?.snapshot()??null,selected:selected?.id??null,busy,recording,lastReport,
+  bench:bench?.view(),drive:engine?{membership:engine.drive.summary,visualAngles:engine.drive.visualAngles(),slowdown:engine.drive.slowdown}:null,effects:effects?.diagnostics(),audio:engineAudio?.status(),
   lesson:inspection?.view()??null,highlighted:engine?.getHighlighted()??[],spatialPage,panelTextureUpdates:panel.textureUpdates,
   activeEngineCount:engineMount.children.length,rendererGeometries:renderer.info.memory.geometries,error:errorMessage,
   labPosition:lab.position.toArray(),labYaw:lab.rotation.y,
   presentation:presentation({immersive,preview:spatialPreview}),viewport:viewRect?{left:viewRect.left,top:viewRect.top,width:viewRect.width,height:viewRect.height}:null,
   cameraPosition:camera.position.toArray(),orbitTarget:orbit.target.toArray(),
+  separationAudit:engine?.snapshot().separation===1?engine.separationAudit():null,workspaceOffset:workspaceOffset.toArray(),workspaceScale,
   engineProjectedCorners:engine?boundsCorners(new T.Box3().setFromPoints(meshBoundsPoints(engine.root).map(p=>p.project(camera)))).map(p=>p.toArray()):[],
   panelProjectedCorners:[[-.5,-.625],[.5,.625]].map(([x,y])=>panel.mesh.localToWorld(new T.Vector3(x,y,0)).project(camera).toArray())}),
   selectComponent:select,action,ready:true,
+  testAdvanceOperating(seconds){if(immersive)throw new Error('Synthetic clock is desktop-test-only');if(!bench)throw new Error('No test bench');bench.advance(seconds);const view=bench.view({includeHistory:false});engine.applyOperating(view.projection,view.settings.playback);effects.update(view);engineAudio.update(view);lastTime=null;refresh();return {classification:'Synthetic simulation clock advance; not performance or hardware evidence',modelSeconds:view.state.elapsedSeconds};},
+  testSetView(direction){if(immersive)throw new Error('Desktop view only');const fit=fitPoints(desktopPoints(),{aspect:camera.aspect,fov:camera.fov,direction:new T.Vector3(...direction)});camera.position.copy(fit.position);orbit.target.copy(fit.center);camera.lookAt(fit.center);orbit.update();},
   testPresentationLifecycle(){const preview=spatialPreview;spatialPreview=false;immersive=true;applyPresentation();refresh();const entered={panel:panel.mesh.visible,desktop:getComputedStyle($('#workspace')).display};immersive=false;applyPresentation();refresh();const exited={panel:panel.mesh.visible,desktop:getComputedStyle($('#workspace')).display};spatialPreview=preview;applyPresentation();fitDesktop();refresh();return {classification:'Presentation-state simulation only; no XR session',entered,exited};},
-  testPanelControl(id){if(!panel.mesh.visible)return false;const uv=panel.buttonUv(id);if(!uv)return false;
+  testPanelControl(id,value){if(!panel.mesh.visible)return false;const uv=panel.buttonUv(id,value);if(!uv)return false;
     const target=panel.mesh.localToWorld(new T.Vector3(uv.x-.5,(uv.y-.5)*1.25,0));const origin=camera.getWorldPosition(new T.Vector3());
     raycaster.set(origin,target.sub(origin).normalize());raycaster.far=7;const hit=pick();if(hit?.object!==panel.mesh)return false;activateHit(hit);return true;}
 };

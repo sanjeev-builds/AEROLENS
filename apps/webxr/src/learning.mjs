@@ -10,7 +10,7 @@ export const TOURS={
     station('exhaust','Exhaust and thrust',['nozzle'],['The core nozzle directs the remaining gas rearward to contribute thrust.','Bypass air also contributes, although separate flow quantities are not calculated.'])
   ],
   turbojet:[
-    station('inlet','Guiding air into the core',['fan'],['The inlet guides incoming air toward the compressor.','This model has inlet guide vanes rather than a separate bypass fan.'],false),
+    station('inlet','Guiding air into the core',['fan'],['The inlet guides incoming air toward the compressor.','The front rotor row belongs to the core shaft; there is no separate bypass fan.'],false),
     station('compression','Compressing core air',['compressor'],['Compressor blades transfer work to the air while vanes guide it between rows.','This prepares pressurized air for the combustor.']),
     station('combustion','Adding thermal energy',['combustor'],['Fuel and compressed air burn continuously in the annular chamber.','The resulting hot gas flows toward the turbine; combustion itself is not simulated.']),
     station('turbine-drive','Keeping the compressor turning',['turbine','shaft'],['The turbine extracts part of the hot gas energy to drive the compressor through a shaft.','The visible shafts show the power path schematically rather than verified mechanical coupling.']),
@@ -34,7 +34,7 @@ export function componentCopy(kind,id){
     shaft:{description:'Shafts transmit torque and bearings support rotation. The visible arrangement is schematic rather than mechanically reviewed spool coupling.',relation:'Carries turbine work toward upstream rotating assemblies.'},
     fan:{description:'The fan moves air through the core and around it through the bypass duct. Both air paths contribute to propulsion.',relation:'The fan is turbine-driven in principle; this model’s coupling is illustrative.'}
   };
-  if(kind==='turbojet'&&id==='fan')return {description:'The inlet and guide vanes direct air into the core. There is no separate bypass fan in this turbojet.',relation:'Incoming air passes next to the compressor.'};
+  if(kind==='turbojet'&&id==='fan')return {description:'The inlet directs air into the first core rotor. That front rotor row belongs to the compressor shaft, not a bypass fan.',relation:'Incoming air passes next through the remaining compressor rows.'};
   if(kind==='turboprop'&&id==='fan')return {description:'A propeller accelerates surrounding air to provide propulsion. The same selectable module contains the visible reduction gearing.',relation:'Receives turbine shaft power through an illustrative reduction drive.'};
   if(kind==='turboprop'&&id==='turbine')return {description:'Turbine work sustains compression and supplies the propeller drive. Gas-generator and power-turbine roles share one selectable turbine module.',relation:'Separate spool coupling and power division are not mechanically validated.'};
   if(kind==='turboprop'&&id==='nozzle')return {description:'The exhaust duct guides gas away after turbine work is extracted. This architecture emphasizes shaft power delivered to the propeller.',relation:'Completes the gas path downstream of the turbine.'};

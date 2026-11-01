@@ -1,0 +1,331 @@
+{
+  "kind": "Desktop operating-bench journeys and spatial preview; not physical Quest",
+  "recordedAt": "2026-11-01T18:06:55.132Z",
+  "checks": [
+    {
+      "kind": "turbofan",
+      "status": "passed",
+      "model": {
+        "kind": "turbofan",
+        "phase": "Idle",
+        "elapsedSeconds": 111.95000000003516,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "hp": {
+            "rpm": 7200.0009694311,
+            "normalized": 0.600000080785925,
+            "angleRad": 65061.16480914945
+          },
+          "lp": {
+            "rpm": 1400.3301722739452,
+            "normalized": 0.28006603445478906,
+            "angleRad": 16161.91958445907
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 292.41618493328986,
+            "pressurePa": 105696.19505287644
+          },
+          "compressor": {
+            "temperatureK": 499.3145989579444,
+            "pressurePa": 524253.2401739713
+          },
+          "burner": {
+            "temperatureK": 808.1489687795562,
+            "pressurePa": 520478.61582826386
+          },
+          "highTurbine": {
+            "temperatureK": 596.4415913898213,
+            "pressurePa": 151097.5279022645,
+            "workJkg": 212765.91427668356,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 583.9256835824888,
+            "pressurePa": 138858.30691653103,
+            "workJkg": 12578.48734636915,
+            "limited": false
+          }
+        },
+        "air": {
+          "coreKgS": 12.000001615718501,
+          "bypassKgS": 22.405282756383123,
+          "totalKgS": 34.405284372101626
+        },
+        "fuelKgS": 0.09012195361245068,
+        "workLimited": false,
+        "estimatedLinerWallK": 703.2982471657285,
+        "fuelAirRatio": 0.007510161789845277,
+        "flowTravel": {
+          "core": 51.77652773309613,
+          "bypass": 30.868151319323918
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "tf01.fan.rotor-stage01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage02",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage03",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage04",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage05",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage06",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage07",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage08",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage09",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage01",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage02",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage03",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage04",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage05",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.fan.spinner-cone01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Fan spinner/hub"
+          },
+          {
+            "name": "tf01.fan.retaining-ring01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Fan spinner/hub"
+          },
+          {
+            "name": "tf01.compressor.housing01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring03",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring05",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring07",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring09",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring11",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring13",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring15",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring17",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring01",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring03",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring05",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring07",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring09",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.shaft.shaft-sleeve01",
+            "component": "shaft",
+            "spool": "lp",
+            "role": "Shaft"
+          },
+          {
+            "name": "tf01.shaft.shaft-sleeve02",
+            "component": "shaft",
+            "spool": "hp",
+            "role": "Shaft"
+          }
+        ],
+        "visualAngles": {
+          "hp": 204.8913196045592,
+          "lp": 49.93230523812058
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 240,
+        "thermalSegments": 192,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "lastSample": {
+          "sourceTime": 111.95000000003516,
+          "coreFlowRatio": 0.600000080785925,
+          "bypassFlowRatio": 0.28006603445478906,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 499.3145989579444,
+            "combustion": 808.1489687795562,
+            "turbine": 596.4415913898213,
+            "exhaust": 583.9256835824888,
+            "bypass": 292.41618493328986
+          },
+          "flowVisible": true,
+          "thermalVisible": true
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/submission/screenshots/test-bench-v1/turbofan-bench-running.png",
+    "docs/submission/screenshots/test-bench-v1/turbofan-bench-frozen.png",
+    "docs/submission/screenshots/test-bench-v1/turbofan-bench-trend.png",
+    "docs/submission/screenshots/test-bench-v1/spatial-bench-options-preview.png",
+    "docs/submission/screenshots/test-bench-v1/spatial-bench-preview.png",
+    "docs/submission/screenshots/test-bench-v1/spatial-trend-preview.png",
+    "docs/submission/screenshots/test-bench-v1/small-bench.png"
+  ],
+  "clock": "Turbofan startup uses real RAF; subsequent deterministic state tests use labelled synthetic model-clock advances",
+  "physicalQuestValidation": "pending",
+  "audioAudition": "Not performed; isolated browser is muted",
+  "errors": [],
+  "status": "passed"
+}
