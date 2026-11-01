@@ -1,0 +1,1653 @@
+{
+  "kind": "Desktop operating-bench journeys and spatial preview; not physical Quest",
+  "recordedAt": "2026-11-01T19:50:19.202Z",
+  "checks": [
+    {
+      "kind": "turbofan",
+      "status": "passed",
+      "model": {
+        "kind": "turbofan",
+        "phase": "Idle",
+        "elapsedSeconds": 113.76666666670327,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "hp": {
+            "rpm": 7200.000891919799,
+            "normalized": 0.6000000743266499,
+            "angleRad": 66802.9988735322
+          },
+          "lp": {
+            "rpm": 1400.312367829451,
+            "normalized": 0.2800624735658902,
+            "angleRad": 16804.180883915735
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 292.41607806626416,
+            "pressurePa": 105696.08389879798
+          },
+          "compressor": {
+            "temperatureK": 499.31441370978786,
+            "pressurePa": 524252.6798377173
+          },
+          "burner": {
+            "temperatureK": 808.1490247935419,
+            "pressurePa": 520478.059607703
+          },
+          "highTurbine": {
+            "temperatureK": 596.4417288417278,
+            "pressurePa": 151097.46819337938,
+            "workJkg": 212765.83243157322,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 583.9262381679234,
+            "pressurePa": 138858.65046207063,
+            "workJkg": 12578.068127173348,
+            "limited": false
+          }
+        },
+        "air": {
+          "coreKgS": 12.000001486532998,
+          "bypassKgS": 22.404997885271214,
+          "totalKgS": 34.40499937180421
+        },
+        "fuelKgS": 0.0901220231684882,
+        "workLimited": false,
+        "estimatedLinerWallK": 704.5259177206522,
+        "fuelAirRatio": 0.007510167667031346,
+        "flowTravel": {
+          "core": 53.162635293986085,
+          "bypass": 32.094780025000574
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "tf01.fan.rotor-stage01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage02",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage03",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage04",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage05",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage06",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage07",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage08",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.compressor.rotor-stage09",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage01",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage02",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage03",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage04",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.turbine.rotor-stage05",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor row"
+          },
+          {
+            "name": "tf01.fan.spinner-cone01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Fan spinner/hub"
+          },
+          {
+            "name": "tf01.fan.retaining-ring01",
+            "component": "fan",
+            "spool": "lp",
+            "role": "Fan spinner/hub"
+          },
+          {
+            "name": "tf01.compressor.housing01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring01",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring03",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring05",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring07",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring09",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring11",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring13",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring15",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.compressor.retaining-ring17",
+            "component": "compressor",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring01",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring03",
+            "component": "turbine",
+            "spool": "hp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring05",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring07",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.turbine.retaining-ring09",
+            "component": "turbine",
+            "spool": "lp",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "tf01.shaft.shaft-sleeve01",
+            "component": "shaft",
+            "spool": "lp",
+            "role": "Shaft"
+          },
+          {
+            "name": "tf01.shaft.shaft-sleeve02",
+            "component": "shaft",
+            "spool": "hp",
+            "role": "Shaft"
+          }
+        ],
+        "visualAngles": {
+          "hp": 212.2729423055779,
+          "lp": 52.63800806639933
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 96,
+        "arrowTriangles": 288,
+        "thermalTriangles": 384,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "sourceMaterialsMutated": false,
+        "visualScaling": {
+          "coreCount": 64,
+          "bypassCount": 32,
+          "lengthFraction": 0.038,
+          "width": 0.045,
+          "cyclesPerFlowSecond": 0.08,
+          "coreColor": [
+            0.22,
+            1,
+            0.78
+          ],
+          "bypassColor": [
+            0.35,
+            0.62,
+            1
+          ]
+        },
+        "lastSample": {
+          "sourceTime": 113.76666666670327,
+          "coreFlowRatio": 0.6000000743266499,
+          "bypassFlowRatio": 0.2800624735658902,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 499.31441370978786,
+            "combustion": 808.1490247935419,
+            "turbine": 596.4417288417278,
+            "exhaust": 583.9262381679234,
+            "bypass": 292.41607806626416
+          },
+          "flowVisible": true,
+          "thermalVisible": true,
+          "cutPlaneSchematic": true,
+          "travel": {
+            "core": 2.702992789387385,
+            "bypass": 1.6086764700124483
+          }
+        }
+      }
+    },
+    {
+      "kind": "turbojet",
+      "status": "passed",
+      "model": {
+        "kind": "turbojet",
+        "phase": "Idle",
+        "elapsedSeconds": 128.9666666667137,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "core": {
+            "rpm": 5800.001772202755,
+            "normalized": 0.5800001772202755,
+            "angleRad": 63401.61785459563
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "compressor": {
+            "temperatureK": 433.3344987850101,
+            "pressurePa": 339925.25580959895
+          },
+          "burner": {
+            "temperatureK": 808.149972022414,
+            "pressurePa": 337638.23729090556
+          },
+          "highTurbine": {
+            "temperatureK": 659.8271453690179,
+            "pressurePa": 148906.08707767804,
+            "workJkg": 149064.440786663,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 659.8271453690179,
+            "pressurePa": 148906.08707767804,
+            "workJkg": 149064.440786663,
+            "limited": false
+          }
+        },
+        "air": {
+          "coreKgS": 10.44000318996496,
+          "bypassKgS": 0,
+          "totalKgS": 10.44000318996496
+        },
+        "fuelKgS": 0.09515723621987959,
+        "workLimited": false,
+        "estimatedLinerWallK": 692.875981193967,
+        "fuelAirRatio": 0.009114675013830046,
+        "flowTravel": {
+          "core": 60.54649364158925,
+          "bypass": 0
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "webxr.turbojet.fan.piece1",
+            "component": "fan",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece3",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece7",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece11",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece15",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece19",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece23",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece27",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece31",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece35",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece80",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece84",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece88",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece92",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece96",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece2",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece4",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece8",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece12",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece16",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece20",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece24",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece28",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece32",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.compressor.piece36",
+            "component": "compressor",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece81",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece85",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece89",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece93",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.turbine.piece97",
+            "component": "turbine",
+            "spool": "core",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turbojet.shaft.piece123",
+            "component": "shaft",
+            "spool": "core",
+            "role": "Shaft"
+          }
+        ],
+        "visualAngles": {
+          "core": 218.1595774087478
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 64,
+        "arrowTriangles": 192,
+        "thermalTriangles": 384,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "sourceMaterialsMutated": false,
+        "visualScaling": {
+          "coreCount": 64,
+          "bypassCount": 32,
+          "lengthFraction": 0.038,
+          "width": 0.045,
+          "cyclesPerFlowSecond": 0.08,
+          "coreColor": [
+            0.22,
+            1,
+            0.78
+          ],
+          "bypassColor": [
+            0.35,
+            0.62,
+            1
+          ]
+        },
+        "lastSample": {
+          "sourceTime": 128.9666666667137,
+          "coreFlowRatio": 0.5800001772202755,
+          "bypassFlowRatio": 0,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 433.3344987850101,
+            "combustion": 808.149972022414,
+            "turbine": 659.8271453690179,
+            "exhaust": 659.8271453690179,
+            "bypass": 288.15
+          },
+          "flowVisible": true,
+          "thermalVisible": true,
+          "cutPlaneSchematic": true,
+          "travel": {
+            "core": 3.3334780224799228,
+            "bypass": 0
+          }
+        }
+      }
+    },
+    {
+      "kind": "turboprop",
+      "status": "passed",
+      "model": {
+        "kind": "turboprop",
+        "phase": "Idle",
+        "elapsedSeconds": 129.000000000047,
+        "commandThrottle": 0,
+        "ignited": true,
+        "spools": {
+          "gas": {
+            "rpm": 7200.001959112745,
+            "normalized": 0.6000001632593954,
+            "angleRad": 77993.97262479736
+          },
+          "power": {
+            "rpm": 2560.5454634428324,
+            "normalized": 0.32006818293035405,
+            "angleRad": 32653.155208710272
+          },
+          "prop": {
+            "rpm": 640.1363658607081,
+            "normalized": 0.32006818293035405,
+            "angleRad": 8163.288802177568
+          }
+        },
+        "stations": {
+          "inlet": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "fan": {
+            "temperatureK": 288.15,
+            "pressurePa": 101325
+          },
+          "compressor": {
+            "temperatureK": 424.91921200367153,
+            "pressurePa": 320187.11910427554
+          },
+          "burner": {
+            "temperatureK": 808.1499744504326,
+            "pressurePa": 317881.77059215924
+          },
+          "highTurbine": {
+            "temperatureK": 668.452670147792,
+            "pressurePa": 147857.66938667916,
+            "workJkg": 140395.7908241538,
+            "limited": false
+          },
+          "exhaust": {
+            "temperatureK": 608.2458264240177,
+            "pressurePa": 101325,
+            "workJkg": 60507.877942393156,
+            "limited": true
+          }
+        },
+        "air": {
+          "coreKgS": 4.800001306075163,
+          "bypassKgS": 0,
+          "totalKgS": 4.800001306075163
+        },
+        "fuelKgS": 0.04473272920764317,
+        "workLimited": true,
+        "estimatedLinerWallK": 688.789742819402,
+        "fuelAirRatio": 0.009319316049149155,
+        "flowTravel": {
+          "core": 62.06812928600857,
+          "bypass": 0
+        },
+        "units": {
+          "rpm": "rev/min",
+          "angleRad": "rad",
+          "temperatureK": "K",
+          "pressurePa": "Pa absolute total",
+          "air": "kg/s estimate",
+          "fuelKgS": "kg/s estimate",
+          "elapsedSeconds": "s"
+        },
+        "model": "educational-lag-brayton-v1",
+        "limitations": "Not calibrated; assumed speed/flow maps and load. Total station gas conditions, not flame or certified EGT."
+      },
+      "drive": {
+        "membership": [
+          {
+            "name": "webxr.turboprop.compressor.piece106",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece108",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece112",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece116",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece120",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece124",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece128",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece132",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece136",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece140",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece185",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece189",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece193",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece197",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece201",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor row"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece107",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Compressor drum"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece109",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece113",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece117",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece121",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece125",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece129",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece133",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece137",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.compressor.piece141",
+            "component": "compressor",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece186",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece190",
+            "component": "turbine",
+            "spool": "gas",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece194",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece198",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.turbine.piece202",
+            "component": "turbine",
+            "spool": "power",
+            "role": "Rotor hub ring"
+          },
+          {
+            "name": "webxr.turboprop.shaft.piece229",
+            "component": "shaft",
+            "spool": "power",
+            "role": "Shaft"
+          },
+          {
+            "name": "webxr.turboprop.shaft.piece230",
+            "component": "shaft",
+            "spool": "gas",
+            "role": "Shaft"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece1",
+            "component": "fan",
+            "spool": "power",
+            "role": "20-tooth sun gear"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece2",
+            "component": "fan",
+            "spool": "prop",
+            "role": "Planet carrier"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece8",
+            "component": "fan",
+            "spool": "prop",
+            "role": "Propeller output"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece2",
+            "component": "fan",
+            "spool": "power",
+            "role": "Planet relative spin"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece4",
+            "component": "fan",
+            "spool": "power",
+            "role": "Planet relative spin"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece6",
+            "component": "fan",
+            "spool": "power",
+            "role": "Planet relative spin"
+          },
+          {
+            "name": "webxr.turboprop.fan.piece81",
+            "component": "fan",
+            "spool": "prop",
+            "role": "Output spindle"
+          }
+        ],
+        "visualAngles": {
+          "gas": 268.3631099507001,
+          "power": 109.54497670706417,
+          "prop": 27.38624417676604
+        },
+        "slowdown": 0.005
+      },
+      "effects": {
+        "streakCapacity": 64,
+        "arrowTriangles": 192,
+        "thermalTriangles": 384,
+        "source": "shared simulation flow integrals / station gas temperatures",
+        "wallTintApplied": false,
+        "sourceMaterialsMutated": false,
+        "visualScaling": {
+          "coreCount": 64,
+          "bypassCount": 32,
+          "lengthFraction": 0.038,
+          "width": 0.045,
+          "cyclesPerFlowSecond": 0.08,
+          "coreColor": [
+            0.22,
+            1,
+            0.78
+          ],
+          "bypassColor": [
+            0.35,
+            0.62,
+            1
+          ]
+        },
+        "lastSample": {
+          "sourceTime": 129.000000000047,
+          "coreFlowRatio": 0.6000001632593954,
+          "bypassFlowRatio": 0,
+          "gasK": {
+            "intake": 288.15,
+            "compression": 424.91921200367153,
+            "combustion": 808.1499744504326,
+            "turbine": 668.452670147792,
+            "exhaust": 608.2458264240177,
+            "bypass": 288.15
+          },
+          "flowVisible": true,
+          "thermalVisible": true,
+          "cutPlaneSchematic": true,
+          "travel": {
+            "core": 3.4171549364204497,
+            "bypass": 0
+          }
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-running.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-thermal-only.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-effects-off.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-frozen.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-resumed.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-trend.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-running.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-thermal-only.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-effects-off.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-frozen.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-resumed.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-trend.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-running.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-thermal-only.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-effects-off.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-frozen.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-resumed.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-trend.png",
+    "docs/submission/screenshots/bench-presentation-v2/spatial-stations-preview.png",
+    "docs/submission/screenshots/bench-presentation-v2/spatial-bench-options-preview.png",
+    "docs/submission/screenshots/bench-presentation-v2/spatial-bench-preview.png",
+    "docs/submission/screenshots/bench-presentation-v2/spatial-trend-preview.png",
+    "docs/submission/screenshots/bench-presentation-v2/small-bench.png"
+  ],
+  "clock": "Turbofan startup uses real RAF; subsequent deterministic state tests use labelled synthetic model-clock advances",
+  "physicalQuestValidation": "pending",
+  "audioAudition": "Not performed; isolated browser is muted",
+  "captureStates": [
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-running.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 20.616666666666138,
+      "effects": {
+        "sourceTime": 20.616666666666138,
+        "coreFlowRatio": 0.8982345514018274,
+        "bypassFlowRatio": 0.7727294275276101,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 675.927401686057,
+          "combustion": 1291.7753866200208,
+          "turbine": 928.1349309991408,
+          "exhaust": 794.1811886627586,
+          "bypass": 317.850774568254
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.0738940062092586,
+          "bypass": 0.5811263251807296
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-thermal-only.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 21.333333333332764,
+      "effects": {
+        "sourceTime": 21.333333333332764,
+        "coreFlowRatio": 0.8987662337436788,
+        "bypassFlowRatio": 0.7822119810215928,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 677.5650496073221,
+          "combustion": 1291.3261059060405,
+          "turbine": 926.6776402476628,
+          "exhaust": 788.4868207169983,
+          "bypass": 318.5140585811977
+        },
+        "flowVisible": false,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.1254091141389346,
+          "bypass": 0.6257141993367328
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-effects-off.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 21.533333333332752,
+      "effects": {
+        "sourceTime": 21.533333333332752,
+        "coreFlowRatio": 0.8988836421261703,
+        "bypassFlowRatio": 0.7845131070833995,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 677.9592939340959,
+          "combustion": 1291.2169252447027,
+          "turbine": 926.3278641176576,
+          "exhaust": 787.0958772188648,
+          "bypass": 318.67579954938435
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.1397903679066859,
+          "bypass": 0.6382489525507593
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-frozen.png",
+      "phase": "Running",
+      "frozenReason": "Exploded inspection — operating model frozen",
+      "modelSeconds": 21.73333333333274,
+      "effects": {
+        "sourceTime": 21.73333333333274,
+        "coreFlowRatio": 0.8989898776238399,
+        "bypassFlowRatio": 0.7866787627237175,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 678.3291410712085,
+          "combustion": 1291.1141288280419,
+          "turbine": 926.0001285975497,
+          "exhaust": 785.7836029363225,
+          "bypass": 318.82829567130733
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.1535740804350918,
+          "bypass": 0.6502949613233235
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-resumed.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 22.04999999999939,
+      "effects": {
+        "sourceTime": 22.04999999999939,
+        "coreFlowRatio": 0.8991377946790337,
+        "bypassFlowRatio": 0.7898488659261235,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 678.8683806874628,
+          "combustion": 1290.9635927258187,
+          "turbine": 925.5230031757587,
+          "exhaust": 783.8570965152483,
+          "bypass": 319.05200322928374
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.1649622717063992,
+          "bypass": 0.6602804879999812
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-trend.png",
+      "phase": "Idle",
+      "frozenReason": null,
+      "modelSeconds": 113.7500000000366,
+      "effects": {
+        "sourceTime": 113.7500000000366,
+        "coreFlowRatio": 0.6000000749486266,
+        "bypassFlowRatio": 0.2800628208602535,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 499.3144317735626,
+          "combustion": 808.1490193320469,
+          "turbine": 596.441715441146,
+          "exhaust": 583.9261840844935,
+          "bypass": 292.41608848897494
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 2.7025927893377304,
+          "bypass": 1.6084897616389353
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-running.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 35.81666666666528,
+      "effects": {
+        "sourceTime": 35.81666666666528,
+        "coreFlowRatio": 0.8920823565768197,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 538.4858592063706,
+          "combustion": 1214.9726450254432,
+          "turbine": 961.1123338410641,
+          "exhaust": 961.1123338410641,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.7422962277143368,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-thermal-only.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 36.54999999999857,
+      "effects": {
+        "sourceTime": 36.54999999999857,
+        "coreFlowRatio": 0.892909417134202,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 538.7561039770684,
+          "combustion": 1214.8492522391446,
+          "turbine": 960.7124621097138,
+          "exhaust": 960.7124621097138,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.7946576072357103,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-effects-off.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 36.76666666666522,
+      "effects": {
+        "sourceTime": 36.76666666666522,
+        "coreFlowRatio": 0.8931054941075433,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 538.8201650145999,
+          "combustion": 1214.8200002221677,
+          "turbine": 960.6176704701331,
+          "exhaust": 960.6176704701331,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8101364963394648,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-frozen.png",
+      "phase": "Running",
+      "frozenReason": "Exploded inspection — operating model frozen",
+      "modelSeconds": 36.96666666666521,
+      "effects": {
+        "sourceTime": 36.96666666666521,
+        "coreFlowRatio": 0.8932701253125968,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 538.8739499901197,
+          "combustion": 1214.795440604002,
+          "turbine": 960.5380842435975,
+          "exhaust": 960.5380842435975,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8238320648612514,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-resumed.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 37.266666666665195,
+      "effects": {
+        "sourceTime": 37.266666666665195,
+        "coreFlowRatio": 0.8934906405817462,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 538.9459889890389,
+          "combustion": 1214.762546269142,
+          "turbine": 960.4314875568397,
+          "exhaust": 960.4314875568397,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8345526962469088,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-trend.png",
+      "phase": "Idle",
+      "frozenReason": null,
+      "modelSeconds": 128.95000000004705,
+      "effects": {
+        "sourceTime": 128.95000000004705,
+        "coreFlowRatio": 0.5800001785679517,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 433.33449924781956,
+          "combustion": 808.1499718096577,
+          "turbine": 659.8271446810265,
+          "exhaust": 659.8271446810265,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 3.333091355694885,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-running.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 35.83333333333194,
+      "effects": {
+        "sourceTime": 35.83333333333194,
+        "coreFlowRatio": 0.897758889915893,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 518.4369691956846,
+          "combustion": 1139.8741162250644,
+          "turbine": 906.0274901503442,
+          "exhaust": 739.724756349831,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.7886145015770474,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-thermal-only.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 36.5333333333319,
+      "effects": {
+        "sourceTime": 36.5333333333319,
+        "coreFlowRatio": 0.8983941744542944,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 518.631864674695,
+          "combustion": 1139.7786908736093,
+          "turbine": 905.7325077182578,
+          "exhaust": 739.456521334199,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8389079853960555,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-effects-off.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 36.73333333333189,
+      "effects": {
+        "sourceTime": 36.73333333333189,
+        "coreFlowRatio": 0.8985400533589859,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 518.6766144878994,
+          "combustion": 1139.7567767839935,
+          "turbine": 905.6647730521834,
+          "exhaust": 739.3949544518155,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8532835263342087,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-frozen.png",
+      "phase": "Running",
+      "frozenReason": "Exploded inspection — operating model frozen",
+      "modelSeconds": 36.96666666666521,
+      "effects": {
+        "sourceTime": 36.96666666666521,
+        "coreFlowRatio": 0.8986935823451694,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 518.7237095953295,
+          "combustion": 1139.733713380424,
+          "turbine": 905.5934874958932,
+          "exhaust": 739.330170323445,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8694586572836143,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-resumed.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 37.28333333333186,
+      "effects": {
+        "sourceTime": 37.28333333333186,
+        "coreFlowRatio": 0.8988764479658543,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 518.7798017989622,
+          "combustion": 1139.706243249007,
+          "turbine": 905.5085825861623,
+          "exhaust": 739.253022639071,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.8808433270289233,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-trend.png",
+      "phase": "Idle",
+      "frozenReason": null,
+      "modelSeconds": 128.98333333338036,
+      "effects": {
+        "sourceTime": 128.98333333338036,
+        "coreFlowRatio": 0.6000001645602602,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 424.91921241708263,
+          "combustion": 808.1499742468516,
+          "turbine": 668.452669519866,
+          "exhaust": 608.2458258348286,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 3.416754936311394,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-stations-preview.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 129.38333333338,
+      "effects": {
+        "sourceTime": 129.38333333338,
+        "coreFlowRatio": 0.6127182340170836,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 428.9617942027267,
+          "combustion": 850.1429739987292,
+          "turbine": 706.4494163507488,
+          "exhaust": 635.2983030012044,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 3.4264087367533596,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-bench-options-preview.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 129.60000000004646,
+      "effects": {
+        "sourceTime": 129.60000000004646,
+        "coreFlowRatio": 0.6251957326140711,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 432.9287892593677,
+          "combustion": 883.5371320120313,
+          "turbine": 735.9013807490678,
+          "exhaust": 655.7120927726446,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 3.4408733791519066,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-bench-preview.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 129.78333333337963,
+      "effects": {
+        "sourceTime": 129.78333333337963,
+        "coreFlowRatio": 0.6347932913987446,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 435.98013027692684,
+          "combustion": 904.459958929097,
+          "turbine": 753.7784144596885,
+          "exhaust": 667.7259167105104,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 3.4547395899437645,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-trend-preview.png",
+      "phase": "Running",
+      "frozenReason": null,
+      "modelSeconds": 129.9666666667128,
+      "effects": {
+        "sourceTime": 129.9666666667128,
+        "coreFlowRatio": 0.6435885007871575,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 438.77596386559543,
+          "combustion": 920.3282843643304,
+          "turbine": 766.8460216654838,
+          "exhaust": 677.8903620727089,
+          "bypass": 288.15
+        },
+        "flowVisible": true,
+        "thermalVisible": true,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 3.468807591874111,
+          "bypass": 0
+        }
+      }
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/small-bench.png",
+      "phase": "Idle",
+      "frozenReason": null,
+      "modelSeconds": 25.216666666665876,
+      "effects": {
+        "sourceTime": 25.216666666665876,
+        "coreFlowRatio": 0.5999957956746981,
+        "bypassFlowRatio": 0,
+        "gasK": {
+          "intake": 288.15,
+          "compression": 424.9178239981934,
+          "combustion": 808.1506579630477,
+          "turbine": 668.4547783752975,
+          "exhaust": 608.2478046008723,
+          "bypass": 288.15
+        },
+        "flowVisible": false,
+        "thermalVisible": false,
+        "cutPlaneSchematic": true,
+        "travel": {
+          "core": 1.0997395126892267,
+          "bypass": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}

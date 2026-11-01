@@ -1,0 +1,1048 @@
+{
+  "recordedAt": "2026-11-01T19:56:27.270Z",
+  "checkpoint": "1ec8fe0",
+  "branch": "deadline/quest-webxr",
+  "status": "passed",
+  "published": false,
+  "remotePush": false,
+  "physicalQuestValidation": "pending",
+  "audibleSoundReview": "pending",
+  "checks": {
+    "applicationTests": 39,
+    "productionFiles": 33,
+    "desktopOperatingEngines": 3,
+    "desktopInspectionEngines": 3,
+    "separatedViews": 9,
+    "reassembledViews": 3,
+    "separationPairsPerEngine": 21,
+    "animatedReassemblyCyclesPerEngine": 3,
+    "labelProjectionErrorLimitPx": 1,
+    "runtimeLogSHA256": "2a7b462461e99f339cb20c97aa4397b9a7e950bdb371d811c50251b3656210d0"
+  },
+  "preservation": {
+    "backup": {
+      "file": ".local/backups/AeroLens-bench-presentation-before-20261102.zip",
+      "sha256": "78483f4bf6bb3ed9b126a7b56ea246cf0e170ed5463239805a39452c4750b78f"
+    },
+    "files": [
+      {
+        "file": "assets/generated/turbofan/mechanica.LICENSE",
+        "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/generated/turbofan/three.LICENSE",
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/generated/turbofan/turbofan.components.json",
+        "sha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/generated/turbofan/turbofan.glb",
+        "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/generated/turbofan/validation.json",
+        "sha256": "3b9540e1bad36d3ceced196d5414c32a691786b8d16c0ead4242ff03bd3da7a5",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-113232-UTC/blender-audit.json",
+        "sha256": "2a8922f6fea839fb0e4be0e0095ac3d1d2ae0676f38b69a2e5d82686409ed51d",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-113805-UTC/blender-audit.json",
+        "sha256": "c38afe52692882ea5a799d7942d0c2654aa66d97e00b1d52d337ea4e078e082b",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-114014-UTC/blender-audit.json",
+        "sha256": "5d7df49e4c15012d9a7d438eaa727795d6f51e08e1ae4c67bb8e0484fd9306b3",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json",
+        "sha256": "1ddd498ae511afbbd810696e0862c1e657556a7632128c9cc1d1c692f69223da",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-10-31-baseline.json",
+        "sha256": "fd3bd7d0a0a9431c7b9e4c2cbaaa0eadf00ca09bf63c0642d33298fbe04a854b",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-10-31-setup-recheck.json",
+        "sha256": "5705b70bbd10329bf4233682c9224387476244085a4d26d02dc33afa13c01dfa",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-10-31-turbofan-export.json",
+        "sha256": "2b49019d9049d782808508718565f048492e84291d136fa2fb677637625767e4",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-blender-emission-fix.json",
+        "sha256": "e19ea98d8952b3ba593cd8a868d79973602ba4b703f930d22e357a9c5b06cc3c",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-saved-glb-audit.json",
+        "sha256": "2253e271c386989bed3afa31d86c3ce0ce760cd76caec71a2e0a09f4f9870801",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-validation-session.json",
+        "sha256": "93209112bace68a6a446a08729b4c17c9943ded9b958bab5f2b4febc50fd44a9",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend",
+        "sha256": "ceb10805d97f0b499efb8fadf20a8a56001649d6a5f096c4087d5562ecab513c",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/assembled-imported.png",
+        "sha256": "1b4fea6829aaf3ab8a6c8f7083dc8e3f9ff119b8ebd6b4245d3bea8268d3ccb0",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-directions.png",
+        "sha256": "9299f4ae5869ac72461b594768b8a7212daa2c78b83dc7ebca2585dcd3f86a47",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-imported.png",
+        "sha256": "e0d0648df66d6393d0a2a2448af79bce558fe8b4043ef840f7e08e2f63ff0c65",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-source-free-v1.png",
+        "sha256": "55ac756e9c101d331c07d07016273ce597f373984cedac74f3a767236c97c7cd",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/interior-imported.png",
+        "sha256": "c3662c3c0f4d4d7d69036092153e6a5245787c16f44404984ada7a31baf9a698",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/normal-investigation.json",
+        "sha256": "0b93bc60d72c28d20f95a2de8fde8cd065be236bd6ca6fa7f3182e16c39ea98b",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-directions.png",
+        "sha256": "912ad3313374a93c161dd8e36d5e246a000cad6eb15d7d47220f3dcbee10e0c9",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-imported.png",
+        "sha256": "7831e163aa341043730bde2c3ddf705bbd436af75f9c19ca03dcb96536c16c89",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-source-free-v1.png",
+        "sha256": "ccb0ca40077fb8b9c611ba3eeeedbd5787a2082407fc17edf2d995d365f31163",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend",
+        "sha256": "e948695d764fd100d982702975d7f67511b19cf1b058992fb0ae360b22b4f7a8",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/assembled.png",
+        "sha256": "cab6acc37a49cebd672ca72b6b3ac3e8b3c9a0a7c6cfad7d20da003400235b8e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/blender-audit.json",
+        "sha256": "d62925d34d0aefcdc976d2eb09cd5ae9cac4811fa1d290e797487eefb5744b3c",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/combustor-closeup-casing-hidden.png",
+        "sha256": "dafacf6b27611ee36d408a52c694de0d0e329c324526e22e21c9758beda34929",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/interior-casing-hidden.png",
+        "sha256": "fb56e8c8f3cb921552b565164c4854fdd47616e03b5a2ac2e470b0efcaf53d0f",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-baseline-v001/blender-audit.json",
+        "sha256": "015e1ff2436f4708abc048340b149d540ed0a2e595306eedc42f8f3e7c3c6e26",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-blender-normal-fix.json",
+        "sha256": "3dd47d52b3ea8c5a6e09d92037480f9adce0f411edfdc74a45301287241abf9e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-final.json",
+        "sha256": "ddfbdefc382648da164502c7fd83888b16aecebda89c9445baa74bb69875dbbb",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-performance-after-repeat.json",
+        "sha256": "e3762678d012df21c91e327d1f92d209d999e26cfe3ce0972f0a0144c6b6e7e5",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-performance-after.json",
+        "sha256": "7e50fb2ba73f86996c6b7a5bf29d77b998966f03ddb7d6c73f11e9a2abd34669",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-performance-before-repeat.json",
+        "sha256": "e1ebe3ad1788acb8a0cbf9bb9675b9fdb68450838d0e0beca8587d8d2748dcd7",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-performance-before.json",
+        "sha256": "77ca72947056f010b00e7d7869e18327944d31f7825136d2a5de78fe1a953ac0",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-stage-a.json",
+        "sha256": "a53a4c176a3e9e66dfc7e3a6c85632e3288bc3f0b95ac6d521c832c57d448bb2",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-stage-b.json",
+        "sha256": "f2606cb56cd3f9422c535df6308c3ad909e7d59f7460a0883deca384474daa13",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-redesign-stage-c.json",
+        "sha256": "016abbe50927ef43f5711f21e1d5065d1a9ddd1da436349a111944004f0319f1",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-webxr-build.json",
+        "sha256": "dbc7694bc03a940b8c71177be64b6510e1f8b099cdd4ce22e0487b6da119b09d",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-webxr-desktop.json",
+        "sha256": "15cf7502a368245033ae3104f25decf3c1920bf870c2ac96a45d592f7067806e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-webxr-redesign.json",
+        "sha256": "9a99edc94f92f65157af3b53441dca75d8b8de0d0b33fc313bcd3f24b06af6d3",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/component.png",
+        "sha256": "42c472a62d60bc2367fc81708065ac1b6dca457fd52ccaa01fe120aaddb8df3d",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/guided-tour.png",
+        "sha256": "86677994cd35e536b45ac0e398afbc4b9a30ec1841c071d9db992a8bb329ef3e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/small-viewport.png",
+        "sha256": "666a403786a90bd9b33eaee701350ff3e7757457677c3c42c6a4c390aadda4ca",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/spatial-preview.png",
+        "sha256": "b3482611adca3b301f316fa422b013d68a1380d52dc8a08e98790aa61fa6ece9",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/spatial-tour-preview.png",
+        "sha256": "c51358ca781cbb88ff0935147297e2505dbc35fa2b310eeb049d605b8f5fd960",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/turbofan-cutaway.png",
+        "sha256": "bcda9bbceb551f3bb61422f3976bb500043813225080087cf098879ef80f8f8c",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/turbofan.png",
+        "sha256": "480013a860c78afe04e9fb47a07f7e66c01a3e0259b37bc7399d4016df3ae41e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/turbojet.png",
+        "sha256": "de1cc54d45d096788e823198ddc9577ebd7a0746d1f4c21a681ca954b97304c6",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/redesign-v1/turboprop.png",
+        "sha256": "f10f422ef295eda4dfe4c08fd7d4c29dd9dae8c82efc183fa7fa310426132c81",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turbofan-cutaway.png",
+        "sha256": "57f7add6468b10b883ba2d107fc97345dbc9c5ebdd3124fe853cd000a62f0431",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turbofan.png",
+        "sha256": "a4b82066de6d7c4bd95ad07636984dc42cbd4fb1c8299cdcd4f2ab6db503dab9",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turbojet.png",
+        "sha256": "168163c914ef0f2739d6ba54dab7f95e9d636ca7cff0d34b7987940dcd32b914",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turboprop.png",
+        "sha256": "1716f2d12dcf33e90698f19bfb1f1e7a6e00a3e0131040e5c99168aa2aed584a",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-bench-desktop.json",
+        "sha256": "00fe44e93712d951b66a8993da04b30132661e091419ac4638b714f566cf727e",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-bench-performance.json",
+        "sha256": "96f6e3fe0aec7a12345b1e25ec4187f6f5c2d9a1e70c4c1d060ffa5df58bfa6c",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-bench-turbofan.json",
+        "sha256": "01edb7589bc0b27715e1d09b93e464c21a13a615a1dfeb552464df4275379a2e",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-operating-bench.json",
+        "sha256": "e93ee4340a4b10d6afded2f25129ed98eddac3808a5d131548b121ac9643701d",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-operating-checks.json",
+        "sha256": "3cf7b9e9b33eafd81a1a063f9c27e6af05696b7ccb12715cd0253c87af37e845",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-operating-inspection-final.json",
+        "sha256": "41f6a77bbbf6a827134b850766642221d760663813b4d80e757b8d03254c1ed1",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-separation-v2.json",
+        "sha256": "47c902e62d201ceae1151396cbd05ce51bfb0476fc3aa76e6727fdaf5414eeae",
+        "verification": "Exact committed bytes; JSON CRLF normalized only for comparison"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/component.png",
+        "sha256": "f2bb7ca155fe644c5e3cf55377c4b57d810c714622cd2531a31ac1d50f4c84cf",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/guided-tour.png",
+        "sha256": "7f03fdab0acab0ff36845e909b390302b0dcfcedc2fcbd62762cac3157d2af03",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/small-viewport.png",
+        "sha256": "01c0e441fb4fe2452b2ba6282df43390580261b58e01be267544ec232ffcffaa",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/spatial-preview.png",
+        "sha256": "2ab3e266b9a3a0de732c5f82425410cd7f625df36900f141b034dca8d304edc9",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/spatial-tour-preview.png",
+        "sha256": "386ef4e1cf0c41e1ce73a6cdec0b88d200bc56aab60e93c1e5b7044fce90ff7c",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/turbofan-cutaway.png",
+        "sha256": "b1127048bbf14d86bac7c0cafe3f4a83944b87e86230c3096ad5d3936cbc2fae",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/turbofan.png",
+        "sha256": "0fc56dc3436b371c1ed0097bdc58b2349b437940d18d4ba8eadf69f3fb667d86",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/turbojet.png",
+        "sha256": "13140bc50e0ade54239fe6d87c6133874e808dde4ef5f2c028f5e48b9eceab3f",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/inspection/turboprop.png",
+        "sha256": "f4c489ddbf04961ebd6e771fc9fa2857b21a97f55601ace21e237bd187b93cb8",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/small-bench.png",
+        "sha256": "ce1f1056cd50d2d85a0617bfce3c9952e3e5cac133208d8fede462344da9d676",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/spatial-bench-options-preview.png",
+        "sha256": "ff9d2cc0991279b8191173d58821f6975a0d07472731c7719ed5b1bde14c57fd",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/spatial-bench-preview.png",
+        "sha256": "23ba2dc98ff79f2de6352a736fee256f1dd0c3f517c32f62387286f870e8b27f",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/spatial-trend-preview.png",
+        "sha256": "fc3854d415643c8599cd14af2050a39ee9bdf64bb25977aba7793c1064707dd9",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbofan-bench-frozen.png",
+        "sha256": "8d6435d4003d05bd00592c5b4482ddcd1cbf0091cc6cddcc965907bebf9c9476",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbofan-bench-running.png",
+        "sha256": "9f5cba95bbec705adbbc228dcf737d94bc44edf97145c49eb3a86bcfd561b04f",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbofan-bench-trend.png",
+        "sha256": "7bc2ed474e4cfa6a999c4342923cee595a636f8e67cd234eafd1a9967af22c95",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbofan-separated-above.png",
+        "sha256": "589f6afd95725661adb35c802a0e2975536bcb0ed1c7a5a4c11a75fbbaa6fe26",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbofan-separated-oblique.png",
+        "sha256": "992eb543928c75d7a13fe95275cf0e8661e6c8b52c989f7ca1848939d4727252",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbofan-separated-reverse.png",
+        "sha256": "169d0d7fc229e0614192b329b118003967f2421d1da15a0a5c98c29d5e2e5193",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbojet-bench-frozen.png",
+        "sha256": "30c2710ca02c214f71e21e0976112e1df92793872cb07fcb95e349ac8a898847",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbojet-bench-running.png",
+        "sha256": "479f439a6f92975a3dd249ecd873736d8f0b25f4e1b8b11ddd39393e7d729521",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbojet-bench-trend.png",
+        "sha256": "53c08c88a9b1d80387aee1bb78e6a5ce759fcd3522876dea5c50ba77c9a5a32a",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbojet-separated-above.png",
+        "sha256": "a71085a1af59e235257e266f2b43242a4fdc92f54f19672adbf6833be41a5402",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbojet-separated-oblique.png",
+        "sha256": "f9b90671bdf5fb1f9c8b69bb9e0438705964282e868bc673e04fa82c9bbc90de",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turbojet-separated-reverse.png",
+        "sha256": "f6187f31e2c339fb0f534e83353b3e05c766e493d29ef6f1637897a2832c997e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turboprop-bench-frozen.png",
+        "sha256": "65abcfd5f9f47bb0662065b923fb9d02edd3582cbc619c127b87b4d377e9e13e",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turboprop-bench-running.png",
+        "sha256": "d4df05898d6c5b09074ef9948e6ddd3e05422576036c76e3d37b489210e67d35",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turboprop-bench-trend.png",
+        "sha256": "40b3dbfb61af4e1710e1129840e517ca9a440299d3dcdb8a9a4a20f658e66a5d",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turboprop-separated-above.png",
+        "sha256": "76c8dde789e293342b0780fbe5f87769ebe6f154599353614afbc047b3b09ecc",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turboprop-separated-oblique.png",
+        "sha256": "755c8423305e97fff4b5d25aaf785800bef959aa796dd52acc370db0d1f1ca4f",
+        "verification": "Historical byte hash"
+      },
+      {
+        "file": "docs/submission/screenshots/test-bench-v1/turboprop-separated-reverse.png",
+        "sha256": "c8cc36bd593d94293b57f9d78a13b71569ff391f611a368e6b14781cc4b69ec1",
+        "verification": "Historical byte hash"
+      }
+    ],
+    "unchangedModelFiles": [
+      "apps/webxr/src/simulation.mjs",
+      "apps/webxr/src/bench.mjs",
+      "apps/webxr/src/drive-rig.mjs",
+      "apps/webxr/src/flow-paths.mjs",
+      "apps/webxr/src/engine-audio.mjs",
+      "apps/webxr/src/separation.mjs",
+      "apps/webxr/src/runtime.mjs",
+      "docs/OPERATING_MODEL.md"
+    ],
+    "protectedSourceChanges": []
+  },
+  "productionBuild": {
+    "builtAt": "2026-11-01T19:45:38.026Z",
+    "kind": "local WebXR browser implementation; not an APK",
+    "three": "0.180.0",
+    "upstream": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+    "files": [
+      {
+        "file": "apps/webxr/src/main.mjs",
+        "bytes": 36739,
+        "sha256": "007db18478d59965d184504e40e9d635d777d4647a5a8b11f9e753c676c99f93"
+      },
+      {
+        "file": "apps/webxr/src/runtime.mjs",
+        "bytes": 10328,
+        "sha256": "0bcc4b1309775791357702eea58b36f724d08b55fefe4a88e80221c5bad88315"
+      },
+      {
+        "file": "apps/webxr/src/three.mjs",
+        "bytes": 55,
+        "sha256": "b85f5c3c855f4dd44574aff4657218df25fed502b1ef05029ff640efa1974bc8"
+      },
+      {
+        "file": "apps/webxr/src/panel.mjs",
+        "bytes": 8877,
+        "sha256": "3974565566b90c3b8af7db939f9f7d52b5d001ff135febfe1b9d394b2f0ffbfe"
+      },
+      {
+        "file": "apps/webxr/src/style.css",
+        "bytes": 12830,
+        "sha256": "cdd99f36632391818a6d450cde621be2d8ed263b673718dae75a72777cc4687e"
+      },
+      {
+        "file": "apps/webxr/src/xr-session.mjs",
+        "bytes": 1497,
+        "sha256": "9f4f28c2bc90a9b377c7e90932235aee8bf08f7781b8fe3803deac27c214e0f9"
+      },
+      {
+        "file": "apps/webxr/src/design.mjs",
+        "bytes": 721,
+        "sha256": "7f56dc14387cdbd1850b9b3e357e961f9f4fdf330b885a987c1fdb0e749afd25"
+      },
+      {
+        "file": "apps/webxr/src/framing.mjs",
+        "bytes": 1565,
+        "sha256": "0f5399eec0b6f9c5144ec077b748a43831dd5d076ba58d6131e509d84b8b3c0e"
+      },
+      {
+        "file": "apps/webxr/src/runtime-style.mjs",
+        "bytes": 1348,
+        "sha256": "0de4306294a58d63875893ef2426474277e52d6255441a6eefed1be87667c34e"
+      },
+      {
+        "file": "apps/webxr/src/learning.mjs",
+        "bytes": 8841,
+        "sha256": "7eda0e67f981a8be041a6dfc7908238908050adb1c6b60c4add54ee873e79a63"
+      },
+      {
+        "file": "apps/webxr/src/separation.mjs",
+        "bytes": 2343,
+        "sha256": "e3313e413ca4acccb258afd2e902fdd33b3c1669c839b10cbdf1ba7e8b22396d"
+      },
+      {
+        "file": "apps/webxr/src/drive-rig.mjs",
+        "bytes": 3805,
+        "sha256": "10db96e28315494084961881bd1cfd503d0d181950878f100579c275eb478dac"
+      },
+      {
+        "file": "apps/webxr/src/simulation.mjs",
+        "bytes": 8235,
+        "sha256": "5a58fd80a6a452c2a0cdc9fb6e062d887b0fd1942f61beb32a3d0c2c658e6af1"
+      },
+      {
+        "file": "apps/webxr/src/bench.mjs",
+        "bytes": 3698,
+        "sha256": "dcb28cab5ca6d855b21bc9b0d153295d0963ad6dd3cd46f2db9cf5b5744bbfaa"
+      },
+      {
+        "file": "apps/webxr/src/bench-display.mjs",
+        "bytes": 4899,
+        "sha256": "e97c15503276bf773bbfc954a6f92f1f217a851181741b6675629235a63af582"
+      },
+      {
+        "file": "apps/webxr/src/bench-visuals.mjs",
+        "bytes": 1151,
+        "sha256": "d0f6dcbed295a2eb7961b6e2cfe30c552247ce33170693b3c2be850c7ab9ec24"
+      },
+      {
+        "file": "apps/webxr/src/flow-paths.mjs",
+        "bytes": 2196,
+        "sha256": "a3a3911db0dd8666480f17f357daab723d38780f62b48cf755bcbdb8900f7852"
+      },
+      {
+        "file": "apps/webxr/src/operating-effects.mjs",
+        "bytes": 6576,
+        "sha256": "e9fb687550ae6333a75d27a4cf41d45cd4687d2042ff7dfa6ecc93f2beb93051"
+      },
+      {
+        "file": "apps/webxr/src/engine-audio.mjs",
+        "bytes": 2945,
+        "sha256": "d297a0a80d704590d268621e96d42a8cc89d74b81aa686397811aa66b4e431cf"
+      },
+      {
+        "file": "apps/webxr/src/engines/gas.mjs",
+        "bytes": 12084,
+        "sha256": "95bf748ead571751c1f8ec9e1f2a40ffd2f743b3b3192c22ef36c8ba4818cee5"
+      },
+      {
+        "file": "apps/webxr/src/engines/engine-data.mjs",
+        "bytes": 10796,
+        "sha256": "2a5fa4bb4717ac363f334d651798aaba2adf1b570cb77171d1066be8fae648d6"
+      },
+      {
+        "file": "apps/webxr/src/engines/mechanical-engines.mjs",
+        "bytes": 21218,
+        "sha256": "4c507caf902d9dd2c25a9f6a30223495f913f969f040e60e25217db325388522"
+      },
+      {
+        "file": "asset-pipeline/src/builders/turbofan.mjs",
+        "bytes": 8967,
+        "sha256": "6a11e0bcba76cfe5659a583d7953086eb441499615284dbbe48c353df48637db"
+      },
+      {
+        "file": "asset-pipeline/src/three.mjs",
+        "bytes": 249,
+        "sha256": "7a7c3d53e1191c91750bd278881128882dc58b69f23fcdbef90ab904625b1ffd"
+      },
+      {
+        "file": "asset-pipeline/src/catalog.mjs",
+        "bytes": 3210,
+        "sha256": "dd90db34d0580863e907b2accc76a29a63236e2cc223c52f98bd3815aeca1a6f"
+      },
+      {
+        "file": "asset-pipeline/src/identity.mjs",
+        "bytes": 3825,
+        "sha256": "ba11edc23570dc27f1dea626a016c2c54c2c6d032fd59c918b782947af00209b"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/build/three.module.js",
+        "bytes": 603113,
+        "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/build/three.core.js",
+        "bytes": 1403455,
+        "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/examples/jsm/controls/OrbitControls.js",
+        "bytes": 38703,
+        "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+        "bytes": 4899,
+        "sha256": "c20f0b4677f6128a138d7152b85cbef9091f4f45cdfa05adca04d40c1697c7ae"
+      },
+      {
+        "file": "index.html",
+        "bytes": 12119,
+        "sha256": "b9a9afd40a194917c0c33cda11ca5592a48c021d494e1d70a5eb8757edd0f979"
+      },
+      {
+        "file": "mechanica.LICENSE",
+        "bytes": 1066,
+        "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1"
+      },
+      {
+        "file": "three.LICENSE",
+        "bytes": 1081,
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "file": "docs/evidence/2026-11-02-bench-presentation-desktop.json",
+      "sha256": "69f325dd624063b8adc0796829fb5b2db85140866832f8b5ee1c6037c22043d6",
+      "status": "passed"
+    },
+    {
+      "file": "docs/evidence/2026-11-02-presentation-inspection-final.json",
+      "sha256": "c729f0c58dccd5bf00e1f3b41aa8fff79c52aca620b45478c26bee08c266e120",
+      "status": "passed"
+    },
+    {
+      "file": "docs/evidence/2026-11-02-presentation-separation.json",
+      "sha256": "572750c0d6a6465a6d8778d8be32ae8c4297438298ce6361b317042c1abbb22e",
+      "status": "passed"
+    },
+    {
+      "file": "docs/evidence/2026-11-02-bench-presentation-performance-before.json",
+      "sha256": "5d012e8369d22fb404c9116257d32dd70162fca0032a0881e59d2200981926b2",
+      "status": "passed"
+    },
+    {
+      "file": "docs/evidence/2026-11-02-bench-presentation-performance-after.json",
+      "sha256": "c5ec58e6a1e45def08eb47419bd0eec5c610053c2668d9ac52bb2f0137b48fa6",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-running.png",
+      "sha256": "86b6d623189936f3595f4bfed3fb23fb50f27d49cf46e216d92886afd32ba468",
+      "bytes": 264090
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-thermal-only.png",
+      "sha256": "d48a1fb541b6b98fa430fa7fd834441a0ed2db9f69a260149217e57e66f964f9",
+      "bytes": 256577
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-effects-off.png",
+      "sha256": "e9194879a68be0ac8191b733d272129e76d77d9209009270c76f04063da24ca6",
+      "bytes": 247432
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-frozen.png",
+      "sha256": "98041d36429500f4f280914569b32e0bec8fbe8e17bcebed91b8bce3c45f1452",
+      "bytes": 165615
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-resumed.png",
+      "sha256": "344ca92e0718700f20a532c1f158b3ccef4446c939e31e2e21bd556db070bc6c",
+      "bytes": 265350
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-bench-trend.png",
+      "sha256": "767bd40b6ac3907dbd754278222ea54ebdb7ca8a3f0c808c58c82ee59f7bf976",
+      "bytes": 129381
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-running.png",
+      "sha256": "5dc63b9abf6c2d1fd38b5cd66ab4346bdbed2adcc925f77bd5af6a2f6dbd407d",
+      "bytes": 302958
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-thermal-only.png",
+      "sha256": "1083da086afdcaddff74f99149368b76050c6f3763c502d7ab163978e6f581dd",
+      "bytes": 297312
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-effects-off.png",
+      "sha256": "70029144a25c354fcb5e82b32592bc90e8fb62656d7ebf9db051a2ccbcaf79d2",
+      "bytes": 289027
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-frozen.png",
+      "sha256": "757eda18d30c99cb3444a748916919bb99a05999c5bcdd3cd9469bf74592af71",
+      "bytes": 210227
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-resumed.png",
+      "sha256": "125050fd048e795302511a40910741f2c20c76544b4fdbb90bbae0a8fba30f05",
+      "bytes": 303466
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-bench-trend.png",
+      "sha256": "191ba4fa805866e59cbaeb5c7ee88d230486d10e00a71c5567e198e479a0236b",
+      "bytes": 158754
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-running.png",
+      "sha256": "e4d6e5dfa4cf603f12b0fb0b20e889714dce9616f87459bf6bcf5dc3b90101c7",
+      "bytes": 216197
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-thermal-only.png",
+      "sha256": "280069ef4fcbac5855e6b6ed87ce210e551ce8d87ed76b5459b0364cfa2b1f30",
+      "bytes": 217715
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-effects-off.png",
+      "sha256": "70758187fb4a68f856672ad6dba89266f1d14d3eac933c2c001b1b18ab42742a",
+      "bytes": 209947
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-frozen.png",
+      "sha256": "25183b13d09361a60b426ac3a10f88fa35411bfeaf69ac729792a8cc0ad20287",
+      "bytes": 186101
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-resumed.png",
+      "sha256": "53845dd834d669d1fc86febfb4a678dc9b133356fca5971985ea9d0f2d2f01e1",
+      "bytes": 218474
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-bench-trend.png",
+      "sha256": "d3723be5bd1a72cc3b4803b2cbcb93a4fecf3afad64219da47469753d6f4e983",
+      "bytes": 128166
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-stations-preview.png",
+      "sha256": "0a15369f2d50566f8bc83133d4aeeea811b3fb6b05c897e24f6ff482dfca8d70",
+      "bytes": 278785
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-bench-options-preview.png",
+      "sha256": "e68039f09612067cb43139f9e01db8f429cdece361dea3fcee030be86b1bb90b",
+      "bytes": 283016
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-bench-preview.png",
+      "sha256": "50868f71def2ca6897993b57cf08cf2b30756988c7f93de293d0768a9a43d316",
+      "bytes": 292856
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/spatial-trend-preview.png",
+      "sha256": "5a79ed3ca797d783d4e4487475b7be870f256ac3966b5f3430ddc228361df971",
+      "bytes": 271600
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/small-bench.png",
+      "sha256": "be311431a88596e21783872f473ea3de476c3685c1e6b8a498f085b101c5b4c6",
+      "bytes": 47541
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/turbofan.png",
+      "sha256": "94f5a8ca3ec81bcc6751337dc16de95f1f2db06664075725d2c1ad1020a625ef",
+      "bytes": 207894
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/turbofan-cutaway.png",
+      "sha256": "fc275e1f266b5f3c005fcbf11b7c6e46618aa9c845656eca003ad9941cb533bc",
+      "bytes": 244734
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/component.png",
+      "sha256": "38de770d3a3d9a4ef7dae3cb075904b9d7f05579f7bc8677492d4898b82691d8",
+      "bytes": 248930
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/guided-tour.png",
+      "sha256": "d3f392de1d34e61fdd9554f6764a9e5c1a4a3fcd0f4979a60a826e4d2d593381",
+      "bytes": 253206
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/turbojet.png",
+      "sha256": "d129b947d3efa1f64441e729c1424ddc973dc1fa8f65c1470619eb5377643a53",
+      "bytes": 200581
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/turboprop.png",
+      "sha256": "4c2459cf718140fdf72e0325660bb3cf410f90c436bffe8eb1b6fb00089c7b70",
+      "bytes": 183196
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/small-viewport.png",
+      "sha256": "0a8f48800575b3a7998ac741edf7e40443b7a6d43ebdd99b77d90f24f3976e6b",
+      "bytes": 66298
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/spatial-preview.png",
+      "sha256": "2ab3e266b9a3a0de732c5f82425410cd7f625df36900f141b034dca8d304edc9",
+      "bytes": 230230
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/inspection/spatial-tour-preview.png",
+      "sha256": "386ef4e1cf0c41e1ce73a6cdec0b88d200bc56aab60e93c1e5b7044fce90ff7c",
+      "bytes": 285068
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-separated-oblique.png",
+      "sha256": "1fb09466068b49f6998437eff60cf71255e7941e262d5b343b24a6cc66255d81",
+      "bytes": 262343
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-separated-reverse.png",
+      "sha256": "9e0ef4e4748afe078caaacd69d55b1ac0688ca2c46adf4b6f32659d328192d62",
+      "bytes": 195844
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-separated-above.png",
+      "sha256": "a9079b5a76076d11dc85096a4b61899f5024030db29d559c9a6514798d972811",
+      "bytes": 239068
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbofan-reassembled.png",
+      "sha256": "8bd30645aa228fc88831fd826c2ff165eb743f2f0a74a72054074d2369758c63",
+      "bytes": 208068
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-separated-oblique.png",
+      "sha256": "62ac288f1974e2922a49297bd019a9a047357ce630734bc7ec4b0f88e62d625a",
+      "bytes": 329182
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-separated-reverse.png",
+      "sha256": "b87e871c0c90ada2d44defee5d85df8fb9839a2aa79414d40f18d8ea29a9eddf",
+      "bytes": 224988
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-separated-above.png",
+      "sha256": "69893f2e86212c4f5c31c78d87ca6d156da2842510e91a83ca7dc2f330822194",
+      "bytes": 260961
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turbojet-reassembled.png",
+      "sha256": "21ef8f0ac1ff8ddff218018f39d7fa94c8c43c52ffdcf6a9b365b6c3ac170b51",
+      "bytes": 200776
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-separated-oblique.png",
+      "sha256": "5d6b60a9ecb02c8f54fb4a27cf9c449bfabc446e0619a8a3c2833293e31e0c30",
+      "bytes": 263852
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-separated-reverse.png",
+      "sha256": "7e24f5b625e36a93e5d179d57bce88dcaffdd2c899906f3be8445ecc45c66110",
+      "bytes": 186423
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-separated-above.png",
+      "sha256": "04312d2422f73967d208b2a3d79b6bcd58c4c49bddd215e9e8f3cfe4c137c947",
+      "bytes": 209524
+    },
+    {
+      "file": "docs/submission/screenshots/bench-presentation-v2/turboprop-reassembled.png",
+      "sha256": "21b912468cb0a4acb63274eb7fdf2426512c3243e50bfc552f52b1f867c581b3",
+      "bytes": 183341
+    }
+  ],
+  "performance": {
+    "conditions": {
+      "viewport": [
+        1600,
+        1000
+      ],
+      "devicePixelRatio": 1,
+      "quality": "mobile",
+      "cutaway": true,
+      "primaryWarmupSeconds": 3,
+      "sampleSeconds": 5,
+      "sound": false,
+      "benchBootstrap": "Synthetic model-time advance before warm-up; sampling itself uses actual RAF/model time"
+    },
+    "comparison": [
+      {
+        "engine": "turbofan",
+        "mode": "inspection",
+        "before": {
+          "fps": 59.88621618924044,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.80000000000109,
+          "draws": 141
+        },
+        "after": {
+          "fps": 59.88621618924043,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.80000000000109,
+          "draws": 141
+        }
+      },
+      {
+        "engine": "turbofan",
+        "mode": "operating",
+        "before": {
+          "fps": 59.88621618924044,
+          "p95Ms": 16.80000000000109,
+          "maxMs": 16.80000000000291,
+          "draws": 143
+        },
+        "after": {
+          "fps": 59.8874116660678,
+          "p95Ms": 16.80000000000109,
+          "maxMs": 16.80000000000291,
+          "draws": 143
+        }
+      },
+      {
+        "engine": "turbojet",
+        "mode": "inspection",
+        "before": {
+          "fps": 59.88621618924044,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.899999999999636,
+          "draws": 130
+        },
+        "after": {
+          "fps": 59.88621618924044,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.899999999999636,
+          "draws": 130
+        }
+      },
+      {
+        "engine": "turbojet",
+        "mode": "operating",
+        "before": {
+          "fps": 59.8874116660678,
+          "p95Ms": 16.799999999999272,
+          "maxMs": 16.80000000000109,
+          "draws": 132
+        },
+        "after": {
+          "fps": 57.89000898293243,
+          "p95Ms": 16.80000000000109,
+          "maxMs": 50.100000000000364,
+          "draws": 132
+        }
+      },
+      {
+        "engine": "turboprop",
+        "mode": "inspection",
+        "before": {
+          "fps": 59.88502076014053,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.80000000000109,
+          "draws": 237
+        },
+        "after": {
+          "fps": 59.888607190625436,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.90000000000009,
+          "draws": 237
+        }
+      },
+      {
+        "engine": "turboprop",
+        "mode": "operating",
+        "before": {
+          "fps": 59.88621618924044,
+          "p95Ms": 16.80000000000109,
+          "maxMs": 17.099999999998545,
+          "draws": 239
+        },
+        "after": {
+          "fps": 59.68778696051424,
+          "p95Ms": 16.80000000000109,
+          "maxMs": 33.19999999999891,
+          "draws": 239
+        }
+      }
+    ]
+  },
+  "limitation": "Implementation tests do not validate physical accuracy. Desktop performance and previews do not establish Quest operation, readability, sound or performance.",
+  "nextReviewableTask": "Physical Quest checklist in docs/BENCH_PRESENTATION.md"
+}

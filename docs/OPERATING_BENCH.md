@@ -1,5 +1,7 @@
 # AeroLens operating test bench - current handoff
 
+Historical connected-model handoff for `1ec8fe0`. The [focused presentation refinement](BENCH_PRESENTATION.md) is now current: wider route arrows, cut-plane gas bands/scale, compact controls, separate trend plots and fresh evidence. The model equations and limitations remain unchanged; the v1 captures/results below are preserved history.
+
 Implemented on `deadline/quest-webxr`, from preserved redesign/tour commit `695ffaa`. First connected milestone: `a77d4e0`. The recoverable pre-change archive is `.local/backups/AeroLens-before-test-bench-20261101.zip` (SHA256 `9528eb10c6271ce34539cdd8631a694248b335e08f8e3b6598e023b0082cee47`). No remote push or publication. **Physical Quest operation, readability, sound quality and sustained performance remain pending.**
 
 ## Launch and connection

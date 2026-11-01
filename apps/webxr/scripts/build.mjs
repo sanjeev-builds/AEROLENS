@@ -4,7 +4,7 @@ import { dirname,join,resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 export const root=fileURLToPath(new URL('../../../',import.meta.url));
 export const dist=join(root,'apps/webxr/dist');
-const files=['apps/webxr/src/main.mjs','apps/webxr/src/runtime.mjs','apps/webxr/src/three.mjs','apps/webxr/src/panel.mjs','apps/webxr/src/style.css','apps/webxr/src/xr-session.mjs','apps/webxr/src/design.mjs','apps/webxr/src/framing.mjs','apps/webxr/src/runtime-style.mjs','apps/webxr/src/learning.mjs','apps/webxr/src/separation.mjs','apps/webxr/src/drive-rig.mjs','apps/webxr/src/simulation.mjs','apps/webxr/src/bench.mjs','apps/webxr/src/bench-display.mjs','apps/webxr/src/flow-paths.mjs','apps/webxr/src/operating-effects.mjs','apps/webxr/src/engine-audio.mjs',
+const files=['apps/webxr/src/main.mjs','apps/webxr/src/runtime.mjs','apps/webxr/src/three.mjs','apps/webxr/src/panel.mjs','apps/webxr/src/style.css','apps/webxr/src/xr-session.mjs','apps/webxr/src/design.mjs','apps/webxr/src/framing.mjs','apps/webxr/src/runtime-style.mjs','apps/webxr/src/learning.mjs','apps/webxr/src/separation.mjs','apps/webxr/src/drive-rig.mjs','apps/webxr/src/simulation.mjs','apps/webxr/src/bench.mjs','apps/webxr/src/bench-display.mjs','apps/webxr/src/bench-visuals.mjs','apps/webxr/src/flow-paths.mjs','apps/webxr/src/operating-effects.mjs','apps/webxr/src/engine-audio.mjs',
   'apps/webxr/src/engines/gas.mjs','apps/webxr/src/engines/engine-data.mjs','apps/webxr/src/engines/mechanical-engines.mjs',
   'asset-pipeline/src/builders/turbofan.mjs','asset-pipeline/src/three.mjs','asset-pipeline/src/catalog.mjs','asset-pipeline/src/identity.mjs',
   'upstream/mechanica/node_modules/three/build/three.module.js','upstream/mechanica/node_modules/three/build/three.core.js',

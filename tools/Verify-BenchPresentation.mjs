@@ -1,0 +1,31 @@
+import { readFile,writeFile } from 'node:fs/promises';import { execFileSync } from 'node:child_process';import { createHash } from 'node:crypto';import assert from 'node:assert/strict';
+const root=new URL('../',import.meta.url),hash=b=>createHash('sha256').update(b).digest('hex'),bytes=p=>readFile(new URL(p,root));
+const read=async p=>JSON.parse((await bytes(p)).toString('utf8').replace(/^\uFEFF/,''));
+const git=args=>execFileSync('git',args,{cwd:root,maxBuffer:64*1024*1024}),checkpoint='1ec8fe0';
+const previous=JSON.parse(git(['show',checkpoint+':docs/evidence/2026-11-01-operating-bench.json']).toString()),protectedFiles=new Map();
+const rawHashes=new Map([...previous.preservation.files,...previous.screenshots].map(f=>[f.file,f.sha256]));
+for(const f of previous.preservation.files){const b=await bytes(f.file);assert.equal(hash(b),f.sha256,'Preserved file changed: '+f.file);protectedFiles.set(f.file,{file:f.file,sha256:hash(b),verification:'Historical byte hash'});}
+const old=git(['ls-tree','-r','--name-only',checkpoint,'--','docs/evidence','docs/submission/screenshots']).toString().trim().split(/\r?\n/);
+for(const file of old){const b=await bytes(file);if(rawHashes.has(file))assert.equal(hash(b),rawHashes.get(file),'Old evidence changed: '+file);else{const committed=git(['show',checkpoint+':'+file]),canonical=file.endsWith('.json')?Buffer.from(b.toString('utf8').replaceAll('\r\n','\n')):b;assert.equal(hash(canonical),hash(committed),'Committed evidence changed: '+file);}
+  protectedFiles.set(file,{file,sha256:hash(b),verification:rawHashes.has(file)?'Historical byte hash':'Exact committed bytes; JSON CRLF normalized only for comparison'});}
+const modelFiles=['apps/webxr/src/simulation.mjs','apps/webxr/src/bench.mjs','apps/webxr/src/drive-rig.mjs','apps/webxr/src/flow-paths.mjs','apps/webxr/src/engine-audio.mjs','apps/webxr/src/separation.mjs','apps/webxr/src/runtime.mjs','docs/OPERATING_MODEL.md'];
+const protectedPaths=[...modelFiles,'asset-pipeline/src','apps/webxr/src/engines','assets/blender','upstream/mechanica.lock.json','tools/blender_normals.py','tools/Blender-Audit-Turbofan.py','third-party/mechanica.LICENSE'];
+assert.equal(git(['diff',checkpoint,'--name-only','--',...protectedPaths]).toString().trim(),'','Simulation/source/validated asset changed');
+const backup='.local/backups/AeroLens-bench-presentation-before-20261102.zip',backupSHA='78483f4bf6bb3ed9b126a7b56ea246cf0e170ed5463239805a39452c4750b78f';assert.equal(hash(await bytes(backup)),backupSHA);
+const checks=await read('docs/evidence/2026-11-02-presentation-checks.json');assert.equal(checks.runtimeExit,0);assert.equal(checks.buildExit,0);
+const log=await bytes('.local/logs/presentation-runtime-final.log');assert.match(log.toString(log[0]===255?'utf16le':'utf8'),/pass 39(?:\r?\n|$)/);
+const manifest=await read('apps/webxr/dist/build-manifest.json');assert.equal(manifest.files.length,33);for(const f of manifest.files){const b=await bytes('apps/webxr/dist/'+f.file);assert.equal(hash(b),f.sha256);assert.equal(b.length,f.bytes);}
+const paths=['docs/evidence/2026-11-02-bench-presentation-desktop.json','docs/evidence/2026-11-02-presentation-inspection-final.json','docs/evidence/2026-11-02-presentation-separation.json','docs/evidence/2026-11-02-bench-presentation-performance-before.json','docs/evidence/2026-11-02-bench-presentation-performance-after.json'];
+const reports=[];for(const file of paths){const result=await read(file);assert.equal(result.status,'passed',file);assert.equal(result.physicalQuestValidation,'pending');reports.push({file,sha256:hash(await bytes(file)),result});}
+const [bench,inspection,separation,before,after]=reports.map(r=>r.result);assert.equal(bench.checks.length,3);assert.equal(inspection.checks.length,3);assert.equal(separation.engines.length,3);
+for(const e of separation.engines){assert.ok(e.audit.passed&&e.homeTransformsRestored);assert.equal(e.reassemblyCycles,3);assert.equal(e.labelViews.length,3);assert.equal(e.audit.checks.length,21);assert.ok(e.labelViews.every(v=>v.labels.length===7&&v.labels.every(l=>l.errorPx<1)));}
+for(const c of bench.captureStates)if(/(?:bench-running|resumed|thermal-only|effects-off)\.png$/.test(c.file)){assert.equal(c.frozenReason,null,c.file+' must be operating');assert.equal(c.phase,'Running');}
+assert.deepEqual(before.conditions,after.conditions,'Performance conditions differ');const performance=[];
+for(const sample of before.samples){const other=after.samples.find(s=>s.engine===sample.engine&&s.mode===sample.mode);assert.ok(other);performance.push({engine:sample.engine,mode:sample.mode,before:{fps:sample.fps,p95Ms:sample.p95Ms,maxMs:sample.maxMs,draws:sample.snapshot.drawCalls},after:{fps:other.fps,p95Ms:other.p95Ms,maxMs:other.maxMs,draws:other.snapshot.drawCalls}});}
+const screenshots=[];for(const file of new Set(reports.flatMap(r=>r.result.screenshots??[]))){const b=await bytes(file);screenshots.push({file,sha256:hash(b),bytes:b.length});}
+const report={recordedAt:new Date().toISOString(),checkpoint,branch:'deadline/quest-webxr',status:'passed',published:false,remotePush:false,physicalQuestValidation:'pending',audibleSoundReview:'pending',
+  checks:{applicationTests:39,productionFiles:33,desktopOperatingEngines:3,desktopInspectionEngines:3,separatedViews:9,reassembledViews:3,separationPairsPerEngine:21,animatedReassemblyCyclesPerEngine:3,labelProjectionErrorLimitPx:1,runtimeLogSHA256:hash(log)},
+  preservation:{backup:{file:backup,sha256:backupSHA},files:[...protectedFiles.values()],unchangedModelFiles:modelFiles,protectedSourceChanges:[]},productionBuild:manifest,
+  reports:reports.map(({file,sha256})=>({file,sha256,status:'passed'})),screenshots,performance:{conditions:before.conditions,comparison:performance},
+  limitation:'Implementation tests do not validate physical accuracy. Desktop performance and previews do not establish Quest operation, readability, sound or performance.',nextReviewableTask:'Physical Quest checklist in docs/BENCH_PRESENTATION.md'};
+await writeFile(new URL('docs/evidence/2026-11-02-bench-presentation.json',root),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:'passed',protectedFiles:protectedFiles.size,screenshots:screenshots.length,applicationTests:39,productionFiles:33,physicalQuestValidation:'pending'}));

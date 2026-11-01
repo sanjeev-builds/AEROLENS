@@ -1,0 +1,735 @@
+{
+  "kind": "Separated module inspection from three directions; desktop only",
+  "engines": [
+    {
+      "kind": "turbofan",
+      "audit": {
+        "clearance": 0.65,
+        "passed": true,
+        "checks": [
+          {
+            "a": "fan",
+            "b": "compressor",
+            "gap": 0.6499999999999995,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "combustor",
+            "gap": 4.750000047683719,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "turbine",
+            "gap": 7.240002286434178,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "nozzle",
+            "gap": 9.335434192121033,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "casing",
+            "gap": 1.239013811213599,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "shaft",
+            "gap": 1.302332113490673,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "combustor",
+            "gap": 0.6500000000000014,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "turbine",
+            "gap": 3.14000223875046,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "nozzle",
+            "gap": 5.235434144437315,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "casing",
+            "gap": 2.1253667313156317,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "shaft",
+            "gap": 2.125366731315629,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "turbine",
+            "gap": 0.6499999999999995,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "nozzle",
+            "gap": 2.745431905686855,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "casing",
+            "gap": 2.3534353993360986,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "shaft",
+            "gap": 2.353435399336099,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "nozzle",
+            "gap": 0.6499999999999986,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "casing",
+            "gap": 2.457706938703796,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "shaft",
+            "gap": 2.4577069387037938,
+            "passed": true
+          },
+          {
+            "a": "nozzle",
+            "b": "casing",
+            "gap": 2.6734478279339586,
+            "passed": true
+          },
+          {
+            "a": "nozzle",
+            "b": "shaft",
+            "gap": 2.7102229076172084,
+            "passed": true
+          },
+          {
+            "a": "casing",
+            "b": "shaft",
+            "gap": 7.984257415653138,
+            "passed": true
+          }
+        ]
+      },
+      "labelViews": [
+        {
+          "name": "oblique",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0005118323505555378
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.00045839041043569344
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.0006053161946003091
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.0003388673703507638
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.0005103515746711974
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.0006784747881454812
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.0004532940656863641
+            }
+          ]
+        },
+        {
+          "name": "reverse",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0004864903052042581
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.0003539464018001842
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.0002357597546612995
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.0005324879824420069
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.0002220699671107346
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.0005257357358959931
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.00019558074931439574
+            }
+          ]
+        },
+        {
+          "name": "above",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0003216446824773505
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.00043824201106949513
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.00031997722435460384
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.00041830926077196176
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.0002988173554386457
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.0005558252629066586
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.00048814951204124003
+            }
+          ]
+        }
+      ],
+      "reassemblyCycles": 3,
+      "homeTransformsRestored": true
+    },
+    {
+      "kind": "turbojet",
+      "audit": {
+        "clearance": 0.65,
+        "passed": true,
+        "checks": [
+          {
+            "a": "fan",
+            "b": "compressor",
+            "gap": 0.6500000000000012,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "combustor",
+            "gap": 4.750000047683718,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "turbine",
+            "gap": 7.240002286434177,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "nozzle",
+            "gap": 9.335434192121037,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "casing",
+            "gap": 1.483557432642509,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "shaft",
+            "gap": 1.5460124957823498,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "combustor",
+            "gap": 0.6500000000000004,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "turbine",
+            "gap": 3.1400022387504594,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "nozzle",
+            "gap": 5.235434144437319,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "casing",
+            "gap": 0.9192388155425123,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "shaft",
+            "gap": 0.9192388155425097,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "turbine",
+            "gap": 0.6499999999999995,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "nozzle",
+            "gap": 2.745431905686859,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "casing",
+            "gap": 1.1473413516894786,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "shaft",
+            "gap": 1.14734135168948,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "nozzle",
+            "gap": 0.6500000000000021,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "casing",
+            "gap": 1.2515790229306745,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "shaft",
+            "gap": 1.251579022930677,
+            "passed": true
+          },
+          {
+            "a": "nozzle",
+            "b": "casing",
+            "gap": 1.4751848593447683,
+            "passed": true
+          },
+          {
+            "a": "nozzle",
+            "b": "shaft",
+            "gap": 1.5193378827212427,
+            "passed": true
+          },
+          {
+            "a": "casing",
+            "b": "shaft",
+            "gap": 5.572001584106902,
+            "passed": true
+          }
+        ]
+      },
+      "labelViews": [
+        {
+          "name": "oblique",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0003092416886719118
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.0000760881550593723
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.000525106581379243
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.0005462951886125371
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.0004404579131624609
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.00022266674354189065
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.000387042891127674
+            }
+          ]
+        },
+        {
+          "name": "reverse",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0004569144395407348
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.0005094080077710953
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.00024107921551259467
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.0005699193322730097
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.00011159984030393136
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.00035761604812704835
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.0002791614359404246
+            }
+          ]
+        },
+        {
+          "name": "above",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.00039075277312526706
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.0003492747736196618
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.0004878937523580819
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.00037169521085456277
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.00030042394016887886
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.0006019735269574616
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.00035391129974070675
+            }
+          ]
+        }
+      ],
+      "reassemblyCycles": 3,
+      "homeTransformsRestored": true
+    },
+    {
+      "kind": "turboprop",
+      "audit": {
+        "clearance": 0.65,
+        "passed": true,
+        "checks": [
+          {
+            "a": "fan",
+            "b": "compressor",
+            "gap": 0.6500000000000012,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "combustor",
+            "gap": 4.948519847989085,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "turbine",
+            "gap": 7.4385220867395425,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "nozzle",
+            "gap": 9.533953992426401,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "casing",
+            "gap": 1.549502981487259,
+            "passed": true
+          },
+          {
+            "a": "fan",
+            "b": "shaft",
+            "gap": 1.289381156863395,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "combustor",
+            "gap": 0.6499999999999997,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "turbine",
+            "gap": 3.140002238750457,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "nozzle",
+            "gap": 5.235434144437314,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "casing",
+            "gap": 3.3622726476548874,
+            "passed": true
+          },
+          {
+            "a": "compressor",
+            "b": "shaft",
+            "gap": 3.3622726476548848,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "turbine",
+            "gap": 0.6499999999999986,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "nozzle",
+            "gap": 2.7454319056868557,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "casing",
+            "gap": 3.5898696391754554,
+            "passed": true
+          },
+          {
+            "a": "combustor",
+            "b": "shaft",
+            "gap": 3.5898696391754505,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "nozzle",
+            "gap": 0.6500000000000004,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "casing",
+            "gap": 3.694467275605191,
+            "passed": true
+          },
+          {
+            "a": "turbine",
+            "b": "shaft",
+            "gap": 3.694467275605187,
+            "passed": true
+          },
+          {
+            "a": "nozzle",
+            "b": "casing",
+            "gap": 3.664781491447197,
+            "passed": true
+          },
+          {
+            "a": "nozzle",
+            "b": "shaft",
+            "gap": 3.5202320306363117,
+            "passed": true
+          },
+          {
+            "a": "casing",
+            "b": "shaft",
+            "gap": 10.456913671166951,
+            "passed": true
+          }
+        ]
+      },
+      "labelViews": [
+        {
+          "name": "oblique",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.00044099810400669904
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.00040390244450368075
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.0003421202236798289
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.00026093625952668836
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.000194268103968396
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.0003978247789515177
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.00008709071971195284
+            }
+          ]
+        },
+        {
+          "name": "reverse",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0002686082401327805
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.0004052856832770719
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.0006140435588497673
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.0004908114608572862
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.00011093095165744299
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.00017961620323338602
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.0006373257490387581
+            }
+          ]
+        },
+        {
+          "name": "above",
+          "labels": [
+            {
+              "id": "fan",
+              "errorPx": 0.0004683005868200076
+            },
+            {
+              "id": "compressor",
+              "errorPx": 0.00041347091788681043
+            },
+            {
+              "id": "combustor",
+              "errorPx": 0.0001441654305972311
+            },
+            {
+              "id": "turbine",
+              "errorPx": 0.00018315755102449408
+            },
+            {
+              "id": "nozzle",
+              "errorPx": 0.0003577409328091748
+            },
+            {
+              "id": "casing",
+              "errorPx": 0.0004957804651994829
+            },
+            {
+              "id": "shaft",
+              "errorPx": 0.00048724728858181904
+            }
+          ]
+        }
+      ],
+      "reassemblyCycles": 3,
+      "homeTransformsRestored": true
+    }
+  ],
+  "screenshots": [
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-separated-oblique.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-separated-reverse.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-separated-above.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbofan-reassembled.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-separated-oblique.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-separated-reverse.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-separated-above.png",
+    "docs/submission/screenshots/bench-presentation-v2/turbojet-reassembled.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-separated-oblique.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-separated-reverse.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-separated-above.png",
+    "docs/submission/screenshots/bench-presentation-v2/turboprop-reassembled.png"
+  ],
+  "physicalQuestValidation": "pending",
+  "status": "passed"
+}

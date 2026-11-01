@@ -1,6 +1,18 @@
 # AeroLens project status — 2026-11-01
 
-## Current operating test bench - 2026-11-02 local / 2026-11-01 UTC
+## Current focused bench presentation - 2026-11-02
+
+**Presentation refined on preserved checkpoint `1ec8fe0`; no simulation scope/equations changed. Physical Quest operation, performance and sound quality remain pending.** [Current handoff, scaling and exact Quest steps](BENCH_PRESENTATION.md), [Argon handoff](submission/ARGON_HANDOFF.md). Recovery archive `.local/backups/AeroLens-bench-presentation-before-20261102.zip` is hash recorded.
+
+Wider bounded route arrows (64 core, plus 32 TF bypass) replace faint marks; teal core/blue bypass and a compact legend distinguish paths. Cutaway projects the schematic onto the exposed passage section. Translucent internal gas bands, Tt3/Tt4/Tt5 labels and a 288..1450 K scale clarify thermal mode without changing source materials; the estimated wall temperature stays separate. Primary status/start-stop/throttle/RPM/Tt4 remain accessible; secondary stations and sound/playback collapse into sections. A larger responsive dialog and spatial trend page show separate RPM and Tt4 °C plots with elapsed seconds. Existing tours/inspection, model state and audio remain preserved.
+
+39 application tests, the 33-file production build, all-engine operating browser journeys and inspection/tour regressions pass. Live effects are checked while Running with no freeze reason; real-RAF arrow/rotor movement, thermal-off appearance, cutaway gating, Resume, compact controls and spatial section commands are checked. Fresh separation evidence covers nine angles plus three reassembled views, all 21 pair clearances, label projection error <1px, and three animated cycles per engine in addition to existing eight-cycle Node tests. [New evidence inventory](evidence/2026-11-02-bench-presentation.json). Validated source assets, original evidence, simulation/drive/path/audio code and model assumptions remain unchanged.
+
+Matched desktop before/after: Edge 1600x1000 DPR1 light cutaway, sound off, 3s warm-up/5s actual RAF. Inspection ~59.9 FPS/16.8ms p95 in both. Operating fan59.9->59.9, jet59.9->57.9, prop59.9->59.7; p95 stays16.8ms, but after max50.1ms/9 gaps >25ms on jet and33.2ms/1 gap on prop. Draws remain143/132/239 with both overlays. No sustained-performance or Quest conclusion follows; tail variability is retained, with cause unestablished.
+
+**Exact next reviewable task:** execute the [five-point physical Quest review](BENCH_PRESENTATION.md#exact-physical-quest-review---pending), including readability of arrows/gas scale/plots, explicit Resume after separation, low-volume sound audition and >=30s actual device recording per engine. Software checks do not establish physical accuracy of the assumed model. Nothing published or pushed.
+
+## Preserved operating test bench (`1ec8fe0`) - 2026-11-02 local / 2026-11-01 UTC
 
 **The shared three-engine operating demonstration is implemented and desktop verified. Physical Quest acceptance and audible sound review remain pending.** Preserved start `695ffaa`; recovery archive `.local/backups/AeroLens-before-test-bench-20261101.zip`; first connected milestone `a77d4e0`. [Current launch/controls/evidence and exact device checklist](OPERATING_BENCH.md), [equations/references/assumptions](OPERATING_MODEL.md), [Argon handoff](submission/ARGON_HANDOFF.md).
 

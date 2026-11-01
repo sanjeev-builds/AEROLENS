@@ -2,7 +2,7 @@ import { browserDriver,delay,root } from './browser-driver.mjs';
 import { mkdir,writeFile,readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-const captureFolder='docs/submission/screenshots/test-bench-v1/inspection';
+const captureFolder='docs/submission/screenshots/bench-presentation-v2/inspection';
 const browser=await browserDriver(),output=join(root,captureFolder);await mkdir(output,{recursive:true});
 const stage=process.argv[2]??'final',report={stage,kind:'Isolated desktop WebGL checks and spatial preview; not physical Quest',recordedAt:new Date().toISOString(),checks:[],screenshots:[],physicalQuestValidation:'pending'};
 const snap=()=>browser.evaluate('window.AeroLens.snapshot()');
@@ -56,5 +56,5 @@ try{
   }
   report.status='passed';report.errors=browser.events.filter(e=>e.method==='Runtime.exceptionThrown');assert.equal(report.errors.length,0);
 }catch(error){report.status='failed';report.error=error.stack;await capture('failure');throw error;}
-finally{await browser.close();await writeFile(join(root,'docs/evidence/2026-11-01-operating-inspection-'+stage+'.json'),JSON.stringify(report,null,2)+'\n');}
+finally{await browser.close();await writeFile(join(root,'docs/evidence/2026-11-02-presentation-inspection-'+stage+'.json'),JSON.stringify(report,null,2)+'\n');}
 console.log(JSON.stringify({stage,status:report.status,engines:report.checks.length,screenshots:report.screenshots.length,physicalQuestValidation:'pending'}));

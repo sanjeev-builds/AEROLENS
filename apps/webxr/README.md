@@ -2,7 +2,7 @@
 
 Local browser application with turbofan, turbojet and turboprop. This is a WebXR implementation, not a native application or APK. Physical Quest acceptance is pending.
 
-The current build retains one desktop inspector/action dock and five-station tours, and adds a connected educational **Test Bench** for all engines: transient throttle/spools, readings, schematic airflow/gas thermal, original synthesized sound and a bounded experiment/trend. Bounds-based separation uses dedicated casing/shaft lanes and freezes operation. The spatial panel appears in immersive VR or an explicitly labelled preview. [Current controls, equations, evidence and Quest checklist](../../docs/OPERATING_BENCH.md).
+The current build retains one desktop inspector/action dock and five-station tours, and adds a connected educational **Test Bench** for all engines: transient throttle/spools, readings, schematic airflow/gas thermal, original synthesized sound and a bounded experiment/trend. Bounds-based separation uses dedicated casing/shaft lanes and freezes operation. The spatial panel appears in immersive VR or an explicitly labelled preview. [Current controls, equations, evidence and Quest checklist](../../docs/BENCH_PRESENTATION.md).
 
 From `C:\Users\Sanjeev\Desktop\AEROLENS`:
 
@@ -34,7 +34,7 @@ npm.cmd --prefix apps/webxr run test:separation
 npm.cmd --prefix apps/webxr run test:performance
 ```
 
-Browser commands launch installed Edge headlessly in isolated test profiles; run performance separately from other heavy checks. New captures go to `docs/submission/screenshots/test-bench-v1/`, with separate operating, inspection, separation and performance reports under `docs/evidence/2026-11-01-*`. Original reports/images remain intact. No personal tabs or physical headset are used. XR tests use mocks/state simulation; deterministic operating journeys label synthetic model-clock advances. Performance samples use actual RAF. Audio graph checks run muted and do not audition sound. Preservation/package verification is `node tools/Verify-OperatingBench.mjs`; older milestone verifiers intentionally write historical reports and should not be used to record this build.
+Browser commands launch installed Edge headlessly in isolated test profiles; run performance separately from other heavy checks. New captures go to `docs/submission/screenshots/bench-presentation-v2/`, with separate operating, inspection, separation and performance reports under `docs/evidence/2026-11-02-*`. Original reports/images remain intact. No personal tabs or physical headset are used. XR tests use mocks/state simulation; deterministic operating journeys label synthetic model-clock advances. Performance samples use actual RAF. Audio graph checks run muted and do not audition sound. Preservation/package verification is `node tools/Verify-BenchPresentation.mjs`; older milestone verifiers intentionally write historical reports and should not be used to record this build.
 
 Detailed operation, USB connection, measured geometry and limitations: [deadline handoff](../../docs/WEBXR_DEADLINE.md). Submission copy: [Argon handoff](../../docs/submission/ARGON_HANDOFF.md).
 
