@@ -1,6 +1,7 @@
 import * as T from './three.mjs';
 import { buildTurbofan } from '../../../asset-pipeline/src/builders/turbofan.mjs';
 import { buildGasEngine } from './engines/gas.mjs';
+import { styleRuntimeMaterials } from './runtime-style.mjs';
 
 export const ENGINE_OPTIONS=[{id:'turbofan',name:'Turbofan',summary:'A large fan moves air through the core and around a bypass duct.'},
   {id:'turbojet',name:'Turbojet',summary:'The core accelerates exhaust directly to produce jet thrust.'},
@@ -55,29 +56,31 @@ export function createEngine({kind='turbofan',quality='mobile'}={}) {
   if(quality==='mobile')lighten(assembly.root);
   const root=assembly.root,picks=[];
   root.traverse(o=>{if(o.isMesh&&o.visible){picks.push(o);o.frustumCulled=true;}});
+  const appearance=styleRuntimeMaterials(root);
   const localPlane=new T.Plane(new T.Vector3(0,0,-1),0),clipPlane=localPlane.clone();let cutaway=false;
   const homes=new Map(Object.entries(assembly.groups).map(([id,g])=>[id,g.position.clone()]));
   const rotorHomes=assembly.rotors.map(r=>r.rotation.x);
   const homeBounds=new T.Box3().setFromObject(root),center=homeBounds.getCenter(new T.Vector3());
   const offsets={fan:[-1.8,0,0],compressor:[-.85,0,0],combustor:[.35,0,0],turbine:[1.3,0,0],nozzle:[2.2,0,0],casing:[0,1.8,0],shaft:[0,-1.35,0]};
   const components=assembly.components.map(c=>({...c,description:c.id==='shaft'?'Shafts transmit torque between turbine and compressor. Bearings support rotation. This generic demonstration does not show a mechanically reviewed spool coupling.':c.description}));
-  let phase=0,playing=false,separation=0,targetSeparation=0,disposed=false,selected=null;
-  function layout(){for(const [id,g] of Object.entries(assembly.groups)){g.position.copy(homes.get(id));const offset=offsets[id]??[0,0,0];g.position.addScaledVector(new T.Vector3(...offset),separation);}}
+  const offsetVectors=Object.fromEntries(Object.entries(offsets).map(([id,offset])=>[id,new T.Vector3(...offset)]));
+  let phase=0,playing=false,separation=0,targetSeparation=0,disposed=false,selected=null,highlighted=[];
+  function layout(){for(const [id,g] of Object.entries(assembly.groups)){g.position.copy(homes.get(id));if(offsetVectors[id])g.position.addScaledVector(offsetVectors[id],separation);}}
   function setCutaway(value){cutaway=value;for(const m of assembly.materialMap.values()){m.clippingPlanes=value?[clipPlane]:[];m.needsUpdate=true;}}
-  function setSelected(id){if(id!==null&&!components.some(c=>c.id===id))throw new Error('Unknown component');selected=id;
-    for(const m of new Set(picks.map(p=>p.material))){const matches=picks.some(p=>p.material===m&&p.userData.componentId===id);m.emissive.set(matches?0x175c63:0);}}
+  function setHighlights(ids){if(ids.some(id=>!components.some(c=>c.id===id)))throw new Error('Unknown component');highlighted=[...new Set(ids)];selected=highlighted[0]??null;appearance.highlight(highlighted);}
+  function setSelected(id){setHighlights(id===null?[]:[id]);}
   function setPlaying(value){playing=!!value;}
   function reset(){phase=0;playing=false;separation=targetSeparation=0;setCutaway(false);setSelected(null);layout();assembly.rotors.forEach((r,i)=>r.rotation.x=rotorHomes[i]);assembly.animateMechanism?.(0);}
   return {root,groups:assembly.groups,components,picks,reference,stats:measure(root),quality,kind,markingDiagnostics,
     buildMilliseconds:performance.now()-started,center,length:homeBounds.max.x-homeBounds.min.x,homeBounds,
-    setSelected,reset,setCutaway,setPlaying,
+    setSelected,setHighlights,getHighlighted:()=>[...highlighted],reset,setCutaway,setPlaying,
     setSeparated(value,{immediate=false}={}){targetSeparation=value?1:0;if(immediate){separation=targetSeparation;layout();}},
     snapshot:()=>({kind,quality,selected,playing,cutaway,separation,targetSeparation,phase,disposed}),
-    raycast(raycaster){return raycaster.intersectObjects(picks,false).filter(hit=>!cutaway||clipPlane.distanceToPoint(hit.point)>=-1e-7);},
+    raycast(raycaster){root.updateWorldMatrix(true,true);return raycaster.intersectObjects(picks,false).filter(hit=>!cutaway||clipPlane.distanceToPoint(hit.point)>=-1e-7);},
     update(delta=0){if(disposed)throw new Error('Disposed engine cannot update');
       if(playing){phase+=Math.max(0,Math.min(delta,.1));assembly.rotors.forEach((r,i)=>r.rotation.x=rotorHomes[i]+phase*(assembly.rotorDefinitions?.[i]?.illustrativeRate??(i===0?.7:1.1)));assembly.animateMechanism?.(phase);}
-      separation+=(targetSeparation-separation)*(1-Math.exp(-Math.max(0,delta)*7));if(Math.abs(separation-targetSeparation)<1e-5)separation=targetSeparation;layout();
-      root.updateWorldMatrix(true,true);if(cutaway)clipPlane.copy(localPlane).applyMatrix4(root.matrixWorld);},
+      if(separation!==targetSeparation){separation+=(targetSeparation-separation)*(1-Math.exp(-Math.max(0,delta)*7));if(Math.abs(separation-targetSeparation)<1e-5)separation=targetSeparation;layout();}
+      if(cutaway){root.updateWorldMatrix(true,false);clipPlane.copy(localPlane).applyMatrix4(root.matrixWorld);}},
     dispose(){if(disposed)return;disposed=true;root.removeFromParent();assembly.dispose();}};
 }
 

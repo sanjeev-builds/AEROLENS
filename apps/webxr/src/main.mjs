@@ -5,7 +5,7 @@ import { ENGINE_OPTIONS,createEngine,recenterPose,percentile } from './runtime.m
 import { createPanel } from './panel.mjs';
 import { probeXR,beginXR,endXR } from './xr-session.mjs';
 import { DESIGN,installDesign,presentation } from './design.mjs';
-import { fitBounds,boundsCorners } from './framing.mjs';
+import { fitPoints,meshBoundsPoints } from './framing.mjs';
 
 installDesign(document.documentElement);
 const $=selector=>document.querySelector(selector);
@@ -17,17 +17,17 @@ let recording=false,recorded=[],recordStarted=null,lastReport=null,capabilities=
 let spatialPreview=parameters.get('spatialPreview')==='1',viewRect=null;
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;
 renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');renderer.xr.setFramebufferScaleFactor(.85);renderer.xr.setFoveation(1);
 renderer.localClippingEnabled=true;renderer.info.autoReset=false;$('#stage').append(renderer.domElement);
-const scene=new T.Scene();scene.background=new T.Color(0x07131b);scene.fog=new T.Fog(0x07131b,8,24);
+const scene=new T.Scene();scene.background=new T.Color(DESIGN.bg);scene.fog=new T.Fog(DESIGN.bg,8,24);
 const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer),environment=pmrem.fromScene(room,.045);
-scene.environment=environment.texture;scene.environmentIntensity=.65;room.dispose();pmrem.dispose();
-scene.add(new T.HemisphereLight(0xa7dce9,0x1a2c3a,1.6));
-const key=new T.DirectionalLight(0xe5f3ff,2.6);key.position.set(-3,5,3);scene.add(key);
-const rim=new T.DirectionalLight(0x6ebbc4,1.5);rim.position.set(3,2,-4);scene.add(rim);
+scene.environment=environment.texture;scene.environmentIntensity=.6;room.dispose();pmrem.dispose();
+scene.add(new T.HemisphereLight(0xb8cdd7,0x132530,1.2));
+const key=new T.DirectionalLight(0xe5f3ff,2.1);key.position.set(-3,5,3);scene.add(key);
+const rim=new T.DirectionalLight(0x90b8c1,1.1);rim.position.set(3,2,-4);scene.add(rim);
 const floorGroup=new T.Group();scene.add(floorGroup);
-const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:0x0b202b,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.005;floorGroup.add(floor);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:0x0b1b24}));floor.rotation.x=-Math.PI/2;floor.position.y=-.005;floorGroup.add(floor);
 const grid=new T.GridHelper(30,60,0x22424e,0x102d39);grid.material.transparent=true;grid.material.opacity=.32;floorGroup.add(grid);
 const camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.03,60);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.minDistance=.7;orbit.maxDistance=8;
@@ -37,11 +37,11 @@ const trim=new T.Mesh(new T.TorusGeometry(.95,.006,6,100),new T.MeshBasicMateria
 const panel=createPanel(action);panel.mesh.rotation.y=-.23;lab.add(panel.mesh);
 const raycaster=new T.Raycaster(),rotation=new T.Matrix4(),controllers=[];
 
-function applyPresentation(){const mode=presentation({immersive,preview:spatialPreview});panel.mesh.visible=mode.spatialVisible;document.body.classList.toggle('immersive',immersive);document.body.classList.toggle('spatial-preview',mode.preview);platform.visible=immersive||spatialPreview;grid.material.opacity=immersive?.18:.08;$('#viewer-hint').textContent=mode.preview?'SPATIAL UI PREVIEW · Desktop simulation, not headset validation':'Drag to orbit · Scroll to zoom · Select a component';}
-function desktopBounds(){const bounds=new T.Box3().setFromObject(engine.root);if(spatialPreview)bounds.union(new T.Box3().setFromObject(panel.mesh));return bounds;}
+function applyPresentation(){const mode=presentation({immersive,preview:spatialPreview});panel.mesh.visible=mode.spatialVisible;document.body.classList.toggle('immersive',immersive);document.body.classList.toggle('spatial-preview',mode.preview);platform.visible=immersive||spatialPreview;floor.visible=immersive||spatialPreview;grid.material.opacity=immersive?.18:.08;$('#viewer-hint').textContent=mode.preview?'SPATIAL UI PREVIEW · Desktop simulation, not headset validation':'Drag to orbit · Scroll to zoom · Select a component';}
+function desktopPoints(){return [...meshBoundsPoints(engine.root),...(spatialPreview?meshBoundsPoints(panel.mesh):[])];}
 function fitDesktop({preserveDirection=false}={}){if(immersive)return;viewRect=$('#viewport').getBoundingClientRect();camera.aspect=viewRect.width/Math.max(1,viewRect.height);camera.updateProjectionMatrix();if(!engine)return;
   const direction=preserveDirection?camera.position.clone().sub(orbit.target):new T.Vector3(0,.16,1);
-  const fit=fitBounds(desktopBounds(),{aspect:camera.aspect,fov:camera.fov,direction});camera.position.copy(fit.position);orbit.target.copy(fit.center);camera.lookAt(fit.center);orbit.update();}
+  const fit=fitPoints(desktopPoints(),{aspect:camera.aspect,fov:camera.fov,direction});camera.position.copy(fit.position);orbit.target.copy(fit.center);camera.lookAt(fit.center);orbit.update();}
 function poseDesktop(){lab.position.set(0,0,0);lab.rotation.set(0,0,0);floorGroup.position.y=0;place();applyPresentation();fitDesktop();}
 function place(height=1.65){engineMount.position.set(-.42,height-.22,-2.5);panel.mesh.position.set(1.08,height-.12,-2.03);platform.position.set(-.42,Math.max(.15,height-1.02),-2.5);}
 function recenter(){if(!immersive){poseDesktop();return;}const head=renderer.xr.getCamera();
@@ -196,7 +196,7 @@ window.AeroLens={snapshot:()=>({...currentMetrics,capabilities,state:engine?.sna
   activeEngineCount:engineMount.children.length,rendererGeometries:renderer.info.memory.geometries,error:errorMessage,
   labPosition:lab.position.toArray(),labYaw:lab.rotation.y,
   presentation:presentation({immersive,preview:spatialPreview}),viewport:viewRect?{left:viewRect.left,top:viewRect.top,width:viewRect.width,height:viewRect.height}:null,
-  engineProjectedCorners:engine?boundsCorners(new T.Box3().setFromObject(engine.root)).map(p=>p.project(camera).toArray()):[],
+  engineProjectedCorners:engine?meshBoundsPoints(engine.root).map(p=>p.project(camera).toArray()):[],
   panelProjectedCorners:[[-.5,-.625],[.5,.625]].map(([x,y])=>panel.mesh.localToWorld(new T.Vector3(x,y,0)).project(camera).toArray())}),
   selectComponent:select,action,ready:true,
   testPanelControl(id){const uv=panel.buttonUv(id);if(!uv)return false;
