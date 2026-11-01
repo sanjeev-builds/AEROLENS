@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-01",
+  "scope": "Saved turbofan artifact audit and preparation for Blender editable-master validation",
+  "artifactModified": false,
+  "checks": {
+    "pipelineTests": {"passed": 7, "failed": 0, "command": "node --test --test-isolation=none asset-pipeline/tests/pipeline.test.mjs"},
+    "upstreamEngineSuite": {"status": "passed", "engines": 7, "command": "npm.cmd run test:engines", "workingDirectory": "upstream/mechanica"},
+    "upstreamPinLockLicense": "passed via tools/Setup-Upstream.ps1 -VerifyOnly from project root",
+    "savedArtifactAudit": "passed; see 2026-11-01-saved-glb-audit.json",
+    "pythonCompile": "passed",
+    "pythonCliHelp": "passed",
+    "pythonBinaryReader": "passed against original GLB: 141 meshes / 172221 stored triangles; invalid header rejected",
+    "powershellParser": "passed",
+    "blenderLauncher": "failed as expected: no Blender executable found",
+    "stagedWhitespaceCheck": "passed",
+    "upstreamWorkingTree": "clean"
+  },
+  "blender": {
+    "executableFound": false,
+    "searched": ["PATH", "AEROLENS/BLENDER environment variables", "Program Files and Program Files (x86)", "LocalAppData Programs", "Downloads/Desktop entries", "Windows uninstall registry", "application registration", "running processes", "common portable/package locations"],
+    "customInstallationsRuledOut": false,
+    "recommendedVersion": "4.5.15 LTS Windows x64",
+    "officialDownloads": "https://download.blender.org/release/Blender4.5/",
+    "bpyExecution": "not run",
+    "master": null,
+    "renders": [],
+    "visualReview": "not performed",
+    "preparedScript": "tools/Blender-Audit-Turbofan.py",
+    "preparedLauncher": "tools/Invoke-BlenderAudit.ps1"
+  },
+  "git": {
+    "initialState": "No commits; all project source untracked",
+    "normalAttempt": "git add --dry-run . failed: Unable to create .git/index.lock: Permission denied",
+    "diagnosis": "Explicit deny-write ACL entries exist on .git; no index.lock existed. Approved execution succeeded, consistent with managed-context restrictions.",
+    "controlsChanged": false,
+    "lockDeleted": false,
+    "approvedStaging": "passed",
+    "sourceCheckpoint": "dddedac",
+    "sourceCheckpointMessage": "Checkpoint AeroLens export audit and Blender validation handoff",
+    "remotePushed": false,
+    "generatedAssetsTracked": false
+  },
+  "backup": {
+    "previous": {"file": ".local/backups/AeroLens-20261031-135406-UTC.zip", "bytes": 2239483, "entries": 162, "sha256": "a4c22706abd1ef9c2395d2c17c5c044851ccfb392827c66b27dc752364dbb559", "crc": "passed", "glbEqualsCurrentOriginal": true},
+    "new": {"file": ".local/backups/AeroLens-AssetAudit-20261101-112213-UTC.zip", "bytes": 1971335, "entries": 40, "sha256": "8a41736cacc5cae18542180fae5ba0d34c3ec26a0f96ff972710b8dc84b4ce03", "verification": "All entries decompressed and SHA-256 compared", "scope": "Source/audit handoff snapshot and five original asset-delivery files; precedes final Git-result documentation"}
+  },
+  "pending": ["Blender import/API execution", "assembled/interior/close-up Blender evidence", "visual comparison with upstream", "reviewed editable master", "external Khronos conformance validation", "later static Unity import comparison", "later Quest performance measurement"],
+  "nextReviewableTask": "Install/identify Blender 4.5.15, run Invoke-BlenderAudit.ps1, review blender-audit.json and three views against upstream, then approve or defect the candidate editable master before Unity work."
+}
