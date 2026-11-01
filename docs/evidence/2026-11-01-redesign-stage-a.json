@@ -1,0 +1,328 @@
+{
+  "stage": "stage-a",
+  "kind": "Isolated desktop WebGL checks and spatial preview; not physical Quest",
+  "recordedAt": "2026-11-01T14:05:34.170Z",
+  "checks": [
+    {
+      "engine": "turbofan",
+      "status": "passed",
+      "controls": "selection/play/pause/cutaway/separate/reassemble/reset/recenter/detail",
+      "snapshot": {
+        "capabilities": {
+          "supported": false,
+          "code": "unsupported",
+          "message": "This browser does not currently support immersive VR. Desktop controls remain available.",
+          "origin": "http://localhost:5173",
+          "secureContext": true
+        },
+        "state": {
+          "kind": "turbofan",
+          "quality": "mobile",
+          "selected": null,
+          "playing": false,
+          "cutaway": false,
+          "separation": 0,
+          "targetSeparation": 0,
+          "phase": 0,
+          "disposed": false
+        },
+        "selected": null,
+        "busy": false,
+        "recording": false,
+        "lastReport": null,
+        "activeEngineCount": 1,
+        "rendererGeometries": 142,
+        "error": null,
+        "labPosition": [
+          0,
+          0,
+          0
+        ],
+        "labYaw": 0,
+        "presentation": {
+          "spatialVisible": false,
+          "desktopVisible": true,
+          "preview": false
+        },
+        "viewport": {
+          "left": 28,
+          "top": 200.03125,
+          "width": 1204,
+          "height": 663.96875
+        },
+        "engineProjectedCorners": [
+          [
+            -0.3826731237655517,
+            -0.26431351532802905,
+            0.9830673728397951
+          ],
+          [
+            0.38267312376555174,
+            -0.26431351532802905,
+            0.9830673728397951
+          ],
+          [
+            -0.40045777393927184,
+            0.4800959935868177,
+            0.9822339346448803
+          ],
+          [
+            0.4004577739392719,
+            0.4800959935868177,
+            0.9822339346448803
+          ],
+          [
+            -0.7173433858816317,
+            -0.8599999999999997,
+            0.9673837930996793
+          ],
+          [
+            0.7173433858816318,
+            -0.8599999999999997,
+            0.9673837930996793
+          ],
+          [
+            -0.782485857401647,
+            0.5404654124364576,
+            0.964331035618054
+          ],
+          [
+            0.7824858574016472,
+            0.5404654124364576,
+            0.964331035618054
+          ]
+        ],
+        "panelProjectedCorners": [
+          [
+            0.6634676862908376,
+            -0.633819762680727,
+            0.9749803187277846
+          ],
+          [
+            1.5545363444787328,
+            0.880560294526746,
+            0.9691451040840807
+          ]
+        ]
+      }
+    },
+    {
+      "engine": "turbojet",
+      "status": "passed",
+      "controls": "selection/play/pause/cutaway/separate/reassemble/reset/recenter/detail",
+      "snapshot": {
+        "capabilities": {
+          "supported": false,
+          "code": "unsupported",
+          "message": "This browser does not currently support immersive VR. Desktop controls remain available.",
+          "origin": "http://localhost:5173",
+          "secureContext": true
+        },
+        "state": {
+          "kind": "turbojet",
+          "quality": "mobile",
+          "selected": null,
+          "playing": false,
+          "cutaway": false,
+          "separation": 0,
+          "targetSeparation": 0,
+          "phase": 0,
+          "disposed": false
+        },
+        "selected": null,
+        "busy": false,
+        "recording": false,
+        "lastReport": null,
+        "activeEngineCount": 1,
+        "rendererGeometries": 131,
+        "error": null,
+        "labPosition": [
+          0,
+          0,
+          0
+        ],
+        "labYaw": 0,
+        "presentation": {
+          "spatialVisible": false,
+          "desktopVisible": true,
+          "preview": false
+        },
+        "viewport": {
+          "left": 28,
+          "top": 200.03125,
+          "width": 1204,
+          "height": 663.96875
+        },
+        "engineProjectedCorners": [
+          [
+            -0.4134868882040487,
+            -0.15188184078361153,
+            0.9811604304252864
+          ],
+          [
+            0.4134868882040486,
+            -0.15188184078361153,
+            0.9811604304252864
+          ],
+          [
+            -0.42678144029124804,
+            0.3667322476286932,
+            0.9805225266628584
+          ],
+          [
+            0.42678144029124787,
+            0.3667322476286932,
+            0.9805225266628584
+          ],
+          [
+            -0.8076713453735358,
+            -0.6940300113144372,
+            0.9622465364731054
+          ],
+          [
+            0.8076713453735355,
+            -0.6940300113144372,
+            0.9622465364731054
+          ],
+          [
+            -0.8600000000000003,
+            0.31589486099846653,
+            0.9597356850017607
+          ],
+          [
+            0.86,
+            0.31589486099846653,
+            0.9597356850017607
+          ]
+        ],
+        "panelProjectedCorners": [
+          [
+            0.744470785406985,
+            -0.7393680166353552,
+            0.9710691080365764
+          ],
+          [
+            1.826862536068597,
+            1.0352378271168643,
+            0.9630784573348102
+          ]
+        ]
+      }
+    },
+    {
+      "engine": "turboprop",
+      "status": "passed",
+      "controls": "selection/play/pause/cutaway/separate/reassemble/reset/recenter/detail",
+      "snapshot": {
+        "capabilities": {
+          "supported": false,
+          "code": "unsupported",
+          "message": "This browser does not currently support immersive VR. Desktop controls remain available.",
+          "origin": "http://localhost:5173",
+          "secureContext": true
+        },
+        "state": {
+          "kind": "turboprop",
+          "quality": "mobile",
+          "selected": null,
+          "playing": false,
+          "cutaway": false,
+          "separation": 0,
+          "targetSeparation": 0,
+          "phase": 0,
+          "disposed": false
+        },
+        "selected": null,
+        "busy": false,
+        "recording": false,
+        "lastReport": null,
+        "activeEngineCount": 1,
+        "rendererGeometries": 238,
+        "error": null,
+        "labPosition": [
+          0,
+          0,
+          0
+        ],
+        "labYaw": 0,
+        "presentation": {
+          "spatialVisible": false,
+          "desktopVisible": true,
+          "preview": false
+        },
+        "viewport": {
+          "left": 28,
+          "top": 200.03125,
+          "width": 1204,
+          "height": 663.96875
+        },
+        "engineProjectedCorners": [
+          [
+            -0.3597368930911459,
+            -0.2788841257797738,
+            0.9854550314908774
+          ],
+          [
+            0.359736893091146,
+            -0.2788841257797738,
+            0.9854550314908774
+          ],
+          [
+            -0.3770465194777301,
+            0.4911358954710944,
+            0.9847070229841194
+          ],
+          [
+            0.37704651947773016,
+            0.4911358954710944,
+            0.9847070229841194
+          ],
+          [
+            -0.6602246134744845,
+            -0.8599999999999997,
+            0.9724699233202423
+          ],
+          [
+            0.6602246134744846,
+            -0.8599999999999997,
+            0.9724699233202423
+          ],
+          [
+            -0.7209705167887307,
+            0.5589285840545503,
+            0.9698448838528986
+          ],
+          [
+            0.7209705167887308,
+            0.5589285840545503,
+            0.9698448838528986
+          ]
+        ],
+        "panelProjectedCorners": [
+          [
+            0.5652803036945723,
+            -0.5404406269945965,
+            0.9788256218486534
+          ],
+          [
+            1.2821426466458368,
+            0.7260164726697924,
+            0.974723589774598
+          ]
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/submission/screenshots/redesign-v1/turbofan.png",
+    "docs/submission/screenshots/redesign-v1/turbofan-cutaway.png",
+    "docs/submission/screenshots/redesign-v1/component.png",
+    "docs/submission/screenshots/redesign-v1/turbojet.png",
+    "docs/submission/screenshots/redesign-v1/turboprop.png",
+    "docs/submission/screenshots/redesign-v1/small-viewport.png",
+    "docs/submission/screenshots/redesign-v1/spatial-preview.png"
+  ],
+  "physicalQuestValidation": "pending",
+  "status": "passed",
+  "errors": []
+}

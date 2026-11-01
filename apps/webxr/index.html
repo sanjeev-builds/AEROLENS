@@ -1,26 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AeroLens · Engine Studio</title>
-<meta name="description" content="Explore three aircraft engine architectures in a local WebXR learning studio.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AeroLens · Propulsion studio</title>
+<meta name="description" content="Explore and understand three aircraft engine architectures with AeroLens.">
 <link rel="stylesheet" href="/apps/webxr/src/style.css"><script type="importmap">{"imports":{"three":"/upstream/mechanica/node_modules/three/build/three.module.js"}}</script></head>
-<body><main id="stage" aria-label="Interactive engine studio"></main>
-<header><a href="/" class="brand">AERO<span>LENS</span><small>PROPULSION, IN PERSPECTIVE.</small></a>
+<body><div id="stage" aria-label="Interactive engine viewport"></div>
+<header class="desktop-ui"><a href="/" class="brand" aria-label="AeroLens home">Aero<span>Lens</span><small>PROPULSION STUDIO</small></a>
 <nav class="engine-tabs" aria-label="Engine architecture"><button data-action="engine:turbofan">Turbofan</button><button data-action="engine:turbojet">Turbojet</button><button data-action="engine:turboprop">Turboprop</button></nav>
-<span class="tag"><i></i> LOCAL / WEBXR STUDIO</span></header>
-<section id="sidebar"><p class="eyebrow">ENGINE ARCHITECTURES / 01—03</p><h1>A closer look<br>at propulsion.</h1>
-<div class="engine-heading"><span class="mini-label">NOW EXPLORING</span><h2 id="engine-name">Turbofan</h2><p id="engine-summary">Preparing engine…</p></div>
-<div class="component-card"><span class="mini-label">COMPONENT INSIGHT</span><h3 id="component-name">Select a component</h3><p id="component-description">Click a module to discover its role.</p><div id="component-list" aria-label="Select engine module"></div></div>
-<button id="enter-vr" disabled>Checking VR availability…</button><p id="connection" role="status">Preparing studio…</p>
-<button id="diagnostics" class="text-button">Connection details</button></section>
-<aside id="desktop-controls" aria-label="Studio controls"><div class="control-group"><button data-action="play">Play</button><button data-action="cutaway">Cutaway</button><button data-action="separate">Separate</button></div>
-<div class="control-group"><button data-action="reset">Reset</button><button data-action="recenter">Recenter</button><button data-action="next">Next part</button></div>
-<div class="control-group"><button data-action="quality">Detail: light</button><button data-action="record">Record test</button><button id="download-metrics">Save metrics</button></div>
-<span class="interaction-hint">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK TO SELECT</span></aside>
-<div id="mode-label"><span id="state-cutaway">Assembled exterior</span><span id="state-motion">Motion paused</span></div>
-<footer><span id="quality-note">Light runtime geometry · detailed source preserved</span><span id="metrics">Measuring desktop frames…</span><span id="record-status">No headset result claimed</span><span>WEBXR BROWSER DEMO</span></footer>
-<div id="loading" role="status"><div class="loader"></div><strong id="loading-label">Preparing engine studio…</strong><span>Building one engine at a time</span></div>
+<div class="vr-entry"><button id="enter-vr" disabled>Checking VR…</button><span id="connection" role="status">Preparing studio…</span></div>
+<button data-action="about" class="quiet" aria-label="About AeroLens">About</button></header>
+<main id="workspace" class="desktop-ui">
+<section id="viewer" aria-label="Engine explorer"><div class="viewer-heading"><div><span id="engine-code" class="eyebrow">ARCHITECTURE 01 / 03</span><h1 id="engine-name">Turbofan</h1><p id="engine-summary">Preparing engine…</p></div><div id="mode-label"><span id="state-cutaway">Assembled exterior</span><span id="state-motion">Motion paused</span></div></div>
+<div id="viewport" aria-label="Drag to orbit, scroll to zoom, click a component"></div><p class="viewer-hint" id="viewer-hint">Drag to orbit · Scroll to zoom · Select a component</p></section>
+<aside id="inspector"><div class="inspector-heading"><span class="eyebrow" id="inspector-label">COMPONENT INSIGHT</span><span class="small-badge" id="selection-indicator">Explore</span></div>
+<div id="lesson-progress" hidden><span id="lesson-count"></span><progress id="lesson-bar" max="5" value="1"></progress></div>
+<h2 id="component-name">Explore the engine</h2><p id="component-description">Select a component on the engine or choose one below.</p>
+<p id="component-relation" class="relationship" hidden></p>
+<div id="tour-controls" hidden><button data-action="tour:prev">Previous</button><button data-action="tour:next">Next station</button><button data-action="tour:exit" class="quiet">Exit tour</button></div>
+<button id="start-tour" data-action="tour:start" class="accent" hidden>Start guided tour</button>
+<div class="component-section"><span class="eyebrow">ENGINE MODULES</span><div id="component-list" aria-label="Select engine module"></div></div>
+<p class="scope-note">Generic educational architecture.<br>Motion and separation are illustrative.</p></aside></main>
+<nav id="desktop-controls" class="desktop-ui" aria-label="Engine actions"><div class="control-group primary"><button data-action="play">Play</button><button data-action="cutaway">Cutaway</button><button data-action="separate">Separate</button></div>
+<div class="control-group secondary"><button data-action="reset">Reset</button><button data-action="recenter">Recenter</button><button data-action="next">Next part</button><button data-action="quality">Detail: light</button></div><button id="diagnostics" data-action="diagnostics" class="quiet">Diagnostics</button></nav>
+<dialog id="diagnostics-dialog"><div class="dialog-heading"><h2>Diagnostics</h2><button data-action="diagnostics:close" aria-label="Close diagnostics">Close</button></div>
+<p id="quality-note">Light runtime geometry · detailed source preserved</p><p id="record-status">Physical Quest validation pending</p><pre id="metrics">Measuring desktop frames…</pre>
+<div class="dialog-actions"><button data-action="record">Record test</button><button id="download-metrics">Save metrics</button><button id="connection-details">Connection details</button><button data-action="preview" id="preview-toggle">Spatial UI preview</button></div><pre id="connection-report" hidden></pre>
+<p class="scope-note">Desktop samples and spatial preview are not physical Quest validation.</p></dialog>
+<dialog id="about-dialog"><div class="dialog-heading"><h2>About AeroLens</h2><button data-action="about:close">Close</button></div><p>Inspect generic propulsion architectures and follow their working principles. Shapes, material treatments, speeds and module separation are educational illustrations, not verified commercial-engine specifications.</p><p>This build renders procedural Three.js geometry. The separately audited GLB and Blender candidate remain preserved for later asset production. Misplaced decorative combustor discs are hidden.</p><p>Based on Mechanica by PouyanJay, pinned to a1d52be, under MIT. Rendering uses Three.js r180.</p><p><a href="/mechanica.LICENSE" target="_blank" rel="noopener">Mechanica license</a> · <a href="/three.LICENSE" target="_blank" rel="noopener">Three.js license</a></p><p>WebXR browser application; physical Quest operation and performance pending. No native APK is included.</p></dialog>
+<div id="loading" role="status"><strong id="loading-label">Preparing engine studio…</strong><span>One engine at a time</span></div>
 <div id="toast" role="alert" hidden><span id="toast-message"></span><button id="dismiss-toast" aria-label="Dismiss error">×</button></div>
-<pre id="fatal" role="alert" hidden></pre>
+<pre id="fatal" role="alert" hidden></pre><button id="dismiss-fatal" hidden>Close details</button>
 <script>
 window.AeroLensBoot={origin:location.origin,url:location.href,secureContext:isSecureContext,webxrApi:!!navigator.xr,userAgent:navigator.userAgent,errors:[]};
-for(const name of ['error','unhandledrejection'])addEventListener(name,event=>{const message=event.message||event.reason?.message||String(event.reason||'Module/resource loading error');window.AeroLensBoot.errors.push(message);document.querySelector('#loading').hidden=true;const box=document.querySelector('#fatal');box.hidden=false;box.textContent='AeroLens could not finish this action:\n'+message+'\n\nURL: '+location.href+'\nReload to retry; Connection details can close this panel.';});
-document.querySelector('#diagnostics').onclick=()=>{const box=document.querySelector('#fatal');box.hidden=!box.hidden;if(!box.hidden)box.textContent=JSON.stringify({...window.AeroLensBoot,runtime:window.AeroLens?.snapshot?.()??'not initialized'},null,2)+'\n\nSelect Connection details again to close.';};
+for(const name of ['error','unhandledrejection'])addEventListener(name,event=>{const message=event.message||event.reason?.message||String(event.reason||'Module/resource loading error');window.AeroLensBoot.errors.push(message);document.querySelector('#loading').hidden=true;const box=document.querySelector('#fatal');box.hidden=false;document.querySelector('#dismiss-fatal').hidden=false;box.textContent='AeroLens could not finish this action:\n'+message+'\n\nURL: '+location.href+'\nReload to retry.';});
+document.querySelector('#dismiss-fatal').onclick=()=>{document.querySelector('#fatal').hidden=true;document.querySelector('#dismiss-fatal').hidden=true;};
 </script><script type="module" src="/apps/webxr/src/main.mjs"></script></body></html>
