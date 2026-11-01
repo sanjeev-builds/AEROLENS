@@ -1,5 +1,27 @@
 # AeroLens project status — 2026-11-01
 
+## Current deadline delivery - WebXR
+
+**Three-engine WebXR implementation is complete and desktop verified on `deadline/quest-webxr`, based on preserved commit `f3550d2`. Physical Quest testing is pending. This is a browser application, not a native APK.** The earlier Blender milestone below remains preserved; it does not establish the procedural runtime's shading or headset performance.
+
+Launch: `npm.cmd --prefix apps/webxr run dev` from the repository root, then `http://localhost:5173/`. Production: `npm.cmd --prefix apps/webxr run build` and `npm.cmd --prefix apps/webxr start`. [Connection/controls/acceptance details](WEBXR_DEADLINE.md), [current deadline brief](DEADLINE_BRIEF.md), [Argon handoff](submission/ARGON_HANDOFF.md).
+
+Implemented: turbofan/turbojet/turboprop switching; seven-module selection and explanations; play/pause; true longitudinal cutaway; module separation/reassembly; exact rest reset and exhibit recenter; matching desktop and physical in-world controls; both controller rays; entry/exit lifecycle; loading, unsupported VR and visible errors. One active engine; previous engine resources disposed before replacement. Desktop repeated switching and full/light toggles pass GPU-resource checks. No native application, airflow overlay, guided station player or individual-piece inventory is included.
+
+Actual source: procedural Three.js r180, using the existing unchanged turbofan builder and extracted pinned upstream gas/shaft builders. No Blender conversion dependency or GLB loading is introduced. Light runtime settings reduce visible logical triangles to turbofan 477,104 / turbojet 458,376 / turboprop 491,704; detailed source remains available. Exhibit length <=1.8 m, height <=1.35 m. These geometry counts do not establish Quest performance.
+
+Argon review reproduced in the runtime: 240 liner discs span radial errors -0.02060005 to +0.03260001 source units. Hide those decorations for this deadline; originals remain intact. Clip internal drums/liners as well as casing. Shaft ray checks pass on all engines; a fuel injector is exposed in the turbofan check. The [desktop cutaway capture](submission/screenshots/webxr-turbofan-cutaway.png) shows the core and shaft. Pipe/ring/lathe cosmetic refinements remain deferred. Runtime blade derivatives retain sampled source normals; all engine normals pass finite/unit checks. The prior Blender normal correction is not part of this path.
+
+Verification: **13 new Node tests passed**, **7 existing pipeline tests passed**, upstream `test:engines` passed, **production build passed**, **6 isolated headless Edge scenario groups passed**. Browser checks cover all engines, panel-mesh ray actions, matching desktop controls, state restoration, repeated-switch resource bounds, local recording and denied-XR error UI. [Desktop evidence](evidence/2026-11-01-webxr-desktop.json); [three engine screenshots and cutaway](submission/ARGON_HANDOFF.md). Screenshots were reviewed for framing, legibility and gross shading defects. XR lifecycle/capability tests use mocks, not physical hardware or a full immersive emulator.
+
+Remaining blockers/limits: final-build physical VR entry/exit, dual-controller selection, panel readability, recenter comfort and sustained Quest performance are unverified. Earlier page opening did not establish VR entry; previous feedback reported unavailable/failed entry, and the agent's ADB check subsequently found no device. Per the latest instruction, finish implementation before another headset request. Open clipped section edges and illustrative mechanics remain. APK requirement is unconfirmed. Nothing published or pushed.
+
+Changed files: new `apps/webxr/` source/build/test scripts; `tools/Connect-QuestWebXR.ps1` and `tools/Verify-WebXRCheckpoint.mjs`; deadline/Argon documentation, browser screenshots and evidence; updated README/application index/third-party notice. All 31 protected generated/audit/diagnostic/candidate files match their prior hashes; all 20 production files match their package inventory. [Build/preservation evidence](evidence/2026-11-01-webxr-build.json). No asset-audit cycle or geometry modification occurred. Local partial-build backup remains `.local/backups/AeroLens-WebXR-before-completion.zip`; earlier Argon drafts are backed up separately before their scope corrections. The completed visual review remains intact.
+
+**Exact next reviewable task:** run the completed build's four-step physical Quest acceptance checklist in [WEBXR_DEADLINE.md](WEBXR_DEADLINE.md), save >=30 seconds per engine using the in-world Record/Save test controls, and append device details and observed pass/fail to the submission handoff.
+
+## Preserved Blender milestone
+
 **Blender 4.5.15 validation now passes with the explicit `source-free-v1` normal-storage correction. A versioned editable candidate and three final views have been generated and the saved master reopens with all normal checks passing. A separate UNAPPROVED diagnostic scene and eight views preserve the investigation. Visual approval remains pending; Unity development has not started.**
 
 ## Latest normal-investigation checkpoint

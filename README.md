@@ -1,6 +1,8 @@
 # AeroLens
 
-Aircraft-engine learning studio targeting standalone Meta Quest 3 with Unity, C# and OpenXR. This repository contains the development foundation and a tested headless generic-turbofan GLB exporter. A Unity application has not been created yet.
+Aircraft-engine learning studio with a completed local **WebXR deadline build** for turbofan, turbojet and turboprop. Desktop checks pass; physical Quest validation is pending. This browser implementation is not an APK. The future Unity/C#/OpenXR route remains separate; no Unity application has been created.
+
+Launch from this repository: `npm.cmd --prefix apps/webxr run dev`, then open `http://localhost:5173/`. See [the application README](apps/webxr/README.md), [Quest USB connection and implemented controls](docs/WEBXR_DEADLINE.md), and [Argon's submission handoff](docs/submission/ARGON_HANDOFF.md). No installation is needed with this workspace's existing dependencies. No external deployment or remote push has occurred.
 
 Read [project status](docs/PROJECT_STATUS.md), [local setup](docs/SETUP.md) and the [bounded turbofan milestone](docs/TURBOFAN_EXPORT_MILESTONE.md).
 
@@ -8,7 +10,8 @@ The **2026-11-01 saved-asset and corrected Blender audits pass**. [Normal invest
 
 | Path | Purpose |
 | --- | --- |
-| `apps/` | Future Unity application, separate from upstream |
+| `apps/webxr/` | Local three-engine WebXR application, production build and regression checks |
+| `apps/AeroLens/` | Reserved future Unity application, separate from the WebXR route |
 | `asset-pipeline/` | Renderer-independent turbofan builder, GLB/manifest exporter and round-trip tests |
 | `assets/blender/` | Editable refinement sources |
 | `assets/generated/` | Rebuildable export output, ignored |
@@ -17,7 +20,7 @@ The **2026-11-01 saved-asset and corrected Blender audits pass**. [Normal invest
 | `.local/mechanica-review/` | Ignored, hash-verified connector snapshot for source review; not a Git checkout |
 | `third-party/` | Retained attribution and license |
 
-`AeroLens_End_to_End_Plan.md` was absent during initial inspection. The supplied brief is the current scope reference. Three detailed aircraft engines remain the product requirement; only the generic turbofan is in the first pipeline milestone. Commercial references are undecided. The desired 75–85% resemblance is an aspiration, not measured accuracy.
+`AeroLens_End_to_End_Plan.md` was absent during initial inspection. The [deadline brief](docs/DEADLINE_BRIEF.md) records current scope. The three engines are procedural in the deadline application; only the generic turbofan has completed the separate GLB/Blender pipeline milestone. Commercial references are undecided; no manufacturer match or measured resemblance is claimed.
 
 No assets were purchased, application published, remote pushed, or large system application installed. See [third-party notices](third-party/NOTICE.md) before distributing derived geometry or code.
 

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AeroLens · Engine Studio</title>
+<meta name="description" content="Explore three aircraft engine architectures in a local WebXR learning studio.">
+<link rel="stylesheet" href="/apps/webxr/src/style.css"><script type="importmap">{"imports":{"three":"/upstream/mechanica/node_modules/three/build/three.module.js"}}</script></head>
+<body><main id="stage" aria-label="Interactive engine studio"></main>
+<header><a href="/" class="brand">AERO<span>LENS</span><small>PROPULSION, IN PERSPECTIVE.</small></a>
+<nav class="engine-tabs" aria-label="Engine architecture"><button data-action="engine:turbofan">Turbofan</button><button data-action="engine:turbojet">Turbojet</button><button data-action="engine:turboprop">Turboprop</button></nav>
+<span class="tag"><i></i> LOCAL / WEBXR STUDIO</span></header>
+<section id="sidebar"><p class="eyebrow">ENGINE ARCHITECTURES / 01—03</p><h1>A closer look<br>at propulsion.</h1>
+<div class="engine-heading"><span class="mini-label">NOW EXPLORING</span><h2 id="engine-name">Turbofan</h2><p id="engine-summary">Preparing engine…</p></div>
+<div class="component-card"><span class="mini-label">COMPONENT INSIGHT</span><h3 id="component-name">Select a component</h3><p id="component-description">Click a module to discover its role.</p><div id="component-list" aria-label="Select engine module"></div></div>
+<button id="enter-vr" disabled>Checking VR availability…</button><p id="connection" role="status">Preparing studio…</p>
+<button id="diagnostics" class="text-button">Connection details</button></section>
+<aside id="desktop-controls" aria-label="Studio controls"><div class="control-group"><button data-action="play">Play</button><button data-action="cutaway">Cutaway</button><button data-action="separate">Separate</button></div>
+<div class="control-group"><button data-action="reset">Reset</button><button data-action="recenter">Recenter</button><button data-action="next">Next part</button></div>
+<div class="control-group"><button data-action="quality">Detail: light</button><button data-action="record">Record test</button><button id="download-metrics">Save metrics</button></div>
+<span class="interaction-hint">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK TO SELECT</span></aside>
+<div id="mode-label"><span id="state-cutaway">Assembled exterior</span><span id="state-motion">Motion paused</span></div>
+<footer><span id="quality-note">Light runtime geometry · detailed source preserved</span><span id="metrics">Measuring desktop frames…</span><span id="record-status">No headset result claimed</span><span>WEBXR BROWSER DEMO</span></footer>
+<div id="loading" role="status"><div class="loader"></div><strong id="loading-label">Preparing engine studio…</strong><span>Building one engine at a time</span></div>
+<div id="toast" role="alert" hidden><span id="toast-message"></span><button id="dismiss-toast" aria-label="Dismiss error">×</button></div>
+<pre id="fatal" role="alert" hidden></pre>
+<script>
+window.AeroLensBoot={origin:location.origin,url:location.href,secureContext:isSecureContext,webxrApi:!!navigator.xr,userAgent:navigator.userAgent,errors:[]};
+for(const name of ['error','unhandledrejection'])addEventListener(name,event=>{const message=event.message||event.reason?.message||String(event.reason||'Module/resource loading error');window.AeroLensBoot.errors.push(message);document.querySelector('#loading').hidden=true;const box=document.querySelector('#fatal');box.hidden=false;box.textContent='AeroLens could not finish this action:\n'+message+'\n\nURL: '+location.href+'\nReload to retry; Connection details can close this panel.';});
+document.querySelector('#diagnostics').onclick=()=>{const box=document.querySelector('#fatal');box.hidden=!box.hidden;if(!box.hidden)box.textContent=JSON.stringify({...window.AeroLensBoot,runtime:window.AeroLens?.snapshot?.()??'not initialized'},null,2)+'\n\nSelect Connection details again to close.';};
+</script><script type="module" src="/apps/webxr/src/main.mjs"></script></body></html>

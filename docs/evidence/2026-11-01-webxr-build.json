@@ -1,0 +1,348 @@
+{
+  "recordedAt": "2026-11-01T13:37:18.442Z",
+  "startingCommit": "f3550d2",
+  "branch": "deadline/quest-webxr",
+  "kind": "Deadline WebXR build and artifact-preservation check; not another Blender audit",
+  "status": "passed",
+  "physicalQuestValidation": "pending",
+  "published": false,
+  "remotePush": false,
+  "checks": {
+    "runtimeNodeTests": 13,
+    "assetPipelineTests": 7,
+    "upstreamEngineSuite": "passed",
+    "desktopBrowserScenarioGroups": 6,
+    "productionBuild": "passed"
+  },
+  "protectedFiles": [
+    {
+      "file": "assets/generated/turbofan/mechanica.LICENSE",
+      "bytes": 1066,
+      "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/generated/turbofan/three.LICENSE",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/generated/turbofan/turbofan.components.json",
+      "bytes": 4172577,
+      "sha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/generated/turbofan/turbofan.glb",
+      "bytes": 5037832,
+      "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/generated/turbofan/validation.json",
+      "bytes": 1192,
+      "sha256": "3b9540e1bad36d3ceced196d5414c32a691786b8d16c0ead4242ff03bd3da7a5",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-113232-UTC/blender-audit.json",
+      "bytes": 1479,
+      "sha256": "2a8922f6fea839fb0e4be0e0095ac3d1d2ae0676f38b69a2e5d82686409ed51d",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-113805-UTC/blender-audit.json",
+      "bytes": 53759,
+      "sha256": "c38afe52692882ea5a799d7942d0c2654aa66d97e00b1d52d337ea4e078e082b",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-114014-UTC/blender-audit.json",
+      "bytes": 146384,
+      "sha256": "5d7df49e4c15012d9a7d438eaa727795d6f51e08e1ae4c67bb8e0484fd9306b3",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json",
+      "bytes": 147502,
+      "sha256": "1ddd498ae511afbbd810696e0862c1e657556a7632128c9cc1d1c692f69223da",
+      "status": "unchanged"
+    },
+    {
+      "file": "docs/evidence/2026-10-31-baseline.json",
+      "bytes": 3762,
+      "sha256": "fd3bd7d0a0a9431c7b9e4c2cbaaa0eadf00ca09bf63c0642d33298fbe04a854b",
+      "status": "unchanged"
+    },
+    {
+      "file": "docs/evidence/2026-10-31-setup-recheck.json",
+      "bytes": 4675,
+      "sha256": "5705b70bbd10329bf4233682c9224387476244085a4d26d02dc33afa13c01dfa",
+      "status": "unchanged"
+    },
+    {
+      "file": "docs/evidence/2026-10-31-turbofan-export.json",
+      "bytes": 4127,
+      "sha256": "2b49019d9049d782808508718565f048492e84291d136fa2fb677637625767e4",
+      "status": "unchanged"
+    },
+    {
+      "file": "docs/evidence/2026-11-01-blender-emission-fix.json",
+      "bytes": 21824,
+      "sha256": "e19ea98d8952b3ba593cd8a868d79973602ba4b703f930d22e357a9c5b06cc3c",
+      "status": "unchanged"
+    },
+    {
+      "file": "docs/evidence/2026-11-01-saved-glb-audit.json",
+      "bytes": 82203,
+      "sha256": "2253e271c386989bed3afa31d86c3ce0ce760cd76caec71a2e0a09f4f9870801",
+      "status": "unchanged"
+    },
+    {
+      "file": "docs/evidence/2026-11-01-validation-session.json",
+      "bytes": 3485,
+      "sha256": "93209112bace68a6a446a08729b4c17c9943ded9b958bab5f2b4febc50fd44a9",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend",
+      "bytes": 4868568,
+      "sha256": "ceb10805d97f0b499efb8fadf20a8a56001649d6a5f096c4087d5562ecab513c",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/assembled-imported.png",
+      "bytes": 956987,
+      "sha256": "1b4fea6829aaf3ab8a6c8f7083dc8e3f9ff119b8ebd6b4245d3bea8268d3ccb0",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-directions.png",
+      "bytes": 831744,
+      "sha256": "9299f4ae5869ac72461b594768b8a7212daa2c78b83dc7ebca2585dcd3f86a47",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-imported.png",
+      "bytes": 828667,
+      "sha256": "e0d0648df66d6393d0a2a2448af79bce558fe8b4043ef840f7e08e2f63ff0c65",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-source-free-v1.png",
+      "bytes": 828836,
+      "sha256": "55ac756e9c101d331c07d07016273ce597f373984cedac74f3a767236c97c7cd",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/interior-imported.png",
+      "bytes": 1115336,
+      "sha256": "c3662c3c0f4d4d7d69036092153e6a5245787c16f44404984ada7a31baf9a698",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/normal-investigation.json",
+      "bytes": 940993,
+      "sha256": "0b93bc60d72c28d20f95a2de8fde8cd065be236bd6ca6fa7f3182e16c39ea98b",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-directions.png",
+      "bytes": 877683,
+      "sha256": "912ad3313374a93c161dd8e36d5e246a000cad6eb15d7d47220f3dcbee10e0c9",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-imported.png",
+      "bytes": 870560,
+      "sha256": "7831e163aa341043730bde2c3ddf705bbd436af75f9c19ca03dcb96536c16c89",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-source-free-v1.png",
+      "bytes": 871955,
+      "sha256": "ccb0ca40077fb8b9c611ba3eeeedbd5787a2082407fc17edf2d995d365f31163",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend",
+      "bytes": 4659025,
+      "sha256": "e948695d764fd100d982702975d7f67511b19cf1b058992fb0ae360b22b4f7a8",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/assembled.png",
+      "bytes": 1741234,
+      "sha256": "cab6acc37a49cebd672ca72b6b3ac3e8b3c9a0a7c6cfad7d20da003400235b8e",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/blender-audit.json",
+      "bytes": 244415,
+      "sha256": "d62925d34d0aefcdc976d2eb09cd5ae9cac4811fa1d290e797487eefb5744b3c",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/combustor-closeup-casing-hidden.png",
+      "bytes": 2243716,
+      "sha256": "dafacf6b27611ee36d408a52c694de0d0e329c324526e22e21c9758beda34929",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/interior-casing-hidden.png",
+      "bytes": 1956936,
+      "sha256": "fb56e8c8f3cb921552b565164c4854fdd47616e03b5a2ac2e470b0efcaf53d0f",
+      "status": "unchanged"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-baseline-v001/blender-audit.json",
+      "bytes": 270701,
+      "sha256": "015e1ff2436f4708abc048340b149d540ed0a2e595306eedc42f8f3e7c3c6e26",
+      "status": "unchanged"
+    }
+  ],
+  "productionBuild": {
+    "builtAt": "2026-11-01T13:37:18.025Z",
+    "kind": "local WebXR browser implementation; not an APK",
+    "three": "0.180.0",
+    "upstream": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+    "files": [
+      {
+        "file": "apps/webxr/src/main.mjs",
+        "bytes": 16923,
+        "sha256": "dfbba32bfb269cb69b04455381ead0da072efba826a7bb053e2c115be9a44f75"
+      },
+      {
+        "file": "apps/webxr/src/runtime.mjs",
+        "bytes": 8687,
+        "sha256": "aedb03711f3f006ed641c63158e0198444c7949bab919cf8dc7422b022030bde"
+      },
+      {
+        "file": "apps/webxr/src/three.mjs",
+        "bytes": 55,
+        "sha256": "b85f5c3c855f4dd44574aff4657218df25fed502b1ef05029ff640efa1974bc8"
+      },
+      {
+        "file": "apps/webxr/src/panel.mjs",
+        "bytes": 3254,
+        "sha256": "be26ed7bd5c1e7d7392b2298e79c3479948d5044d937716a3362f382addbe4fc"
+      },
+      {
+        "file": "apps/webxr/src/style.css",
+        "bytes": 6035,
+        "sha256": "28686dc86fe228b5db45490949e85451706ac78f8d4160141c12ddb0f849de8c"
+      },
+      {
+        "file": "apps/webxr/src/xr-session.mjs",
+        "bytes": 1497,
+        "sha256": "9f4f28c2bc90a9b377c7e90932235aee8bf08f7781b8fe3803deac27c214e0f9"
+      },
+      {
+        "file": "apps/webxr/src/engines/gas.mjs",
+        "bytes": 12084,
+        "sha256": "95bf748ead571751c1f8ec9e1f2a40ffd2f743b3b3192c22ef36c8ba4818cee5"
+      },
+      {
+        "file": "apps/webxr/src/engines/engine-data.mjs",
+        "bytes": 10796,
+        "sha256": "2a5fa4bb4717ac363f334d651798aaba2adf1b570cb77171d1066be8fae648d6"
+      },
+      {
+        "file": "apps/webxr/src/engines/mechanical-engines.mjs",
+        "bytes": 21218,
+        "sha256": "4c507caf902d9dd2c25a9f6a30223495f913f969f040e60e25217db325388522"
+      },
+      {
+        "file": "asset-pipeline/src/builders/turbofan.mjs",
+        "bytes": 8967,
+        "sha256": "6a11e0bcba76cfe5659a583d7953086eb441499615284dbbe48c353df48637db"
+      },
+      {
+        "file": "asset-pipeline/src/three.mjs",
+        "bytes": 249,
+        "sha256": "7a7c3d53e1191c91750bd278881128882dc58b69f23fcdbef90ab904625b1ffd"
+      },
+      {
+        "file": "asset-pipeline/src/catalog.mjs",
+        "bytes": 3210,
+        "sha256": "dd90db34d0580863e907b2accc76a29a63236e2cc223c52f98bd3815aeca1a6f"
+      },
+      {
+        "file": "asset-pipeline/src/identity.mjs",
+        "bytes": 3825,
+        "sha256": "ba11edc23570dc27f1dea626a016c2c54c2c6d032fd59c918b782947af00209b"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/build/three.module.js",
+        "bytes": 603113,
+        "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/build/three.core.js",
+        "bytes": 1403455,
+        "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/examples/jsm/controls/OrbitControls.js",
+        "bytes": 38703,
+        "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+        "bytes": 4899,
+        "sha256": "c20f0b4677f6128a138d7152b85cbef9091f4f45cdfa05adca04d40c1697c7ae"
+      },
+      {
+        "file": "index.html",
+        "bytes": 4123,
+        "sha256": "e507d3c5f4226a38ae9b0fc7fd410af36da556d7338a0a4e3cd22544d8bdbec1"
+      },
+      {
+        "file": "mechanica.LICENSE",
+        "bytes": 1066,
+        "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1"
+      },
+      {
+        "file": "three.LICENSE",
+        "bytes": 1081,
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/submission/screenshots/webxr-turbofan.png",
+      "bytes": 312626,
+      "sha256": "a4b82066de6d7c4bd95ad07636984dc42cbd4fb1c8299cdcd4f2ab6db503dab9"
+    },
+    {
+      "file": "docs/submission/screenshots/webxr-turbofan-cutaway.png",
+      "bytes": 357382,
+      "sha256": "57f7add6468b10b883ba2d107fc97345dbc9c5ebdd3124fe853cd000a62f0431"
+    },
+    {
+      "file": "docs/submission/screenshots/webxr-turbojet.png",
+      "bytes": 277774,
+      "sha256": "168163c914ef0f2739d6ba54dab7f95e9d636ca7cff0d34b7987940dcd32b914"
+    },
+    {
+      "file": "docs/submission/screenshots/webxr-turboprop.png",
+      "bytes": 300149,
+      "sha256": "1716f2d12dcf33e90698f19bfb1f1e7a6e00a3e0131040e5c99168aa2aed584a"
+    }
+  ],
+  "backups": [
+    {
+      "file": ".local/backups/AeroLens-WebXR-before-completion.zip",
+      "bytes": 34277,
+      "sha256": "12509f5c4d1908570f9f9242b81e290cfdcd479ce84bb7035e883dc93f8c61a1"
+    },
+    {
+      "file": ".local/backups/Argon-drafts-before-WebXR-handoff-20261101.zip",
+      "bytes": 12583,
+      "sha256": "4f2c084f35c2507f036e3e6a7c768450bacc810e31276f04fc29e22684ade9bf"
+    }
+  ],
+  "nextReviewableTask": "Physical Quest acceptance on the completed three-engine build, including in-VR metrics and device/browser observations"
+}
