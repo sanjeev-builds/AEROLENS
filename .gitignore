@@ -1,0 +1,53 @@
+# Separate upstream checkout and local inspection evidence
+/upstream/mechanica/
+/.local/
+
+# Credentials and machine state
+.env
+.env.*
+!.env.example
+.aws/
+.npmrc.local
+*.keystore
+*.jks
+*.pfx
+*.pem
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+
+# JavaScript and generated asset-pipeline output
+node_modules/
+.next/
+.wrangler/
+.sites-runtime/
+.run-state/
+dist/
+coverage/
+*.log
+/assets/generated/
+
+# Unity: keep Assets, Packages, ProjectSettings and their .meta files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Bb]uild/
+[Bb]uilds/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.csproj
+*.sln
+*.slnx
+*.unityproj
+*.apk
+*.aab
+*.unitypackage
+
+# Blender backups; editable .blend files remain eligible for version control
+*.blend1
+*.blend2
+__pycache__/
+*.pyc

@@ -1,0 +1,86 @@
+{
+  "checkedAtUtc": "2026-10-31T13:08:39Z",
+  "upstreamCommit": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+  "workspace": {
+    "branch": "main",
+    "headCommit": null,
+    "upstreamCheckoutPresent": false,
+    "fullPlanPresent": false,
+    "applicableAgentsInstructionsFound": false,
+    "existingFoundationPreserved": true
+  },
+  "versions": {
+    "git": "2.55.0.windows.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "python": "3.12.10"
+  },
+  "applications": {
+    "blender": "Not found on PATH, standard install locations or matching uninstall registrations; custom paths not ruled out",
+    "unity": "Not found on PATH, standard install locations or matching uninstall registrations; custom paths not ruled out",
+    "adb": "Not found on PATH; standard Android SDK directory absent"
+  },
+  "configuration": {
+    "process": {
+      "HTTP_PROXY": "http://127.0.0.1:9",
+      "HTTPS_PROXY": "http://127.0.0.1:9",
+      "ALL_PROXY": "http://127.0.0.1:9",
+      "NPM_CONFIG_OFFLINE": "true"
+    },
+    "persistedUserAndMachine": "These proxy/offline environment variables are unset at both persisted scopes.",
+    "gitProxySettings": "Effective git config --show-origin --get-regexp proxy-key query returned exit 1 with no entries.",
+    "npmFiles": "User and effective global npmrc files absent; workspace root npmrc absent; upstream snapshot npmrc only selects cache/audit/fund/update-notifier. Builtin npmrc had no matching restriction entries.",
+    "powershellProfiles": "All four standard Windows PowerShell profile paths absent.",
+    "interpretation": "Restrictions are process-scoped/inherited by this execution environment, not found in inspected persistent host configuration. The parent injector and behavior of an independent regular PowerShell session are not verified.",
+    "modified": false
+  },
+  "attempts": [
+    {
+      "command": "powershell -NoProfile -File .\\tools\\Setup-Upstream.ps1",
+      "exitCode": 1,
+      "result": "Clone failed connecting through process proxy 127.0.0.1:9; checkout absent."
+    },
+    {
+      "command": "npm.cmd ci --fetch-retries=0 --fetch-timeout=15000",
+      "cwd": ".local/mechanica-review",
+      "exitCode": 1,
+      "result": "ENOTCACHED: zod-validation-error-4.0.2.tgz unavailable in only-if-cached mode.",
+      "log": ".local/logs/npm-ci-recheck.log"
+    },
+    {
+      "exitCode": 1,
+      "output": "\n> mechanica@0.1.0 test:engines\n> node scripts/check-explosion.mjs\n\nnode:internal/modules/package_json_reader:301\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\.local\\mechanica-review\\scripts\\check-explosion.mjs\r\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\r\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:992:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)\r\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)\r\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)\r\n    at #resolve (node:internal/modules/esm/loader:683:17)\r\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)\r\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {\r\n  code: 'ERR_MODULE_NOT_FOUND'\r\n}\r\n\r\nNode.js v24.19.0\r\n",
+      "command": "npm.cmd run test:engines",
+      "cwd": ".local/mechanica-review"
+    },
+    {
+      "exitCode": 1,
+      "output": "\n> mechanica@0.1.0 dev:local\n> vite --host 127.0.0.1 --port 5173 --strictPort\n\n'vite' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n",
+      "command": "npm.cmd run dev:local -- --host 127.0.0.1 --port 5173 --strictPort",
+      "cwd": ".local/mechanica-review"
+    }
+  ],
+  "passed": [
+    {
+      "command": "python tools/Verify-ReviewSnapshot.py",
+      "exitCode": 0,
+      "result": "All 126 source files match recorded Git blob hashes and sizes."
+    }
+  ],
+  "dependencyResolution": {
+    "typescript": false,
+    "three": false,
+    "vite": false,
+    "vinext": false
+  },
+  "notRun": [
+    "Build and lint were not repeated after dependencies remained absent.",
+    "Turbofan pipeline implementation: prerequisite baseline not passed.",
+    "GLB export/serialization round trip.",
+    "Blender, Unity and Quest validation."
+  ],
+  "artifacts": {
+    "glb": null,
+    "componentManifest": null
+  }
+}

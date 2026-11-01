@@ -1,0 +1,122 @@
+{
+  "checkedAtUtc": "2026-10-31T13:26:17Z",
+  "upstreamCommit": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+  "upstreamUncommittedChanges": [],
+  "noCloningInstallationOrScriptApprovalsPerformed": true,
+  "baseline": {
+    "verifyOnly": {
+      "exitCode": 0
+    },
+    "engines": {
+      "exitCode": 0,
+      "scope": "all seven engines",
+      "turbofanIndependentPieces": 1835,
+      "log": ".local/logs/upstream-engines-current.log"
+    },
+    "launch": {
+      "exitCode": 1,
+      "cause": "Vite Windows optimizeSafeRealPathSync attempts child_process.exec('net use'); spawn EPERM in managed execution environment before server startup.",
+      "log": ".local/logs/upstream-launch-current.log"
+    },
+    "lint": {
+      "exitCode": 1,
+      "errors": 8,
+      "warnings": 7,
+      "log": ".local/logs/upstream-lint-current.log",
+      "note": "Unmodified upstream baseline; not fixed as part of geometry extraction."
+    },
+    "productionBuild": "Not run; browser startup/config resolution already blocked by process spawning."
+  },
+  "installScriptReview": {
+    "sharp": "0.34.5, install/check.js || npm run build. Module loads successfully.",
+    "unrsResolver": "1.11.1, napi-postinstall unrs-resolver 1.11.1 check. ResolverFactory loads successfully.",
+    "workerd": "1.20260515.1, node install.js; not executed or approved.",
+    "esbuild": "0.27.3 nested under wrangler, node install.js; not executed or approved.",
+    "decision": "No current failure identifies an installation script that needs approval. No blanket approvals or rebuilds."
+  },
+  "pipelineTests": {
+    "command": "npm.cmd --prefix asset-pipeline test",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "coverage": [
+      "construction without DOM or renderer",
+      "independent upstream geometry/material/instance/bounds parity",
+      "rotation and asymmetric parent transform placement",
+      "host-relative decorative attachment",
+      "GLB/GLTFLoader/manifest correspondence",
+      "repeatable IDs and byte-identical GLBs",
+      "schema and invalid geometry rejection",
+      "Node Blob reader",
+      "disk artifact read/hash/load"
+    ]
+  },
+  "exportCommand": "npm.cmd --prefix asset-pipeline run export",
+  "output": "C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\assets\\generated\\turbofan",
+  "artifact": {
+    "file": "turbofan.glb",
+    "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2",
+    "bytes": 5037832
+  },
+  "summary": {
+    "sourceMeshCount": 141,
+    "sourceInstanceBatchCount": 42,
+    "independentPieces": 1835,
+    "decorativePieces": 240,
+    "exportedMeshNodes": 2075,
+    "exportedNodes": 2156,
+    "sharedGltfMeshes": 141,
+    "sourceVertices": 100641,
+    "logicalTriangles": 1732128,
+    "bounds": {
+      "min": [
+        -4.03000020980835,
+        -2.386372972279787,
+        -2.3919999040663242
+      ],
+      "max": [
+        5.099999904632568,
+        2.386372972279787,
+        2.3919999040663242
+      ]
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "kind": "Node GLTFExporter → binary GLB → GLTFLoader; not Blender or Unity",
+    "nodes": 2156,
+    "pieces": 2075,
+    "maxMatrixError": 5.551115123125783e-16,
+    "bounds": {
+      "min": [
+        -4.03000020980835,
+        -2.386372972279787,
+        -2.3919999040663242
+      ],
+      "max": [
+        5.099999904632568,
+        2.386372972279787,
+        2.3919999040663242
+      ]
+    },
+    "tolerances": {
+      "matrix": 0.00001,
+      "boundsMeters": 0.0001,
+      "normalLength": 0.001
+    },
+    "khronosValidator": "Not installed; external conformance validation pending",
+    "blender": "pending",
+    "unity": "pending",
+    "quest": "pending"
+  },
+  "pending": [
+    "Khronos glTF validator (not installed)",
+    "Blender hierarchy/appearance import",
+    "Unity editor/importer validation",
+    "Quest standalone/offline/performance tests"
+  ],
+  "notes": [
+    "256 inherited degenerate pole faces across two lathe meshes; zero invalid or zero-length normals.",
+    "Generated files are ignored and present locally; pipeline source/schema/tests are eligible for version control."
+  ]
+}

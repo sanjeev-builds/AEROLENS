@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-31",
+  "workingDirectory": ".local/mechanica-review",
+  "sourceCommit": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+  "context": "Connector snapshot verified against 126 Git blob hashes; docs/assets omitted. Dependency installation failed. These are attempted checks, not completed validation.",
+  "results": [
+    {
+      "name": "engine-check",
+      "command": "npm.cmd run test:engines",
+      "chunk_id": "5417d5",
+      "wall_time_seconds": 0.5052056,
+      "exit_code": 1,
+      "original_token_count": 289,
+      "output": "\n> mechanica@0.1.0 test:engines\n> node scripts/check-explosion.mjs\n\nnode:internal/modules/package_json_reader:301\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\.local\\mechanica-review\\scripts\\check-explosion.mjs\r\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:768:81)\r\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:992:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)\r\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)\r\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)\r\n    at #resolve (node:internal/modules/esm/loader:683:17)\r\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)\r\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {\r\n  code: 'ERR_MODULE_NOT_FOUND'\r\n}\r\n\r\nNode.js v24.19.0\r\n"
+    },
+    {
+      "name": "build-local",
+      "command": "npm.cmd run build:local",
+      "chunk_id": "231bf8",
+      "wall_time_seconds": 0.4676429,
+      "exit_code": 1,
+      "original_token_count": 36,
+      "output": "\n> mechanica@0.1.0 build:local\n> vinext build\n\n'vinext' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+    },
+    {
+      "name": "launch-local",
+      "command": "npm.cmd run dev:local -- --host 127.0.0.1 --port 5173 --strictPort",
+      "chunk_id": "94b31a",
+      "wall_time_seconds": 0.4681602,
+      "exit_code": 1,
+      "original_token_count": 44,
+      "output": "\n> mechanica@0.1.0 dev:local\n> vite --host 127.0.0.1 --port 5173 --strictPort\n\n'vite' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+    },
+    {
+      "name": "lint-native",
+      "command": "node node_modules/eslint/bin/eslint.js . --ignore-pattern dist --ignore-pattern .next",
+      "chunk_id": "61d8bc",
+      "wall_time_seconds": 0.1201721,
+      "exit_code": 1,
+      "original_token_count": 206,
+      "output": "node:internal/modules/cjs/loader:1520\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\.local\\mechanica-review\\node_modules\\eslint\\bin\\eslint.js'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1294:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.19.0\r\n"
+    }
+  ]
+}

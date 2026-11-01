@@ -1,0 +1,12 @@
+{
+  "name": "aerolens-turbofan-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "export": "node cli/export.mjs",
+    "test": "node --test --test-isolation=none tests/pipeline.test.mjs"
+  },
+  "description": "Uses the already installed Three.js and validation tools from AeroLens's pinned upstream dependency lock. No separate installation."
+}

@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/PouyanJay/mechanica.git",
+  "commit": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+  "checkoutPath": "upstream/mechanica",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 PouyanJay",
+  "packageLockSha256": "5ef01da63c1a4380c42f99154769ebbc9e51335f753a2bdca27db4fcd663ca59",
+  "resolvedThreeVersion": "0.180.0",
+  "requiredNode": ">=22.13.0",
+  "upstreamNvmrc": "22",
+  "inspectionDate": "2026-10-31"
+}

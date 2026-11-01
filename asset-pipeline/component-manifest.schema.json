@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aerolens.local/schemas/component-manifest-0.1.0.json",
+  "title": "AeroLens static turbofan component manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "assetId", "engineId", "source", "artifact", "coordinates", "units", "components", "nodes", "pieces", "materials", "pivots", "rotors", "geometrySummary", "tolerances", "behaviorNotes", "instancing"],
+  "properties": {
+    "schemaVersion": {"const": "0.1.0"},
+    "assetId": {"type": "string", "minLength": 1},
+    "engineId": {"const": "turbofan"},
+    "source": {"type": "object", "required": ["repository", "commit", "builderSha256", "threeVersion", "license"], "properties": {"repository": {"type": "string"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "builderSha256": {"$ref": "#/definitions/sha256"}, "threeVersion": {"const": "0.180.0"}, "license": {"type": "string"}}},
+    "artifact": {"type": "object", "required": ["file", "sha256", "bytes"], "properties": {"file": {"const": "turbofan.glb"}, "sha256": {"$ref": "#/definitions/sha256"}, "bytes": {"type": "integer", "minimum": 20}}},
+    "coordinates": {"type": "object", "required": ["handedness", "upAxis", "engineAxis", "inletDirection", "matrixStorage", "quaternionOrder"], "properties": {"handedness": {"const": "right"}, "upAxis": {"const": "+Y"}, "engineAxis": {"const": "+X"}, "inletDirection": {"const": "-X"}, "matrixStorage": {"const": "column-major"}, "quaternionOrder": {"const": "xyzw"}}},
+    "units": {"type": "object", "required": ["metersPerSourceUnit", "exportUnit", "calibration", "rootScale"], "properties": {"metersPerSourceUnit": {"const": 1}, "exportUnit": {"const": "meter"}, "calibration": {"const": "provisional-generic"}, "rootScale": {"$ref": "#/definitions/vector3"}}},
+    "components": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"type": "object", "required": ["id", "name", "nodeId", "bounds"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "nodeId": {"type": "string"}, "bounds": {"$ref": "#/definitions/bounds"}}}},
+    "nodes": {"type": "array", "minItems": 8, "items": {"type": "object", "required": ["id", "parentId", "gltfNodeIndex", "componentId", "localMatrix", "worldMatrix"], "properties": {"id": {"type": "string"}, "parentId": {"type": ["string", "null"]}, "componentId": {"type": ["string", "null"]}, "gltfNodeIndex": {"type": "integer", "minimum": 0}, "localMatrix": {"$ref": "#/definitions/matrix"}, "worldMatrix": {"$ref": "#/definitions/matrix"}}}},
+    "pieces": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "nodeId", "componentId", "name", "kind", "attachedTo", "sourceMeshId", "sourceInstanceIndex", "sourceDiagnosticId", "meshIndex", "materialIds", "home"], "properties": {"id": {"type": "string"}, "nodeId": {"type": "string"}, "componentId": {"type": "string"}, "name": {"type": "string"}, "kind": {"enum": ["independent", "decorative"]}, "attachedTo": {"type": ["string", "null"]}, "sourceMeshId": {"type": "string"}, "sourceInstanceIndex": {"type": ["integer", "null"], "minimum": 0}, "sourceDiagnosticId": {"type": "string"}, "meshIndex": {"type": "integer", "minimum": 0}, "materialIds": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "home": {"type": "object", "required": ["localMatrix", "worldMatrix", "hostRelativeMatrix"], "properties": {"localMatrix": {"$ref": "#/definitions/matrix"}, "worldMatrix": {"$ref": "#/definitions/matrix"}, "hostRelativeMatrix": {"anyOf": [{"$ref": "#/definitions/matrix"}, {"type": "null"}]}}}}}},
+    "materials": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "gltfMaterialIndex", "baseColor", "metallic", "roughness", "emissive", "alphaMode", "doubleSided"], "properties": {"id": {"type": "string"}, "gltfMaterialIndex": {"type": "integer", "minimum": 0}, "baseColor": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0, "maximum": 1}}, "metallic": {"type": "number", "minimum": 0, "maximum": 1}, "roughness": {"type": "number", "minimum": 0, "maximum": 1}, "emissive": {"$ref": "#/definitions/vector3"}, "alphaMode": {"enum": ["OPAQUE", "MASK", "BLEND"]}, "doubleSided": {"type": "boolean"}}}},
+    "pivots": {"type": "array", "items": {"type": "object", "required": ["id", "nodeId", "origin", "axis", "reviewStatus"], "properties": {"id": {"type": "string"}, "nodeId": {"type": "string"}, "origin": {"$ref": "#/definitions/vector3"}, "axis": {"$ref": "#/definitions/vector3"}, "reviewStatus": {"const": "illustrative-unreviewed"}}}},
+    "rotors": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "nodeId", "origin", "axis", "reviewStatus", "illustrativeRate", "spoolId", "members"], "properties": {"id": {"type": "string"}, "nodeId": {"type": "string"}, "origin": {"$ref": "#/definitions/vector3"}, "axis": {"$ref": "#/definitions/vector3"}, "reviewStatus": {"const": "illustrative-unreviewed"}, "illustrativeRate": {"type": "number"}, "spoolId": {"type": "null"}, "members": {"type": "array", "minItems": 1, "items": {"type": "string"}}}}},
+    "geometrySummary": {"type": "object", "required": ["independentPieces", "decorativePieces", "exportedMeshNodes", "exportedNodes", "sharedGltfMeshes", "bounds"], "properties": {"bounds": {"$ref": "#/definitions/bounds"}}},
+    "tolerances": {"type": "object", "required": ["matrix", "boundsMeters", "normalLength"], "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+    "behaviorNotes": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "instancing": {"type": "string", "minLength": 1}
+  },
+  "definitions": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "vector3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "matrix": {"type": "array", "minItems": 16, "maxItems": 16, "items": {"type": "number"}},
+    "bounds": {"type": "object", "required": ["min", "max"], "properties": {"min": {"$ref": "#/definitions/vector3"}, "max": {"$ref": "#/definitions/vector3"}}}
+  }
+}

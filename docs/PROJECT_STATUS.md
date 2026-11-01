@@ -1,0 +1,96 @@
+# AeroLens project status — 2026-11-01
+
+**The original saved turbofan GLB has been freshly verified. Seven pipeline tests and the upstream engine suite pass. Blender was not found in the checked locations, so no Blender import, master, render or actual visual review has occurred. Unity development has not started.**
+
+## Current asset-validation checkpoint
+
+- Read the exporter, identity/manifest implementation, generated manifest and tests; audited the original on-disk five-file delivery rather than relying on the previous summary. The GLB remains 5,037,832 bytes with SHA-256 `2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2`. Original artifacts were not overwritten. The current saved validation report and both licenses agree with the fresh checks.
+- Measured 2,156 nodes, 2,075 mesh objects (1,835 independent + 240 markings), 141 shared meshes, 25 materials, 172,221 stored triangles / 1,732,128 logical triangles. Bounds/dimensions and all component transforms/material identities match the source/manifest. Markings remain beneath `tf01.combustor.housing01`.
+- Measured 106 distinct geometry buffer value sets and 10 distinct material value sets. Blades/vanes account for approximately 91.5% of logical triangles. All 25 materials are double-sided. These are future runtime optimization candidates, not changes applied to the master/source asset.
+- Retained 256 inherited degenerate pole triangles. Diagnostic positional-weld checks identify boundaries in 35 shared meshes and no edge with more than two incident faces at that tolerance. Open shells/tubes and decorative discs need visual review; the numeric comparison detected no missing export faces.
+- Blender availability checks: PATH, `AEROLENS`/`BLENDER` environment settings, standard Program Files folders, local Programs, Downloads/Desktop entries, uninstall/application registration, running processes and common portable/package locations. No executable/configured path found; custom locations are not ruled out. The launcher fails clearly with installation instructions. No installation/download occurred.
+- Added `tools/Blender-Audit-Turbofan.py` and `tools/Invoke-BlenderAudit.ps1`. Prepared checks cover raw import geometry/normals/materials, IDs/local/world transforms, seven inspection parents, stage/host movement and restoration, candidate save/reopen, and three evidence views. **Only Python/Node syntax, the Python binary reader (including corrupt-header rejection), launcher parsing/missing-tool behavior and saved-GLB Node audit have run; Blender API/render/save paths are untested.**
+- Existing backup `AeroLens-20261031-135406-UTC.zip` is present: 2,239,483 bytes, 162 entries, CRC test passed, SHA-256 `a4c22706abd1ef9c2395d2c17c5c044851ccfb392827c66b27dc752364dbb559`; contains the GLB, no `.blend`. All project source is still uncommitted/untracked at inspection. Git dry-run reproduced `.git/index.lock: Permission denied`; `.git` has explicit deny-write ACL entries and no existing lock file. No ACL/ownership/security changes or lock deletion occurred. A local Git checkpoint is pending a permitted write attempt.
+
+| Check actually run | Result |
+| --- | --- |
+| `node --test --test-isolation=none asset-pipeline/tests/pipeline.test.mjs` | 7 passed, 0 failed |
+| `npm.cmd run test:engines` in upstream | All seven engine checks passed |
+| `powershell -NoProfile -File tools/Setup-Upstream.ps1 -VerifyOnly` from root | Passed; upstream checkout remains clean |
+| `node asset-pipeline/cli/audit-existing.mjs` | Passed on original saved bytes; detailed numeric evidence recorded |
+| Python script compilation, `--help`, actual GLB reader and invalid-header check | Passed; no `bpy` execution |
+| Blender launcher | Expected failure: Blender not found |
+| Blender import/render/master, browser appearance comparison, external Khronos validation, Unity, Quest | Not run / pending |
+
+Deliverables: [asset audit and optimization tasks](TURBOFAN_ASSET_AUDIT.md), [exact install/run and visual acceptance instructions](BLENDER_VALIDATION.md), [machine-readable saved-GLB audit](evidence/2026-11-01-saved-glb-audit.json). Functional hierarchy, selectable assemblies, collider policy, coordinate conversion and unresolved visual defects are documented there. No decimation/mesh merging, commercial-engine matching claim, Quest performance claim or Unity application work occurred.
+
+**Exact next reviewable task:** install/identify Blender 4.5.15 LTS Windows x64, run `tools/Invoke-BlenderAudit.ps1` with its actual executable path, inspect `blender-audit.json` plus assembled/interior/close-up images against the upstream turbofan, and approve or defect the saved candidate master before any Unity work.
+
+## Historical checkpoint — 2026-10-31
+
+**The headless generic-turbofan builder and GLB/manifest exporter work. Upstream engine checks and seven pipeline tests pass. Browser launch is blocked in this execution environment; Blender, Unity and Quest validation remain pending.**
+
+## Current foundation and baseline
+
+- Preserved the existing AeroLens repository, separate source review snapshot, setup scripts and attribution. No applicable `AGENTS.md` or `AeroLens_End_to_End_Plan.md` was found; the supplied brief remains the scope reference.
+- Verified the real independent checkout at `upstream/mechanica/`: [Mechanica commit a1d52be81b5e9ea125df337a3b30039ff996edc8](https://github.com/PouyanJay/mechanica/commit/a1d52be81b5e9ea125df337a3b30039ff996edc8), clean working tree. `Setup-Upstream.ps1 -VerifyOnly` passed, including the dependency-lock and MIT-license hashes.
+- Used the dependencies installed by the user. No clone, dependency install, package rebuild or install-script approval was repeated. Upstream source remains unchanged.
+- Git `2.55.0.windows.3`, Node `24.19.0`, npm `11.17.0`; pipeline consumes installed Three.js `0.180.0` and Ajv `8.20.0` via the upstream lock.
+- Blender, Unity Hub/Editor were not found on PATH or in checked standard installation directories. Custom installations elsewhere are not ruled out. There is still no Unity application project.
+- Foundation and pipeline work are saved on disk. A local Git commit is pending: this managed session cannot create `.git/index.lock` (permission denied). Generated asset bundles remain ignored and available on disk. No purchase, remote push, publication, system application install or security/proxy/npm configuration change occurred.
+
+| Actual command | Result |
+| --- | --- |
+| `powershell -NoProfile -File tools/Setup-Upstream.ps1 -VerifyOnly` | Passed, exit 0 |
+| `npm.cmd run test:engines` in upstream | Passed, exit 0, for all seven engines. Turbofan: **1,835 independent pieces**, six non-overlapping inventory configurations, deterministic forward/backward poses, repeated exact reassembly, sections and walkthrough checks |
+| `npm.cmd run dev:local -- --host 127.0.0.1 --port 5173 --strictPort` in upstream | Exit 1 before server startup. Vite's Windows `optimizeSafeRealPathSync` calls `child_process.exec('net use')`, which raises `spawn EPERM` here. No browser visual review occurred |
+| Native ESLint equivalent against untouched upstream | Exit 1: **8 errors, 7 warnings**. These are reproduced baseline issues, not extraction changes |
+| `npm.cmd --prefix asset-pipeline test` | **7 tests passed, 0 failed** |
+| `npm.cmd --prefix asset-pipeline run export` | Passed, exit 0; wrote GLB, manifest, validation report and licenses |
+| Production browser build | Not run: Vite configuration loading already hits the process-spawn restriction |
+
+The launch failure identifies an execution-environment process restriction, not a demonstrated missing install script. Inspected package script metadata and the implicated Vite code. `sharp@0.34.5` and `unrs-resolver@1.11.1` load successfully. Workerd/esbuild postinstall scripts were not approved or executed. No targeted approval is currently justified; first capture any remaining package-specific error in regular PowerShell. Earlier proxy/offline restrictions were process-scoped; this task required no network access.
+
+## Implemented turbofan pipeline
+
+Source lives entirely in `asset-pipeline/`; [usage and file map](../asset-pipeline/README.md).
+
+- `src/builders/turbofan.mjs`: editable static extraction of upstream geometry and parameters. Imports only Three.js, a copied catalog and identity logic; no React, DOM, renderer, camera, UI lifecycle or runtime TSX slicing.
+- `src/identity.mjs`: scoped semantic IDs, stable per-instance identities, component materials, source diagnostic mapping and 15 illustrative rotor memberships. Same-configuration repeatability is tested; arbitrary future structural edits require identity remapping/versioning.
+- `src/export.mjs`: preserves assembly/stage hierarchy and pivots, expands 42 instance batches into individually named mesh nodes while sharing geometry, and attaches decorative markings to their liner without changing world pose.
+- `src/node-file-reader.mjs`: explicit, tested asynchronous Blob compatibility for texture-free Three r180 GLB writing. No DOM mock, native rebuild or additional dependency installation.
+- `src/manifest.mjs` and `component-manifest.schema.json`: v0.1.0 manifest with units, basis, parents, rest local/world transforms, material mapping, pivots, rotor members, source hash, GLB hash and illustrative-behavior limitations.
+- `src/validate.mjs`, `tests/pipeline.test.mjs`: independent upstream comparison, finite data/index/normal checks, exact instance placement, rotated pivots, scaled/rotated parent transforms, moving host attachments, schema/negative cases, GLB load/manifest correspondence and disk readback.
+
+Tests compare every position/normal/UV/index buffer, material value, piece home matrix, model bound and rotor origin against the untouched upstream numeric fixture. This establishes a geometry extraction baseline even though browser hosting remains blocked. Repeated GLBs are byte-identical in the tested environment. Export/load validation uses **Three GLTFExporter → binary GLB → GLTFLoader**, not Blender or Unity.
+
+## Generated local outputs
+
+All paths are relative to `C:\\Users\\Sanjeev\\Desktop\\AEROLENS`. Generated output is ignored by Git and remains present locally.
+
+| File | Actual result |
+| --- | --- |
+| `assets/generated/turbofan/turbofan.glb` | **5,037,832 bytes**; SHA-256 `2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2` |
+| `assets/generated/turbofan/turbofan.components.json` | Manifest schema **0.1.0**, 7 components, 2,156 nodes, 2,075 mesh pieces |
+| `assets/generated/turbofan/validation.json` | Passed Node export/load checks, tolerances and geometry diagnostics |
+| `assets/generated/turbofan/mechanica.LICENSE`, `three.LICENSE` | Retained MIT notices |
+| [Export evidence](evidence/2026-10-31-turbofan-export.json) | Baseline attempts, package-script review, test summary and measured artifact details |
+
+Measured inventory: **1,835 independent pieces + 240 decorative liner markings**, **141 shared glTF meshes**, **25 materials**, **15 rotor groups**, **1,732,128 logical triangles**. This is an editable reference asset, not an optimized Quest runtime asset.
+
+Bounds match the source: min `[-4.03000021, -2.38637297, -2.39199990]`, max `[5.09999990, 2.38637297, 2.39199990]`. Maximum loaded world-matrix error: **5.55e-16**, below `1e-5`; bounds comparison tolerance is `1e-4 m`. All normals are finite/nonzero and within the `1e-3` unit-length tolerance.
+
+Two upstream lathe surfaces retain **256 degenerate pole triangles** (128 in the spinner, 128 in the rear nozzle cone). These are explicitly reported and not silently removed. Some shells are open, and liner circles are markings rather than drilled holes. Khronos glTF conformance validation is pending because that validator is not installed.
+
+Units are **provisional**: 1 source unit = 1 meter, right-handed +Y up, inlet toward -X and exhaust along +X. This is not calibration to a specific engine. No animation clips, cutaway shader/caps, airflow, lighting, disassembly or lesson behavior is exported. Rotor group motion remains illustrative and mechanically unreviewed; shafts/hubs are not reviewed coupled spools.
+
+## Next manual actions and bounded task
+
+1. **Browser baseline:** in independently launched regular PowerShell, run `npm.cmd run dev:local -- --host 127.0.0.1 --port 5173 --strictPort` inside `upstream/mechanica`. No new install is needed. Check the printed URL only after server readiness. If a package-specific native/install error then occurs, capture that exact error before reviewing a targeted script approval.
+2. **Blender:** install or identify the Blender executable using [SETUP.md](SETUP.md), then File → Import → glTF 2.0 → `assets/generated/turbofan/turbofan.glb`. Check seven components, individual instances, parent/stage origins, material appearance and dimensions (about 9.13 m long under the provisional convention). Move/restore one component and a liner host, check stable IDs/custom properties, render assembled and exposed-interior views, and save an editable `.blend`.
+3. **Unity:** after Blender validation, use a recorded editor version and a pinned glTF importer in a small validation project. Compare IDs, hierarchy, units, materials, pivots and rest poses against the sidecar. Do not merge away selectable identities. Unity/Meta/OpenXR package compatibility remains unverified.
+4. **Quest:** after static Unity import is correct, make a minimal Android/OpenXR test scene with locally packaged assets. Verify standalone offline loading and measure actual CPU/GPU timings, memory and thermal behavior. No frame-rate promise follows from the current counts.
+
+**Next bounded task:** one recorded Blender import/refinement round trip, external glTF conformance validation, and a static Unity import comparison. Browser validation can be recovered independently. The three-engine studio, VR/MR interactions, reviewed mechanisms, lessons, assessments and persistence remain later application work.
+
+Historical blocked attempts are preserved in [original baseline evidence](evidence/2026-10-31-baseline.json), [setup recheck evidence](evidence/2026-10-31-setup-recheck.json), and local logs. The pre-export status text was retained locally at `.local/project-status-before-export.md`.
