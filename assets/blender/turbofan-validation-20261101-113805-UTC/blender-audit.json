@@ -1,0 +1,2301 @@
+{
+  "recordedAt": "2026-11-01T11:38:06.139669+00:00",
+  "scriptSha256": "e8d0380a3b673c9516b93707c7dda8740dddeabf660ce816ee71adc50840304e",
+  "emissionHelperSha256": "5300ccf26da0184940039139d021d784b1fde0994253eee689762c4ea6227b68",
+  "status": "failed",
+  "visualReview": "not performed",
+  "master": null,
+  "blenderVersion": "4.5.15 LTS",
+  "blenderExecutable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+  "artifact": {
+    "file": "turbofan.glb",
+    "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2",
+    "bytes": 5037832
+  },
+  "manifestSha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf",
+  "coordinates": {
+    "source": "right-handed Y up, +X exhaust, -X inlet, provisional meters",
+    "blender": "right-handed Z up, +X exhaust, -X inlet, provisional meters",
+    "conversion": "C = Rx(+90 degrees): (x,y,z) -> (x,-z,y); W_blender=C*W_gltf*C^-1",
+    "scaleApplied": 1.0
+  },
+  "maxWorldMatrixError": 4.76837158203125e-07,
+  "materials": [
+    {
+      "id": "tf01.material.fan.titanium",
+      "gltfMaterialIndex": 0,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.43415363616478553,
+            0.508881320845802,
+            0.5840784178830671,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.29
+        },
+        "doubleSided": true,
+        "name": "tf01.material.fan.titanium",
+        "extras": {
+          "stableId": "tf01.material.fan.titanium"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.43415364623069763,
+        0.5088813304901123,
+        0.5840784311294556,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.fan.silver",
+      "gltfMaterialIndex": 1,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6172065624120635,
+            0.6583748172725346,
+            0.6795424696265424,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.25
+        },
+        "doubleSided": true,
+        "name": "tf01.material.fan.silver",
+        "extras": {
+          "stableId": "tf01.material.fan.silver"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.6172065734863281,
+        0.6583748459815979,
+        0.6795424818992615,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.fan.dark",
+      "gltfMaterialIndex": 2,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09989872823822872,
+            0.12477181755144427,
+            0.15292615198613213,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.37
+        },
+        "doubleSided": true,
+        "name": "tf01.material.fan.dark",
+        "extras": {
+          "stableId": "tf01.material.fan.dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.09989872574806213,
+        0.12477181851863861,
+        0.15292614698410034,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.compressor.dark",
+      "gltfMaterialIndex": 3,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09989872823822872,
+            0.12477181755144427,
+            0.15292615198613213,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.37
+        },
+        "doubleSided": true,
+        "name": "tf01.material.compressor.dark",
+        "extras": {
+          "stableId": "tf01.material.compressor.dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.09989872574806213,
+        0.12477181851863861,
+        0.15292614698410034,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.compressor.silver",
+      "gltfMaterialIndex": 4,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6172065624120635,
+            0.6583748172725346,
+            0.6795424696265424,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.25
+        },
+        "doubleSided": true,
+        "name": "tf01.material.compressor.silver",
+        "extras": {
+          "stableId": "tf01.material.compressor.silver"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.6172065734863281,
+        0.6583748459815979,
+        0.6795424818992615,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.compressor.steel",
+      "gltfMaterialIndex": 5,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2874408377161099,
+            0.3277780980458375,
+            0.36625259558833256,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.3
+        },
+        "doubleSided": true,
+        "name": "tf01.material.compressor.steel",
+        "extras": {
+          "stableId": "tf01.material.compressor.steel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.28744083642959595,
+        0.3277781009674072,
+        0.366252601146698,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.compressor.shell-dark",
+      "gltfMaterialIndex": 6,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07818742179702069,
+            0.10702310296918527,
+            0.13563332964548108,
+            1
+          ],
+          "metallicFactor": 0.85,
+          "roughnessFactor": 0.4
+        },
+        "doubleSided": true,
+        "name": "tf01.material.compressor.shell-dark",
+        "extras": {
+          "stableId": "tf01.material.compressor.shell-dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.07818742096424103,
+        0.10702310502529144,
+        0.13563333451747894,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.combustor.liner",
+      "gltfMaterialIndex": 7,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3094689228067428,
+            0.22322795730611386,
+            0.1499597898006365,
+            1
+          ],
+          "metallicFactor": 0.8,
+          "roughnessFactor": 0.5
+        },
+        "doubleSided": true,
+        "name": "tf01.material.combustor.liner",
+        "extras": {
+          "stableId": "tf01.material.combustor.liner"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.30946892499923706,
+        0.22322796285152435,
+        0.14995978772640228,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.combustor.warm",
+      "gltfMaterialIndex": 9,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.33245153633549385,
+            0.22322795730611386,
+            0.16513219449147767,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.42
+        },
+        "doubleSided": true,
+        "name": "tf01.material.combustor.warm",
+        "extras": {
+          "stableId": "tf01.material.combustor.warm"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.3324515223503113,
+        0.22322796285152435,
+        0.16513219475746155,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.combustor.nickel",
+      "gltfMaterialIndex": 10,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3915724777393922,
+            0.36625259558833256,
+            0.31854677811435356,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.32
+        },
+        "doubleSided": true,
+        "name": "tf01.material.combustor.nickel",
+        "extras": {
+          "stableId": "tf01.material.combustor.nickel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.3915724754333496,
+        0.366252601146698,
+        0.31854677200317383,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.combustor.steel",
+      "gltfMaterialIndex": 11,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2874408377161099,
+            0.3277780980458375,
+            0.36625259558833256,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.3
+        },
+        "doubleSided": true,
+        "name": "tf01.material.combustor.steel",
+        "extras": {
+          "stableId": "tf01.material.combustor.steel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.28744083642959595,
+        0.3277781009674072,
+        0.366252601146698,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.combustor.liner-marking",
+      "gltfMaterialIndex": 8,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.01764195448412081,
+            0.01764195448412081,
+            0.01764195448412081,
+            1
+          ],
+          "metallicFactor": 0.1,
+          "roughnessFactor": 0.95
+        },
+        "doubleSided": true,
+        "name": "tf01.material.combustor.liner-marking",
+        "extras": {
+          "stableId": "tf01.material.combustor.liner-marking"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.017641954123973846,
+        0.017641954123973846,
+        0.017641954123973846,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.turbine.dark",
+      "gltfMaterialIndex": 12,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09989872823822872,
+            0.12477181755144427,
+            0.15292615198613213,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.37
+        },
+        "doubleSided": true,
+        "name": "tf01.material.turbine.dark",
+        "extras": {
+          "stableId": "tf01.material.turbine.dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.09989872574806213,
+        0.12477181851863861,
+        0.15292614698410034,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.turbine.warm",
+      "gltfMaterialIndex": 13,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.33245153633549385,
+            0.22322795730611386,
+            0.16513219449147767,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.42
+        },
+        "doubleSided": true,
+        "name": "tf01.material.turbine.warm",
+        "extras": {
+          "stableId": "tf01.material.turbine.warm"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.3324515223503113,
+        0.22322796285152435,
+        0.16513219475746155,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.turbine.steel",
+      "gltfMaterialIndex": 14,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2874408377161099,
+            0.3277780980458375,
+            0.36625259558833256,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.3
+        },
+        "doubleSided": true,
+        "name": "tf01.material.turbine.steel",
+        "extras": {
+          "stableId": "tf01.material.turbine.steel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.28744083642959595,
+        0.3277781009674072,
+        0.366252601146698,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.turbine.shell-dark",
+      "gltfMaterialIndex": 15,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07818742179702069,
+            0.10702310296918527,
+            0.13563332964548108,
+            1
+          ],
+          "metallicFactor": 0.85,
+          "roughnessFactor": 0.4
+        },
+        "doubleSided": true,
+        "name": "tf01.material.turbine.shell-dark",
+        "extras": {
+          "stableId": "tf01.material.turbine.shell-dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.07818742096424103,
+        0.10702310502529144,
+        0.13563333451747894,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.turbine.nickel",
+      "gltfMaterialIndex": 16,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3915724777393922,
+            0.36625259558833256,
+            0.31854677811435356,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.32
+        },
+        "doubleSided": true,
+        "name": "tf01.material.turbine.nickel",
+        "extras": {
+          "stableId": "tf01.material.turbine.nickel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.3915724754333496,
+        0.366252601146698,
+        0.31854677200317383,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.nozzle.shell-dark",
+      "gltfMaterialIndex": 17,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07818742179702069,
+            0.10702310296918527,
+            0.13563332964548108,
+            1
+          ],
+          "metallicFactor": 0.85,
+          "roughnessFactor": 0.4
+        },
+        "doubleSided": true,
+        "name": "tf01.material.nozzle.shell-dark",
+        "extras": {
+          "stableId": "tf01.material.nozzle.shell-dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.07818742096424103,
+        0.10702310502529144,
+        0.13563333451747894,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.nozzle.nickel",
+      "gltfMaterialIndex": 18,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3915724777393922,
+            0.36625259558833256,
+            0.31854677811435356,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.32
+        },
+        "doubleSided": true,
+        "name": "tf01.material.nozzle.nickel",
+        "extras": {
+          "stableId": "tf01.material.nozzle.nickel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.3915724754333496,
+        0.366252601146698,
+        0.31854677200317383,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.nozzle.steel",
+      "gltfMaterialIndex": 19,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2874408377161099,
+            0.3277780980458375,
+            0.36625259558833256,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.3
+        },
+        "doubleSided": true,
+        "name": "tf01.material.nozzle.steel",
+        "extras": {
+          "stableId": "tf01.material.nozzle.steel"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.28744083642959595,
+        0.3277781009674072,
+        0.366252601146698,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.nozzle.silver",
+      "gltfMaterialIndex": 20,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6172065624120635,
+            0.6583748172725346,
+            0.6795424696265424,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.25
+        },
+        "doubleSided": true,
+        "name": "tf01.material.nozzle.silver",
+        "extras": {
+          "stableId": "tf01.material.nozzle.silver"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.6172065734863281,
+        0.6583748459815979,
+        0.6795424818992615,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.casing.shell",
+      "gltfMaterialIndex": 21,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4019777798219466,
+            0.46207699964472876,
+            0.5271151256969157,
+            1
+          ],
+          "metallicFactor": 0.8,
+          "roughnessFactor": 0.34
+        },
+        "doubleSided": true,
+        "name": "tf01.material.casing.shell",
+        "extras": {
+          "stableId": "tf01.material.casing.shell"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.4019777774810791,
+        0.46207699179649353,
+        0.5271151065826416,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.casing.shell-dark",
+      "gltfMaterialIndex": 22,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07818742179702069,
+            0.10702310296918527,
+            0.13563332964548108,
+            1
+          ],
+          "metallicFactor": 0.85,
+          "roughnessFactor": 0.4
+        },
+        "doubleSided": true,
+        "name": "tf01.material.casing.shell-dark",
+        "extras": {
+          "stableId": "tf01.material.casing.shell-dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.07818742096424103,
+        0.10702310502529144,
+        0.13563333451747894,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.shaft.silver",
+      "gltfMaterialIndex": 23,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6172065624120635,
+            0.6583748172725346,
+            0.6795424696265424,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.25
+        },
+        "doubleSided": true,
+        "name": "tf01.material.shaft.silver",
+        "extras": {
+          "stableId": "tf01.material.shaft.silver"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.6172065734863281,
+        0.6583748459815979,
+        0.6795424818992615,
+        1.0
+      ],
+      "backfaceCulling": false
+    },
+    {
+      "id": "tf01.material.shaft.dark",
+      "gltfMaterialIndex": 24,
+      "manifestEmissive": [
+        0,
+        0,
+        0
+      ],
+      "gltfMaterial": {
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09989872823822872,
+            0.12477181755144427,
+            0.15292615198613213,
+            1
+          ],
+          "metallicFactor": 0.88,
+          "roughnessFactor": 0.37
+        },
+        "doubleSided": true,
+        "name": "tf01.material.shaft.dark",
+        "extras": {
+          "stableId": "tf01.material.shaft.dark"
+        }
+      },
+      "blenderEmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderEmissionStrength": 0.0,
+      "colorLinked": false,
+      "strengthLinked": false,
+      "directSurface": true,
+      "nodeLinks": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        }
+      ],
+      "manifestEmissionCheck": {
+        "status": "passed",
+        "linearFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0
+      },
+      "effectiveEmissionCheck": {
+        "status": "passed",
+        "gltf": {
+          "factor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "strength": 1.0,
+          "effectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "factorWasOmitted": true,
+          "strengthWasOmitted": true
+        },
+        "blenderColor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "blenderStrength": 0.0,
+        "blenderEffectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "tolerance": 1e-05
+      },
+      "baseColor": [
+        0.09989872574806213,
+        0.12477181851863861,
+        0.15292614698410034,
+        1.0
+      ],
+      "backfaceCulling": false
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\tools\\Blender-Audit-Turbofan.py\", line 394, in main\n    run(args, report)\n  File \"C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\tools\\Blender-Audit-Turbofan.py\", line 195, in run\n    assert all(math.isfinite(x) for x in n) and abs(n.length - 1) < 1e-3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

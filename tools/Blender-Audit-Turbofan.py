@@ -15,6 +15,8 @@ import sys
 import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from blender_emission import compare_constant_emission, compare_manifest_emission, gltf_constant_emission
 
 
 def arguments():
@@ -64,6 +66,7 @@ def run(args, report):
     raw = glb.read_bytes()
     assert len(raw) == manifest['artifact']['bytes'] and sha(glb) == manifest['artifact']['sha256']
     document, accessor = glb_accessors(raw)
+    assert not document.get('animations'), 'Animated defaults are outside this static import audit'
     report['artifact'] = manifest['artifact']
     report['manifestSha256'] = sha(manifest_path)
     report['coordinates'] = {
@@ -117,6 +120,7 @@ def run(args, report):
         obj['aerolens.sourceRestWorld'] = node['worldMatrix']
         obj['aerolens.restWorldBlender'] = flat(obj.matrix_world)
     report['maxWorldMatrixError'] = max_error
+    report['identityHierarchyTransformCheck'] = 'passed'
     mesh_objects = [o for o in imported if o.type == 'MESH']
     assert len(mesh_objects) == len(manifest['pieces'])
     meshes = {o.data.as_pointer(): o.data for o in mesh_objects}
@@ -124,18 +128,37 @@ def run(args, report):
     assert len(materials) == len(manifest['materials']), 'Material inventory changed'
     material_lookup = {m.get('stableId', m.name): m for m in materials.values()}
     material_results = []
+    report['materials'] = material_results  # Persist diagnostics even if a material check fails.
     for expected in manifest['materials']:
         mat = material_lookup[expected['id']]
         bsdf = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        gltf_material = document['materials'][expected['gltfMaterialIndex']]
+        assert gltf_material.get('extras', {}).get('stableId', gltf_material.get('name')) == expected['id']
+        color_socket, strength_socket = bsdf.inputs['Emission Color'], bsdf.inputs['Emission Strength']
+        outputs = [n for n in mat.node_tree.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output]
+        surface_links = list(outputs[0].inputs['Surface'].links) if len(outputs) == 1 else []
+        direct_surface = not bsdf.mute and len(surface_links) == 1 and surface_links[0].from_node == bsdf and surface_links[0].from_socket == bsdf.outputs['BSDF']
+        item = {'id': expected['id'], 'gltfMaterialIndex': expected['gltfMaterialIndex'],
+            'manifestEmissive': expected['emissive'], 'gltfMaterial': gltf_material,
+            'blenderEmissionColor': list(color_socket.default_value), 'blenderEmissionStrength': strength_socket.default_value,
+            'colorLinked': color_socket.is_linked, 'strengthLinked': strength_socket.is_linked, 'directSurface': direct_surface,
+            'nodeLinks': [{'fromNode': l.from_node.name, 'fromSocket': l.from_socket.name,
+                'toNode': l.to_node.name, 'toSocket': l.to_socket.name} for l in mat.node_tree.links]}
+        material_results.append(item)
+        print('EMISSION_CHECK ' + json.dumps(item))
+        # Raw factor agreement is a manifest contract; effective emission is an importer contract.
+        item['manifestEmissionCheck'] = compare_manifest_emission(expected['emissive'], gltf_constant_emission(gltf_material)['factor'])
+        item['effectiveEmissionCheck'] = compare_constant_emission(gltf_material, list(color_socket.default_value)[:3],
+            strength_socket.default_value, color_linked=color_socket.is_linked, strength_linked=strength_socket.is_linked,
+            direct_surface=direct_surface)
         actual = list(bsdf.inputs['Base Color'].default_value)
         assert max(abs(a - b) for a, b in zip(actual, expected['baseColor'])) < 1e-5
         for field, socket in [('metallic', 'Metallic'), ('roughness', 'Roughness')]:
             assert abs(bsdf.inputs[socket].default_value - expected[field]) < 1e-5
         assert mat.use_backface_culling == (not expected['doubleSided'])
         assert expected['alphaMode'] == 'OPAQUE', 'Review alpha handling if transparency is introduced'
-        assert max(abs(a - b) for a, b in zip(bsdf.inputs['Emission Color'].default_value[:3], expected['emissive'])) < 1e-5
-        material_results.append({'id': expected['id'], 'baseColor': actual, 'backfaceCulling': mat.use_backface_culling})
-    report['materials'] = material_results
+        item.update({'baseColor': actual, 'backfaceCulling': mat.use_backface_culling})
+    report['materialCheck'] = 'passed'
 
     def key(v):
         return tuple(round(float(x), 5) for x in v)
@@ -146,6 +169,9 @@ def run(args, report):
 
     checked = set()
     geometry = []
+    report['geometry'] = geometry
+    normal_failures = []
+    report['normalFailures'] = normal_failures
     max_normal_error = 0.0
     for piece in manifest['pieces']:
         obj = by_id[piece['id']]
@@ -170,17 +196,41 @@ def run(args, report):
         for p, n in zip(positions, normals):
             expected_normals.setdefault(key(p), set()).add(n)
         corner_normals = mesh.corner_normals
+        invalid_length = mismatched = 0
+        examples = []
+        loop_polygon = {i: polygon for polygon in mesh.polygons for i in polygon.loop_indices}
+        invalid_on_nondegenerate = 0
+        mesh_max_error = 0.0
         for loop in mesh.loops:
             n = corner_normals[loop.index].vector
-            assert all(math.isfinite(x) for x in n) and abs(n.length - 1) < 1e-3
+            unit = all(math.isfinite(x) for x in n) and abs(n.length - 1) < 1e-3
             candidates = expected_normals[key(mesh.vertices[loop.vertex_index].co)]
             delta = min((n - Vector(candidate)).length for candidate in candidates)
+            assert math.isfinite(delta), piece['id'] + ' non-finite normal comparison'
             max_normal_error = max(delta, max_normal_error)
-            assert delta <= 1e-3, piece['id'] + ' shading normal changed'
+            mesh_max_error = max(mesh_max_error, delta)
+            invalid_length += not unit
+            mismatched += delta > 1e-3
+            polygon = loop_polygon[loop.index]
+            # Existing source diagnostic uses cross.length_squared < 1e-20.
+            vertices = [mesh.vertices[i].co for i in polygon.vertices]
+            cross_squared = (vertices[1] - vertices[0]).cross(vertices[2] - vertices[0]).length_squared
+            invalid_on_nondegenerate += not unit and cross_squared >= 1e-20
+            if (not unit or delta > 1e-3) and len(examples) < 8:
+                examples.append({'loop': loop.index, 'vertex': loop.vertex_index, 'position': list(mesh.vertices[loop.vertex_index].co),
+                    'importedNormal': list(n), 'length': n.length, 'nearestSourceNormalError': delta,
+                    'polygon': polygon.index, 'faceCrossSquared': cross_squared})
+        if invalid_length or mismatched:
+            normal_failures.append({'id': piece['id'], 'gltfMeshIndex': piece['meshIndex'],
+                'nonUnitCorners': invalid_length, 'nonUnitCornersOnNondegenerateFaces': invalid_on_nondegenerate,
+                'sourceNormalMismatches': mismatched, 'maxVectorError': mesh_max_error, 'examples': examples,
+                'objectUses': sum(o.data == mesh for o in mesh_objects),
+                'treatment': 'Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval'})
         geometry.append({'gltfMeshIndex': piece['meshIndex'], 'blenderMesh': mesh.name,
             'vertices': len(mesh.vertices), 'polygons': len(mesh.polygons), 'triangles': len(mesh.loop_triangles)})
-    report['geometry'] = geometry
     report['maxCornerNormalVectorError'] = max_normal_error
+    report['normalCheck'] = 'failed' if normal_failures else 'passed'
+    report['topologyWindingCheck'] = 'passed'
 
     def bounds(objects):
         points = [obj.matrix_world @ Vector(corner) for obj in objects for corner in obj.bound_box]
@@ -192,6 +242,7 @@ def run(args, report):
         'max': [source_bounds['max'][0], -source_bounds['min'][2], source_bounds['max'][1]]}
     for side in ('min', 'max'):
         assert max(abs(x - y) for x, y in zip(actual_bounds[side], expected_bounds[side])) <= manifest['tolerances']['boundsMeters']
+    report['boundsCheck'] = 'passed'
     logical_triangles = sum(len(o.data.loop_triangles) for o in mesh_objects)
     assert logical_triangles == manifest['geometrySummary']['logicalTriangles']
     report['statistics'] = {'importedObjects': len(imported), 'meshObjects': len(mesh_objects),
@@ -230,6 +281,7 @@ def run(args, report):
     bpy.context.view_layer.update()
     for identity, obj in by_id.items():
         same(obj.matrix_world, before[identity], identity + ' after grouping')
+    report['assemblyRestTransformCheck'] = 'passed'
 
     # Exercise each assembly parent and existing stage pivot, then restore EXACT local bases.
     movement_checks = []
@@ -273,6 +325,12 @@ def run(args, report):
     report['decorativeHostMovement'] = {'passed': True, 'markings': len(decorations)}
     for identity, obj in by_id.items():
         same(obj.matrix_world, before[identity], identity + ' final rest')
+    report['finalRestTransformCheck'] = 'passed'
+    # Run independent topology/material/bounds/assembly/host checks even after a
+    # normal defect, but retain the failure and prohibit candidate generation.
+    if normal_failures:
+        report['automatedImportChecks'] = 'failed: shading normals; all other independent import/movement checks completed'
+        raise AssertionError(f'Imported shading normals failed on {len(normal_failures)} meshes; see normalFailures. No candidate master saved.')
 
     # Bundle provenance/manifest in the master; external originals remain unmodified.
     for filename in ['turbofan.components.json', 'mechanica.LICENSE', 'three.LICENSE']:
@@ -368,7 +426,8 @@ def main():
     import bpy  # noqa: F401
     args.output.mkdir(parents=True)
     report = {'recordedAt': datetime.now(timezone.utc).isoformat(), 'scriptSha256': sha(Path(__file__)),
-        'status': 'failed', 'visualReview': 'not performed', 'master': None}
+        'emissionHelperSha256': sha(Path(__file__).with_name('blender_emission.py')),
+        'status': 'failed', 'visualReview': 'not performed', 'master': None, 'renders': []}
     try:
         run(args, report)
     except Exception:

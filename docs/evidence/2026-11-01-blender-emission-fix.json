@@ -1,0 +1,658 @@
+{
+  "recordedAt": "2026-11-01T11:52:49.454522+00:00",
+  "rootCause": "Equivalent representation: installed Blender importer folds grayscale emissiveFactor into Emission Strength and sets color to white. Raw color-socket equality was invalid.",
+  "classification": "Audit assertion defect; original GLB and manifest emission values agree",
+  "firstFailingMaterial": {
+    "id": "tf01.material.fan.titanium",
+    "gltfMaterialIndex": 0,
+    "manifestEmissive": [
+      0,
+      0,
+      0
+    ],
+    "gltfMaterial": {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.43415363616478553,
+          0.508881320845802,
+          0.5840784178830671,
+          1
+        ],
+        "metallicFactor": 0.88,
+        "roughnessFactor": 0.29
+      },
+      "doubleSided": true,
+      "name": "tf01.material.fan.titanium",
+      "extras": {
+        "stableId": "tf01.material.fan.titanium"
+      }
+    },
+    "blenderEmissionColor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "blenderEmissionStrength": 0.0,
+    "colorLinked": false,
+    "strengthLinked": false,
+    "directSurface": true,
+    "nodeLinks": [
+      {
+        "fromNode": "Principled BSDF",
+        "fromSocket": "BSDF",
+        "toNode": "Material Output",
+        "toSocket": "Surface"
+      }
+    ],
+    "manifestEmissionCheck": {
+      "status": "passed",
+      "linearFactor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maxError": 0.0
+    },
+    "effectiveEmissionCheck": {
+      "status": "passed",
+      "gltf": {
+        "factor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "strength": 1.0,
+        "effectiveLinear": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "factorWasOmitted": true,
+        "strengthWasOmitted": true
+      },
+      "blenderColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blenderStrength": 0.0,
+      "blenderEffectiveLinear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maxError": 0.0,
+      "tolerance": 1e-05
+    },
+    "baseColor": [
+      0.43415364623069763,
+      0.5088813304901123,
+      0.5840784311294556,
+      1.0
+    ],
+    "backfaceCulling": false
+  },
+  "installedImporter": {
+    "file": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\4.5\\scripts\\addons_core\\io_scene_gltf2\\blender\\imp\\pbrMetallicRoughness.py",
+    "sha256": "0e9795c2aa83f956b1e470d306f7cb78a206321d619ad722a59d3e1a3cebf0c2",
+    "function": "emission",
+    "line": 484
+  },
+  "specification": {
+    "factorDefault": [
+      0,
+      0,
+      0
+    ],
+    "strengthDefault": 1,
+    "formula": "linear emission = factor * strength for untextured constants",
+    "factorSource": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#reference-material",
+    "strengthSource": "https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_emissive_strength"
+  },
+  "prechangeDiagnostic": {
+    "file": ".local\\logs\\emission-diagnostic-20261101-113648.json",
+    "sha256": "a5ba8f9397e326860aa21ee896a47254a40e623f462e7e66a6ec32aba950e64d",
+    "materialsLogged": 25
+  },
+  "emissionAudit": {
+    "materialsPassed": 25,
+    "effectiveLinearErrors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "manifestCheckedSeparately": true,
+    "tolerance": 1e-05,
+    "textureOrLinkedCases": "explicitly unsupported; no socket-default assumption"
+  },
+  "regressions": {
+    "pythonUnitTests": {
+      "passed": 9,
+      "failed": 0,
+      "command": "python -m unittest discover -s tools/tests -p test_blender_emission.py -v"
+    },
+    "installedBlenderIntegration": {
+      "blender": "4.5.15 LTS",
+      "checks": [
+        {
+          "case": "zero-omitted",
+          "status": "passed",
+          "gltf": {
+            "factor": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "strength": 1.0,
+            "effectiveLinear": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "factorWasOmitted": true,
+            "strengthWasOmitted": true
+          },
+          "blenderColor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "blenderStrength": 0.0,
+          "blenderEffectiveLinear": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxError": 0.0,
+          "tolerance": 1e-05
+        },
+        {
+          "case": "grayscale",
+          "status": "passed",
+          "gltf": {
+            "factor": [
+              0.25,
+              0.25,
+              0.25
+            ],
+            "strength": 1.0,
+            "effectiveLinear": [
+              0.25,
+              0.25,
+              0.25
+            ],
+            "factorWasOmitted": false,
+            "strengthWasOmitted": true
+          },
+          "blenderColor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "blenderStrength": 0.25,
+          "blenderEffectiveLinear": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "maxError": 0.0,
+          "tolerance": 1e-05
+        },
+        {
+          "case": "colored",
+          "status": "passed",
+          "gltf": {
+            "factor": [
+              0.2,
+              0.4,
+              0.8
+            ],
+            "strength": 1.0,
+            "effectiveLinear": [
+              0.2,
+              0.4,
+              0.8
+            ],
+            "factorWasOmitted": false,
+            "strengthWasOmitted": true
+          },
+          "blenderColor": [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.800000011920929
+          ],
+          "blenderStrength": 1.0,
+          "blenderEffectiveLinear": [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.800000011920929
+          ],
+          "maxError": 1.1920928910669204e-08,
+          "tolerance": 1e-05
+        },
+        {
+          "case": "extension-colored",
+          "status": "passed",
+          "gltf": {
+            "factor": [
+              0.2,
+              0.4,
+              0.8
+            ],
+            "strength": 5.0,
+            "effectiveLinear": [
+              1.0,
+              2.0,
+              4.0
+            ],
+            "factorWasOmitted": false,
+            "strengthWasOmitted": false
+          },
+          "blenderColor": [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.800000011920929
+          ],
+          "blenderStrength": 5.0,
+          "blenderEffectiveLinear": [
+            1.0000000149011612,
+            2.0000000298023224,
+            4.000000059604645
+          ],
+          "maxError": 5.960464477539063e-08,
+          "tolerance": 1e-05
+        },
+        {
+          "case": "extension-grayscale",
+          "status": "passed",
+          "gltf": {
+            "factor": [
+              0.25,
+              0.25,
+              0.25
+            ],
+            "strength": 5.0,
+            "effectiveLinear": [
+              1.25,
+              1.25,
+              1.25
+            ],
+            "factorWasOmitted": false,
+            "strengthWasOmitted": false
+          },
+          "blenderColor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "blenderStrength": 1.25,
+          "blenderEffectiveLinear": [
+            1.25,
+            1.25,
+            1.25
+          ],
+          "maxError": 0.0,
+          "tolerance": 1e-05
+        },
+        {
+          "case": "extension-strength-omitted",
+          "status": "passed",
+          "gltf": {
+            "factor": [
+              0.2,
+              0.4,
+              0.8
+            ],
+            "strength": 1.0,
+            "effectiveLinear": [
+              0.2,
+              0.4,
+              0.8
+            ],
+            "factorWasOmitted": false,
+            "strengthWasOmitted": true
+          },
+          "blenderColor": [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.800000011920929
+          ],
+          "blenderStrength": 1.0,
+          "blenderEffectiveLinear": [
+            0.20000000298023224,
+            0.4000000059604645,
+            0.800000011920929
+          ],
+          "maxError": 1.1920928910669204e-08,
+          "tolerance": 1e-05
+        },
+        {
+          "case": "incorrect-synthetic-emission",
+          "status": "correctly rejected"
+        }
+      ]
+    },
+    "pipelineTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "integrationEnvironment": "Initial managed temporary-directory access failed; exact command passed through approved execution. No controls changed."
+  },
+  "latestAudit": {
+    "file": "assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json",
+    "sha256": "1ddd498ae511afbbd810696e0862c1e657556a7632128c9cc1d1c692f69223da",
+    "status": "failed",
+    "identityHierarchyTransformCheck": "passed",
+    "materialCheck": "passed",
+    "topologyWindingCheck": "passed",
+    "boundsCheck": "passed",
+    "assemblyRestTransformCheck": "passed",
+    "movementChecksPassed": 22,
+    "decorativeHostMovement": {
+      "passed": true,
+      "markings": 240
+    },
+    "finalRestTransformCheck": "passed",
+    "statistics": {
+      "importedObjects": 2156,
+      "meshObjects": 2075,
+      "uniqueMeshDatablocks": 141,
+      "materialDatablocks": 25,
+      "logicalTriangles": 1732128,
+      "storedTriangles": 172221,
+      "boundsBlender": {
+        "min": [
+          -4.03000020980835,
+          -2.3919999599456787,
+          -2.3863730430603027
+        ],
+        "max": [
+          5.099999904632568,
+          2.3919999599456787,
+          2.3863730430603027
+        ]
+      },
+      "dimensionsBlender": [
+        9.130000114440918,
+        4.783999919891357,
+        4.7727460861206055
+      ]
+    },
+    "maxWorldMatrixError": 4.76837158203125e-07
+  },
+  "remainingFailure": {
+    "check": "shading normals",
+    "sharedMeshes": 20,
+    "affectedMeshObjects": 836,
+    "nonUnitCornersAcrossUniqueMeshes": 764,
+    "nonUnitCornersOnNondegenerateFaces": 254,
+    "sourceNormalMismatchesAcrossUniqueMeshes": 864,
+    "meshes": [
+      {
+        "id": "tf01.fan.spinner-cone01",
+        "gltfMeshIndex": 1,
+        "nonUnitCorners": 382,
+        "nonUnitCornersOnNondegenerateFaces": 127,
+        "sourceNormalMismatches": 382,
+        "maxVectorError": 0.9999999930150807,
+        "objectUses": 1,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage01.rotor-blade01.instance000",
+        "gltfMeshIndex": 5,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 10,
+        "maxVectorError": 0.00551281090289862,
+        "objectUses": 36,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.stator-stage01.stator-vane01.instance000",
+        "gltfMeshIndex": 7,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 6,
+        "maxVectorError": 0.001129927528979418,
+        "objectUses": 40,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage02.rotor-blade01.instance000",
+        "gltfMeshIndex": 9,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.005650181446264001,
+        "objectUses": 38,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.stator-stage02.stator-vane01.instance000",
+        "gltfMeshIndex": 11,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 6,
+        "maxVectorError": 0.001272360953208893,
+        "objectUses": 42,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage03.rotor-blade01.instance000",
+        "gltfMeshIndex": 13,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.005795245705321031,
+        "objectUses": 40,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage04.rotor-blade01.instance000",
+        "gltfMeshIndex": 17,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 10,
+        "maxVectorError": 0.005946014151773203,
+        "objectUses": 42,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage05.rotor-blade01.instance000",
+        "gltfMeshIndex": 21,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.006071715787446777,
+        "objectUses": 44,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage06.rotor-blade01.instance000",
+        "gltfMeshIndex": 25,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.006145719088907591,
+        "objectUses": 46,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage07.rotor-blade01.instance000",
+        "gltfMeshIndex": 29,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.006009664429350809,
+        "objectUses": 48,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage08.rotor-blade01.instance000",
+        "gltfMeshIndex": 33,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.005220423146642765,
+        "objectUses": 50,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.compressor.rotor-stage09.rotor-blade01.instance000",
+        "gltfMeshIndex": 37,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.0015197937075070692,
+        "objectUses": 52,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.rotor-stage01.rotor-blade01.instance000",
+        "gltfMeshIndex": 82,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.004904587255427716,
+        "objectUses": 52,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.rotor-stage02.rotor-blade01.instance000",
+        "gltfMeshIndex": 86,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.004897233334969639,
+        "objectUses": 52,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.rotor-stage03.rotor-blade01.instance000",
+        "gltfMeshIndex": 90,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.004888281262474518,
+        "objectUses": 52,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.stator-stage03.stator-vane01.instance000",
+        "gltfMeshIndex": 92,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.0037442997884761806,
+        "objectUses": 48,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.rotor-stage04.rotor-blade01.instance000",
+        "gltfMeshIndex": 94,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 10,
+        "maxVectorError": 0.004872740565985928,
+        "objectUses": 52,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.stator-stage04.stator-vane01.instance000",
+        "gltfMeshIndex": 96,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 4,
+        "maxVectorError": 0.003680658303080061,
+        "objectUses": 48,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.turbine.rotor-stage05.rotor-blade01.instance000",
+        "gltfMeshIndex": 98,
+        "nonUnitCorners": 0,
+        "nonUnitCornersOnNondegenerateFaces": 0,
+        "sourceNormalMismatches": 10,
+        "maxVectorError": 0.00485236972308488,
+        "objectUses": 52,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      },
+      {
+        "id": "tf01.nozzle.housing02",
+        "gltfMeshIndex": 102,
+        "nonUnitCorners": 382,
+        "nonUnitCornersOnNondegenerateFaces": 127,
+        "sourceNormalMismatches": 382,
+        "maxVectorError": 0.9999999298015585,
+        "objectUses": 1,
+        "treatment": "Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval"
+      }
+    ],
+    "cause": "Unresolved: non-unit imported normals on the two inherited degenerate-pole meshes, plus source-normal deviations on 18 blade/vane meshes. No tolerance changes, geometry/normal edits or visual-defect classification."
+  },
+  "preservedFiles": [
+    {
+      "file": "assets/generated/turbofan/mechanica.LICENSE",
+      "bytes": 1066,
+      "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1"
+    },
+    {
+      "file": "assets/generated/turbofan/three.LICENSE",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "file": "assets/generated/turbofan/turbofan.components.json",
+      "bytes": 4172577,
+      "sha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf"
+    },
+    {
+      "file": "assets/generated/turbofan/turbofan.glb",
+      "bytes": 5037832,
+      "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2"
+    },
+    {
+      "file": "assets/generated/turbofan/validation.json",
+      "bytes": 1192,
+      "sha256": "3b9540e1bad36d3ceced196d5414c32a691786b8d16c0ead4242ff03bd3da7a5"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-113232-UTC/blender-audit.json",
+      "bytes": 1479,
+      "sha256": "2a8922f6fea839fb0e4be0e0095ac3d1d2ae0676f38b69a2e5d82686409ed51d"
+    }
+  ],
+  "outputRuns": [
+    "assets/blender/turbofan-validation-20261101-113805-UTC",
+    "assets/blender/turbofan-validation-20261101-114014-UTC",
+    "assets/blender/turbofan-validation-20261101-115132-UTC"
+  ],
+  "candidateMaster": null,
+  "renders": [],
+  "visualApproval": "not established",
+  "nextReviewableTask": "Isolate Blender corner-normal conversion on spinner/cone poles and representative failing blade/vane meshes, compare source attributes and Blender encoding, and propose a versioned correction before rerunning the unchanged audit gates."
+}

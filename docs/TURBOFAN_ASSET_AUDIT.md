@@ -1,6 +1,6 @@
 # Turbofan asset audit and runtime optimization plan — 2026-11-01
 
-**Saved GLB numeric audit passed. Blender import and appearance are unverified; no editable master has been produced.** All measurements below come from the existing on-disk GLB/manifest and the current pinned source, not a previous summary. Reproduce with `node asset-pipeline/cli/audit-existing.mjs`; detailed per-mesh measurements are in [audit JSON](evidence/2026-11-01-saved-glb-audit.json).
+**Saved GLB numeric audit passed. Blender 4.5.15 import/material/topology/transform checks have now run, but normal discrepancies block an editable master. Appearance remains unreviewed.** See [the later Blender emission-fix and normal-failure report](BLENDER_EMISSION_FIX.md). Measurements below describe the saved source/export checkpoint; later Blender results are in that report. Reproduce the numeric export audit with `node asset-pipeline/cli/audit-existing.mjs`; detailed per-mesh measurements are in [audit JSON](evidence/2026-11-01-saved-glb-audit.json).
 
 ## Verified checkpoint
 

@@ -1,8 +1,24 @@
 # AeroLens project status — 2026-11-01
 
-**The original saved turbofan GLB has been freshly verified. Seven pipeline tests and the upstream engine suite pass. Blender was not found in the checked locations, so no Blender import, master, render or actual visual review has occurred. Unity development has not started.**
+**Installed Blender 4.5.15 imports the GLB. The emission assertion is fixed: all 25 materials pass effective-linear-emission and separate manifest checks. The full audit now completes independent checks but fails on shading-normal discrepancies in 20 shared meshes. No candidate master or renders were generated; visual approval remains pending. Unity development has not started.**
 
-## Current asset-validation checkpoint
+## Latest Blender emission-fix checkpoint
+
+Root cause: Blender's installed glTF importer folds grayscale emission factors into Emission Strength and sets Emission Color to white. The first failing material, `tf01.material.fan.titanium`, has omitted GLB emissive factor/strength (defaults black/one), manifest `[0,0,0]`, and imported white/zero. Both emit zero. The old raw-color assertion was incorrect; the valid model/materials were not modified and tolerance was not increased.
+
+Changed `tools/Blender-Audit-Turbofan.py`; added `tools/blender_emission.py`, `tools/tests/test_blender_emission.py` and `tools/tests/Blender-Emission-Regression.py`. Diagnostics retain material identity, complete GLB definition, socket values/links, effective emissions and separate manifest consistency. Textured/linked/indirect cases are explicitly unsupported by the constant-emission check. Normal failures are aggregated without passing the gate; other independent checks run before the script exits 1.
+
+**Tests:** 9 Python regression tests passed; installed Blender synthetic-material integration passed 6 valid fixtures plus rejection of an incorrect value; all 7 existing Node pipeline tests passed. The integration's temporary-directory permission failure was resolved by the approved execution mechanism, without control changes. Actual executable: `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`, 4.5.15 LTS build `5afeabba6097`.
+
+**Latest output:** [assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json](../assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json). IDs, parent/local/world transforms, all materials, triangle topology/winding, bounds, seven functional assembly parents, all 22 assembly/stage movement/restoration tests, all 240 host-attached markings and final rest transforms passed. Blender measured 2,156 objects / 2,075 mesh objects, 141 mesh datablocks, 25 materials and 1,732,128 logical triangles, dimensions approximately 9.130000 × 4.784000 × 4.772746 provisional meters. Initial maximum world-matrix error was `4.77e-7`.
+
+**Remaining failure:** 20 shared meshes used by 836 objects have 864 corner-normal/source mismatches. Spinner and rear cone contain 764 non-unit corners, including 254 on nondegenerate faces. Another 100 mismatches occur on 18 blade/vane meshes with unit-length normals. Existing `1e-3` normal tolerances remain unchanged. Possible degenerate-pole/custom-normal encoding effects need isolation; no rendered defect or safe correction has been established. Candidate save/reopen and the three render views were not attempted after that gate failed.
+
+All five original delivery files and the original user failure report at `turbofan-validation-20261101-113232-UTC/blender-audit.json` were hash-verified unchanged. All reruns use new directories. Full root cause, changed files, commands, measurements, evidence and unresolved normal IDs: [BLENDER_EMISSION_FIX.md](BLENDER_EMISSION_FIX.md), [machine-readable session evidence](evidence/2026-11-01-blender-emission-fix.json).
+
+**Exact next reviewable task:** isolate Blender's corner-normal conversion on the two pole meshes and a representative failing blade, propose a versioned correction with before/after evidence, then rerun the unchanged audit gates before generating/visually reviewing a candidate master. Do not begin Unity development.
+
+## Earlier checkpoint — before Blender installation
 
 - Read the exporter, identity/manifest implementation, generated manifest and tests; audited the original on-disk five-file delivery rather than relying on the previous summary. The GLB remains 5,037,832 bytes with SHA-256 `2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2`. Original artifacts were not overwritten. The current saved validation report and both licenses agree with the fresh checks.
 - Measured 2,156 nodes, 2,075 mesh objects (1,835 independent + 240 markings), 141 shared meshes, 25 materials, 172,221 stored triangles / 1,732,128 logical triangles. Bounds/dimensions and all component transforms/material identities match the source/manifest. Markings remain beneath `tf01.combustor.housing01`.

@@ -1,6 +1,6 @@
 # Local setup and baseline recovery
 
-For the current asset task, use [BLENDER_VALIDATION.md](BLENDER_VALIDATION.md): install/identify Blender 4.5.15 LTS and run the prepared background audit/three-view renderer. Blender was not found in the 2026-11-01 recheck. That task stops at editable-master acceptance; the Unity setup below is a later reference, not authorization to create the application during asset validation.
+For the current asset task, use [BLENDER_VALIDATION.md](BLENDER_VALIDATION.md). Blender 4.5.15 LTS is now installed at `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`; imports and emission checks pass, but [normal discrepancies](BLENDER_EMISSION_FIX.md) must be resolved before the background audit can save a candidate and render three views. That task stops at editable-master acceptance; the Unity setup below is a later reference, not authorization to create the application during asset validation.
 
 ## Current installed checkout: no reinstall needed
 

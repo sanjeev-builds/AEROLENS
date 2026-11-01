@@ -1,6 +1,6 @@
 # Turbofan Blender validation handoff — 2026-11-01
 
-**Blocked on a Blender executable. No Blender import, render, visual review or `.blend` master has been produced.** The original GLB remains unchanged. [Numeric audit](evidence/2026-11-01-saved-glb-audit.json) and [asset findings/optimization plan](TURBOFAN_ASSET_AUDIT.md) are available now.
+**Blender 4.5.15 is now installed and the GLB imports successfully. The emission assertion has been corrected and all materials pass; imported normal discrepancies still block candidate/master/render generation.** See [the emission-fix report and actual remaining failures](BLENDER_EMISSION_FIX.md). The original GLB and previous evidence remain unchanged; visual approval is pending. [Numeric audit](evidence/2026-11-01-saved-glb-audit.json) and [asset findings/optimization plan](TURBOFAN_ASSET_AUDIT.md) remain available.
 
 ## Exact installation and execution
 
@@ -24,9 +24,9 @@ The equivalent direct invocation is:
 
 This is a fresh, headless process. Do not run the Python script from a working Blender scene: it deliberately refuses interactive mode or an already opened `.blend`. No source GLB is overwritten or re-exported.
 
-## Prepared automation, not executed Blender evidence
+## Audit automation and execution status
 
-The [Blender script](../tools/Blender-Audit-Turbofan.py) targets **4.5 LTS only**, following its [official glTF import API](https://docs.blender.org/api/4.5/bpy.ops.import_scene.html). It imports with `merge_vertices=False`, `import_shading='NORMALS'` and material slot merging disabled. Its Blender API, renderer and save/reopen paths remain **untested on this machine**.
+The [Blender script](../tools/Blender-Audit-Turbofan.py) targets **4.5 LTS only**, following its [official glTF import API](https://docs.blender.org/api/4.5/bpy.ops.import_scene.html). It imports with `merge_vertices=False`, `import_shading='NORMALS'` and material slot merging disabled. The actual installed 4.5.15 has executed its import/material/topology/bounds/grouping/movement paths. The renderer and save/reopen paths remain **untested** because the normal gate fails. Per-material diagnostics and separate factor/effective-emission comparisons are now recorded. Constant-emission validation explicitly rejects textured/linked/indirect cases. Normal failures are collected while independent checks continue, but still prohibit candidate generation.
 
 It will fail the run before saving a master if any asserted import check fails. Inspect `blender-audit.json` and fix the concrete cause rather than weakening tolerances automatically. An importer's vertex/pole cleanup or normal conversion may expose inherited geometry defects; a failure does not automatically mean the exporter lost geometry.
 
@@ -81,4 +81,4 @@ Check silhouettes, blade tips/roots, winding, pole shading, seams, shell opening
 
 Record a defect table with image name, stable object ID, observed difference, source/reference comparison and proposed action. Distinguish inherited open surfaces from an import defect. Do not remove interior geometry or decimate the master to hide an issue. Only after checking these views and save/reopen evidence should a reviewer set the approval status and create a clearly named reviewed master, e.g. `AeroLens_TF01_EditableMaster_v001.blend`. An automatically generated PNG is evidence for review, not proof a person reviewed it.
 
-**Exact next reviewable task:** run the launcher with Blender 4.5.15, inspect the measured `blender-audit.json` and all three images against the upstream turbofan, then approve or defect the candidate master. Unity application work stays outside this task.
+**Exact next reviewable task:** isolate the reported imported normal discrepancies before rerunning the same strict launcher. Once every automated check passes, inspect `blender-audit.json` and all three images against the upstream turbofan, then approve or defect the candidate master. Unity application work stays outside this task.

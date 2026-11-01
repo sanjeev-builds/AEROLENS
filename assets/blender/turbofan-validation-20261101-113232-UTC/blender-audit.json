@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-01T11:32:33.363271+00:00",
+  "scriptSha256": "778b56801f084f7896743db803bf5fe36896a603c4b25eb84bddd78b45c55c7c",
+  "status": "failed",
+  "visualReview": "not performed",
+  "master": null,
+  "blenderVersion": "4.5.15 LTS",
+  "blenderExecutable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+  "artifact": {
+    "file": "turbofan.glb",
+    "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2",
+    "bytes": 5037832
+  },
+  "manifestSha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf",
+  "coordinates": {
+    "source": "right-handed Y up, +X exhaust, -X inlet, provisional meters",
+    "blender": "right-handed Z up, +X exhaust, -X inlet, provisional meters",
+    "conversion": "C = Rx(+90 degrees): (x,y,z) -> (x,-z,y); W_blender=C*W_gltf*C^-1",
+    "scaleApplied": 1.0
+  },
+  "maxWorldMatrixError": 4.76837158203125e-07,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\tools\\Blender-Audit-Turbofan.py\", line 373, in main\n    run(args, report)\n  File \"C:\\Users\\Sanjeev\\Desktop\\AEROLENS\\tools\\Blender-Audit-Turbofan.py\", line 136, in run\n    assert max(abs(a - b) for a, b in zip(bsdf.inputs['Emission Color'].default_value[:3], expected['emissive'])) < 1e-5\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
