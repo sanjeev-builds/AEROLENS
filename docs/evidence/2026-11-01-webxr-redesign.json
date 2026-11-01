@@ -1,0 +1,579 @@
+{
+  "recordedAt": "2026-11-01T17:20:25.965Z",
+  "startingHead": "cad8e41",
+  "preservedSubmissionCheckpoint": "8189e60",
+  "stageA": "a72da59",
+  "stageB": "05e9713",
+  "branch": "deadline/quest-webxr",
+  "status": "passed",
+  "physicalQuestValidation": "pending",
+  "published": false,
+  "remotePush": false,
+  "checks": {
+    "runtimeTests": 23,
+    "pipelineTests": 7,
+    "upstreamEngineSuite": "passed",
+    "desktopEngineJourneys": 3,
+    "productionFiles": 24
+  },
+  "preservation": {
+    "files": [
+      {
+        "file": "assets/generated/turbofan/mechanica.LICENSE",
+        "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/generated/turbofan/three.LICENSE",
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/generated/turbofan/turbofan.components.json",
+        "sha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/generated/turbofan/turbofan.glb",
+        "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/generated/turbofan/validation.json",
+        "sha256": "3b9540e1bad36d3ceced196d5414c32a691786b8d16c0ead4242ff03bd3da7a5",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-113232-UTC/blender-audit.json",
+        "sha256": "2a8922f6fea839fb0e4be0e0095ac3d1d2ae0676f38b69a2e5d82686409ed51d",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-113805-UTC/blender-audit.json",
+        "sha256": "c38afe52692882ea5a799d7942d0c2654aa66d97e00b1d52d337ea4e078e082b",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-114014-UTC/blender-audit.json",
+        "sha256": "5d7df49e4c15012d9a7d438eaa727795d6f51e08e1ae4c67bb8e0484fd9306b3",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json",
+        "sha256": "1ddd498ae511afbbd810696e0862c1e657556a7632128c9cc1d1c692f69223da",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-10-31-baseline.json",
+        "sha256": "fd3bd7d0a0a9431c7b9e4c2cbaaa0eadf00ca09bf63c0642d33298fbe04a854b",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-10-31-setup-recheck.json",
+        "sha256": "5705b70bbd10329bf4233682c9224387476244085a4d26d02dc33afa13c01dfa",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-10-31-turbofan-export.json",
+        "sha256": "2b49019d9049d782808508718565f048492e84291d136fa2fb677637625767e4",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-blender-emission-fix.json",
+        "sha256": "e19ea98d8952b3ba593cd8a868d79973602ba4b703f930d22e357a9c5b06cc3c",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-saved-glb-audit.json",
+        "sha256": "2253e271c386989bed3afa31d86c3ce0ce760cd76caec71a2e0a09f4f9870801",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-validation-session.json",
+        "sha256": "93209112bace68a6a446a08729b4c17c9943ded9b958bab5f2b4febc50fd44a9",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend",
+        "sha256": "ceb10805d97f0b499efb8fadf20a8a56001649d6a5f096c4087d5562ecab513c",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/assembled-imported.png",
+        "sha256": "1b4fea6829aaf3ab8a6c8f7083dc8e3f9ff119b8ebd6b4245d3bea8268d3ccb0",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-directions.png",
+        "sha256": "9299f4ae5869ac72461b594768b8a7212daa2c78b83dc7ebca2585dcd3f86a47",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-imported.png",
+        "sha256": "e0d0648df66d6393d0a2a2448af79bce558fe8b4043ef840f7e08e2f63ff0c65",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-source-free-v1.png",
+        "sha256": "55ac756e9c101d331c07d07016273ce597f373984cedac74f3a767236c97c7cd",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/interior-imported.png",
+        "sha256": "c3662c3c0f4d4d7d69036092153e6a5245787c16f44404984ada7a31baf9a698",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/normal-investigation.json",
+        "sha256": "0b93bc60d72c28d20f95a2de8fde8cd065be236bd6ca6fa7f3182e16c39ea98b",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-directions.png",
+        "sha256": "912ad3313374a93c161dd8e36d5e246a000cad6eb15d7d47220f3dcbee10e0c9",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-imported.png",
+        "sha256": "7831e163aa341043730bde2c3ddf705bbd436af75f9c19ca03dcb96536c16c89",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-source-free-v1.png",
+        "sha256": "ccb0ca40077fb8b9c611ba3eeeedbd5787a2082407fc17edf2d995d365f31163",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend",
+        "sha256": "e948695d764fd100d982702975d7f67511b19cf1b058992fb0ae360b22b4f7a8",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/assembled.png",
+        "sha256": "cab6acc37a49cebd672ca72b6b3ac3e8b3c9a0a7c6cfad7d20da003400235b8e",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/blender-audit.json",
+        "sha256": "d62925d34d0aefcdc976d2eb09cd5ae9cac4811fa1d290e797487eefb5744b3c",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/combustor-closeup-casing-hidden.png",
+        "sha256": "dafacf6b27611ee36d408a52c694de0d0e329c324526e22e21c9758beda34929",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-source-free-v002/interior-casing-hidden.png",
+        "sha256": "fb56e8c8f3cb921552b565164c4854fdd47616e03b5a2ac2e470b0efcaf53d0f",
+        "status": "unchanged"
+      },
+      {
+        "file": "assets/blender/turbofan-normal-baseline-v001/blender-audit.json",
+        "sha256": "015e1ff2436f4708abc048340b149d540ed0a2e595306eedc42f8f3e7c3c6e26",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turbofan.png",
+        "sha256": "a4b82066de6d7c4bd95ad07636984dc42cbd4fb1c8299cdcd4f2ab6db503dab9",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turbofan-cutaway.png",
+        "sha256": "57f7add6468b10b883ba2d107fc97345dbc9c5ebdd3124fe853cd000a62f0431",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turbojet.png",
+        "sha256": "168163c914ef0f2739d6ba54dab7f95e9d636ca7cff0d34b7987940dcd32b914",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/submission/screenshots/webxr-turboprop.png",
+        "sha256": "1716f2d12dcf33e90698f19bfb1f1e7a6e00a3e0131040e5c99168aa2aed584a",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-webxr-build.json",
+        "sha256": "dbc7694bc03a940b8c71177be64b6510e1f8b099cdd4ce22e0487b6da119b09d",
+        "status": "unchanged"
+      },
+      {
+        "file": "docs/evidence/2026-11-01-webxr-desktop.json",
+        "sha256": "15cf7502a368245033ae3104f25decf3c1920bf870c2ac96a45d592f7067806e",
+        "status": "unchanged"
+      }
+    ],
+    "protectedSourceChanges": [],
+    "backup": {
+      "file": ".local/backups/AeroLens-before-learning-redesign-20261101.zip",
+      "sha256": "e70bbc584762704683bec637340e911f89f9484764ae93b4bc66879b1cbe096c"
+    }
+  },
+  "productionBuild": {
+    "builtAt": "2026-11-01T17:12:00.554Z",
+    "kind": "local WebXR browser implementation; not an APK",
+    "three": "0.180.0",
+    "upstream": "a1d52be81b5e9ea125df337a3b30039ff996edc8",
+    "files": [
+      {
+        "file": "apps/webxr/src/main.mjs",
+        "bytes": 23857,
+        "sha256": "b8d09f3be849f2f401075a80b37d259f7c77555320d8b3e9ab82c3d4509ec31f"
+      },
+      {
+        "file": "apps/webxr/src/runtime.mjs",
+        "bytes": 9042,
+        "sha256": "8ffd4a675c0cb5c4c7836e62b909f851bc1bc70f940248d1aaa3ab83feec46b1"
+      },
+      {
+        "file": "apps/webxr/src/three.mjs",
+        "bytes": 55,
+        "sha256": "b85f5c3c855f4dd44574aff4657218df25fed502b1ef05029ff640efa1974bc8"
+      },
+      {
+        "file": "apps/webxr/src/panel.mjs",
+        "bytes": 4351,
+        "sha256": "eb36b077ba894f788007500023ce83dafd785c24d302974ab78d4a9fb882f30d"
+      },
+      {
+        "file": "apps/webxr/src/style.css",
+        "bytes": 9422,
+        "sha256": "f8f0b069f43caa29de78ce8d89321703d2a9c1b43af327592872474aa34ed217"
+      },
+      {
+        "file": "apps/webxr/src/xr-session.mjs",
+        "bytes": 1497,
+        "sha256": "9f4f28c2bc90a9b377c7e90932235aee8bf08f7781b8fe3803deac27c214e0f9"
+      },
+      {
+        "file": "apps/webxr/src/design.mjs",
+        "bytes": 721,
+        "sha256": "7f56dc14387cdbd1850b9b3e357e961f9f4fdf330b885a987c1fdb0e749afd25"
+      },
+      {
+        "file": "apps/webxr/src/framing.mjs",
+        "bytes": 1565,
+        "sha256": "0f5399eec0b6f9c5144ec077b748a43831dd5d076ba58d6131e509d84b8b3c0e"
+      },
+      {
+        "file": "apps/webxr/src/runtime-style.mjs",
+        "bytes": 1348,
+        "sha256": "0de4306294a58d63875893ef2426474277e52d6255441a6eefed1be87667c34e"
+      },
+      {
+        "file": "apps/webxr/src/learning.mjs",
+        "bytes": 8790,
+        "sha256": "74cbb04f3e8264b3f37bfa2d5fc33cbcbd73a2b1863e148f7f2be6d04bdaaf1e"
+      },
+      {
+        "file": "apps/webxr/src/engines/gas.mjs",
+        "bytes": 12084,
+        "sha256": "95bf748ead571751c1f8ec9e1f2a40ffd2f743b3b3192c22ef36c8ba4818cee5"
+      },
+      {
+        "file": "apps/webxr/src/engines/engine-data.mjs",
+        "bytes": 10796,
+        "sha256": "2a5fa4bb4717ac363f334d651798aaba2adf1b570cb77171d1066be8fae648d6"
+      },
+      {
+        "file": "apps/webxr/src/engines/mechanical-engines.mjs",
+        "bytes": 21218,
+        "sha256": "4c507caf902d9dd2c25a9f6a30223495f913f969f040e60e25217db325388522"
+      },
+      {
+        "file": "asset-pipeline/src/builders/turbofan.mjs",
+        "bytes": 8967,
+        "sha256": "6a11e0bcba76cfe5659a583d7953086eb441499615284dbbe48c353df48637db"
+      },
+      {
+        "file": "asset-pipeline/src/three.mjs",
+        "bytes": 249,
+        "sha256": "7a7c3d53e1191c91750bd278881128882dc58b69f23fcdbef90ab904625b1ffd"
+      },
+      {
+        "file": "asset-pipeline/src/catalog.mjs",
+        "bytes": 3210,
+        "sha256": "dd90db34d0580863e907b2accc76a29a63236e2cc223c52f98bd3815aeca1a6f"
+      },
+      {
+        "file": "asset-pipeline/src/identity.mjs",
+        "bytes": 3825,
+        "sha256": "ba11edc23570dc27f1dea626a016c2c54c2c6d032fd59c918b782947af00209b"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/build/three.module.js",
+        "bytes": 603113,
+        "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/build/three.core.js",
+        "bytes": 1403455,
+        "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/examples/jsm/controls/OrbitControls.js",
+        "bytes": 38703,
+        "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c"
+      },
+      {
+        "file": "upstream/mechanica/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+        "bytes": 4899,
+        "sha256": "c20f0b4677f6128a138d7152b85cbef9091f4f45cdfa05adca04d40c1697c7ae"
+      },
+      {
+        "file": "index.html",
+        "bytes": 6393,
+        "sha256": "168a7d4fd186f37370a7a62a1debf9684aed8c1cf8082445bc23e8186aae19e9"
+      },
+      {
+        "file": "mechanica.LICENSE",
+        "bytes": 1066,
+        "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1"
+      },
+      {
+        "file": "three.LICENSE",
+        "bytes": 1081,
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/submission/screenshots/redesign-v1/turbofan.png",
+      "bytes": 204925,
+      "sha256": "480013a860c78afe04e9fb47a07f7e66c01a3e0259b37bc7399d4016df3ae41e"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/turbofan-cutaway.png",
+      "bytes": 241822,
+      "sha256": "bcda9bbceb551f3bb61422f3976bb500043813225080087cf098879ef80f8f8c"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/component.png",
+      "bytes": 246274,
+      "sha256": "42c472a62d60bc2367fc81708065ac1b6dca457fd52ccaa01fe120aaddb8df3d"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/guided-tour.png",
+      "bytes": 249524,
+      "sha256": "86677994cd35e536b45ac0e398afbc4b9a30ec1841c071d9db992a8bb329ef3e"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/turbojet.png",
+      "bytes": 198158,
+      "sha256": "de1cc54d45d096788e823198ddc9577ebd7a0746d1f4c21a681ca954b97304c6"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/turboprop.png",
+      "bytes": 180032,
+      "sha256": "f10f422ef295eda4dfe4c08fd7d4c29dd9dae8c82efc183fa7fa310426132c81"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/small-viewport.png",
+      "bytes": 65533,
+      "sha256": "666a403786a90bd9b33eaee701350ff3e7757457677c3c42c6a4c390aadda4ca"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/spatial-preview.png",
+      "bytes": 226503,
+      "sha256": "b3482611adca3b301f316fa422b013d68a1380d52dc8a08e98790aa61fa6ece9"
+    },
+    {
+      "file": "docs/submission/screenshots/redesign-v1/spatial-tour-preview.png",
+      "bytes": 283120,
+      "sha256": "c51358ca781cbb88ff0935147297e2505dbc35fa2b310eeb049d605b8f5fd960"
+    }
+  ],
+  "performance": [
+    {
+      "label": "before",
+      "conditions": {
+        "viewport": [
+          1600,
+          1000
+        ],
+        "devicePixelRatio": 1,
+        "detail": "mobile",
+        "state": "assembled, paused, no selection",
+        "warmupSeconds": 5,
+        "sampleSeconds": 10,
+        "automaticQuality": false
+      },
+      "engines": [
+        {
+          "engine": "turbofan",
+          "fps": 59.88682489852232,
+          "p95Ms": 16.80000000000109,
+          "maxIntervalMs": 16.899999999999636,
+          "intervalsAbove25Ms": 0,
+          "draws": 145,
+          "triangles": 478564,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turbojet",
+          "fps": 59.88682489852232,
+          "p95Ms": 16.800000000000182,
+          "maxIntervalMs": 16.899999999999636,
+          "intervalsAbove25Ms": 0,
+          "draws": 134,
+          "triangles": 459836,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turboprop",
+          "fps": 59.88742364103538,
+          "p95Ms": 16.80000000000109,
+          "maxIntervalMs": 16.80000000000109,
+          "intervalsAbove25Ms": 0,
+          "draws": 241,
+          "triangles": 493164,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    },
+    {
+      "label": "after",
+      "conditions": {
+        "viewport": [
+          1600,
+          1000
+        ],
+        "devicePixelRatio": 1,
+        "detail": "mobile",
+        "state": "assembled, paused, no selection",
+        "warmupSeconds": 5,
+        "sampleSeconds": 10,
+        "automaticQuality": false
+      },
+      "engines": [
+        {
+          "engine": "turbofan",
+          "fps": 59.88742364103538,
+          "p95Ms": 16.800000000000182,
+          "maxIntervalMs": 16.900000000001455,
+          "intervalsAbove25Ms": 0,
+          "draws": 141,
+          "triangles": 477104,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turbojet",
+          "fps": 59.886824898522335,
+          "p95Ms": 16.800000000000182,
+          "maxIntervalMs": 16.899999999999636,
+          "intervalsAbove25Ms": 0,
+          "draws": 130,
+          "triangles": 458376,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turboprop",
+          "fps": 56.58868226354729,
+          "p95Ms": 16.80000000000109,
+          "maxIntervalMs": 66.89999999999964,
+          "intervalsAbove25Ms": 24,
+          "draws": 237,
+          "triangles": 491704,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    },
+    {
+      "label": "before-repeat",
+      "conditions": {
+        "viewport": [
+          1600,
+          1000
+        ],
+        "devicePixelRatio": 1,
+        "detail": "mobile",
+        "state": "assembled, paused, no selection",
+        "warmupSeconds": 5,
+        "sampleSeconds": 10,
+        "automaticQuality": false
+      },
+      "engines": [
+        {
+          "engine": "turbofan",
+          "fps": 59.886824898522335,
+          "p95Ms": 16.800000000000182,
+          "maxIntervalMs": 16.900000000000546,
+          "intervalsAbove25Ms": 0,
+          "draws": 145,
+          "triangles": 478564,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turbojet",
+          "fps": 59.88742364103538,
+          "p95Ms": 16.80000000000109,
+          "maxIntervalMs": 16.899999999999636,
+          "intervalsAbove25Ms": 0,
+          "draws": 134,
+          "triangles": 459836,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turboprop",
+          "fps": 59.886824898522335,
+          "p95Ms": 16.80000000000109,
+          "maxIntervalMs": 16.80000000000109,
+          "intervalsAbove25Ms": 0,
+          "draws": 241,
+          "triangles": 493164,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    },
+    {
+      "label": "after-repeat",
+      "conditions": {
+        "viewport": [
+          1600,
+          1000
+        ],
+        "devicePixelRatio": 1,
+        "detail": "mobile",
+        "state": "assembled, paused, no selection",
+        "warmupSeconds": 5,
+        "sampleSeconds": 10,
+        "automaticQuality": false
+      },
+      "engines": [
+        {
+          "engine": "turbofan",
+          "fps": 59.886824898522335,
+          "p95Ms": 16.800000000000182,
+          "maxIntervalMs": 16.899999999999636,
+          "intervalsAbove25Ms": 0,
+          "draws": 141,
+          "triangles": 477104,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turbojet",
+          "fps": 59.886824898522335,
+          "p95Ms": 16.80000000000109,
+          "maxIntervalMs": 16.80000000000109,
+          "intervalsAbove25Ms": 0,
+          "draws": 130,
+          "triangles": 458376,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "engine": "turboprop",
+          "fps": 59.88742364103538,
+          "p95Ms": 16.800000000000182,
+          "maxIntervalMs": 16.80000000000109,
+          "intervalsAbove25Ms": 0,
+          "draws": 237,
+          "triangles": 491704,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    }
+  ],
+  "remainingGate": "Physical Quest entry/exit, controller/tour/diagnostics ergonomics, text readability and sustained performance remain pending"
+}

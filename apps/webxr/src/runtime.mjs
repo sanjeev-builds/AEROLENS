@@ -66,7 +66,7 @@ export function createEngine({kind='turbofan',quality='mobile'}={}) {
   const offsetVectors=Object.fromEntries(Object.entries(offsets).map(([id,offset])=>[id,new T.Vector3(...offset)]));
   let phase=0,playing=false,separation=0,targetSeparation=0,disposed=false,selected=null,highlighted=[];
   function layout(){for(const [id,g] of Object.entries(assembly.groups)){g.position.copy(homes.get(id));if(offsetVectors[id])g.position.addScaledVector(offsetVectors[id],separation);}}
-  function setCutaway(value){cutaway=value;for(const m of assembly.materialMap.values()){m.clippingPlanes=value?[clipPlane]:[];m.needsUpdate=true;}}
+  function setCutaway(value){if(cutaway===value)return;cutaway=value;for(const m of assembly.materialMap.values()){m.clippingPlanes=value?[clipPlane]:[];m.needsUpdate=true;}}
   function setHighlights(ids){if(ids.some(id=>!components.some(c=>c.id===id)))throw new Error('Unknown component');highlighted=[...new Set(ids)];selected=highlighted[0]??null;appearance.highlight(highlighted);}
   function setSelected(id){setHighlights(id===null?[]:[id]);}
   function setPlaying(value){playing=!!value;}

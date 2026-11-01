@@ -1,6 +1,22 @@
 # AeroLens project status — 2026-11-01
 
-## Current deadline delivery - WebXR
+## Current visual and learning redesign
+
+**The redesigned three-engine WebXR application and all three manual tours pass desktop verification. Physical Quest acceptance remains pending.** Starting HEAD `cad8e41` was preserved; newer Argon edits were checkpointed as `8189e60` before implementation. Layout checkpoint `a72da59`; material checkpoint `05e9713`. Recovery archive and current launch/connection details: [WEBXR_REDESIGN.md](WEBXR_REDESIGN.md).
+
+Desktop now has a compact brand/engine/VR header, one bounds-framed engine viewer, one responsive inspector and one grouped action dock. The spatial panel is hidden except during VR or explicit developer preview; desktop overlays hide during immersive mode. Diagnostics holds recording/download/connection details/preview, and About retains limits and attribution. Shared design tokens, active check marks, focus states, restrained runtime material contrast and exact highlight restoration are implemented. The procedural source version, hidden liner markings, detailed geometry/normal data, existing builders and Blender candidate remain preserved.
+
+Each engine has five data-driven, manual working-principle stations with two sentences, progress and relevant assembly highlights. Desktop and spatial controls use the same inspection controller and lesson data. Tours do not move the camera or engine. Exit restores prior cutaway/selection/play state; explicit mode/selection changes end a tour; reset, engine/detail switching clear it consistently. Turboprop intake/gearing/turbine-role grouping limits are stated rather than inventing selectable components.
+
+**Checks:** 23 runtime/presentation/learning/XR-mock tests, seven original pipeline tests, upstream engine suite, production build and final desktop browser journeys pass. Browser checks exercise all engines/tours, real panel-mesh ray actions, UI visibility-state simulation, resource cleanup, recording and denied-entry errors. [Final browser evidence](evidence/2026-11-01-redesign-final.json), [preservation/build/performance summary](evidence/2026-11-01-webxr-redesign.json), [current screenshots](submission/ARGON_HANDOFF.md). Spatial captures and entry/exit UI-state simulation are not physical XR validation.
+
+Matched desktop samples used Edge/AMD 610M, 1600 x 1000, DPR 1, light detail, paused assembly, five-second warm-up and ten-second sample. Before: ~59.9 FPS / 16.8 ms p95 all engines. Initial after: fan/jet ~59.9, prop ~56.6 with p95 16.8 ms and 24 gaps above 25 ms (max 66.9 ms). A frozen-package/final-package repeat returned ~59.9 / 16.8 for all engines in both. Raw results are retained; no reliable FPS gain or Quest performance is claimed. Four desktop scene draws, redundant full-canvas clears and unnecessary panel/static-transform updates were removed. See the current handoff for exact conditions and limits.
+
+No known desktop submission blocker remains in checked journeys. **Physical Quest entry/exit, both controller rays, panel/tour legibility, comfort and sustained performance remain an unpassed delivery gate.** Cutaway caps and pipe/ring/lathe cosmetics remain deferred; mechanical coupling stays illustrative. WebXR is not a native APK. Nothing published or pushed.
+
+**Exact next reviewable task:** complete the five-point physical Quest retest in [WEBXR_REDESIGN.md](WEBXR_REDESIGN.md#exact-quest-retest-checklist---pending), including all tours and Diagnostics navigation, and attach >=30 seconds per-engine recordings plus device/browser details and physical observations.
+
+## Preserved first deadline delivery - WebXR (`cad8e41`)
 
 **Three-engine WebXR implementation is complete and desktop verified on `deadline/quest-webxr`, based on preserved commit `f3550d2`. Physical Quest testing is pending. This is a browser application, not a native APK.** The earlier Blender milestone below remains preserved; it does not establish the procedural runtime's shading or headset performance.
 

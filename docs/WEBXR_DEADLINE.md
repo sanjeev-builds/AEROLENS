@@ -1,5 +1,7 @@
 # AeroLens deadline WebXR build - 2026-11-01
 
+**Historical first-build handoff (`cad8e41`).** The connection method remains applicable. For the current redesigned layouts, manual guided tours, relocated Diagnostics controls, final evidence and Quest retest checklist, use [WEBXR_REDESIGN.md](WEBXR_REDESIGN.md). Earlier feature exclusions and screenshots below describe that preserved checkpoint.
+
 All three engines and required controls are implemented and desktop verified. **Physical Quest acceptance and performance remain pending.** This is a local browser/WebXR application, not an installed native application or APK. Nothing has been published or pushed.
 
 ## Run the finished build

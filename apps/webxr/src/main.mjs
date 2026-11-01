@@ -5,7 +5,8 @@ import { ENGINE_OPTIONS,createEngine,recenterPose,percentile } from './runtime.m
 import { createPanel } from './panel.mjs';
 import { probeXR,beginXR,endXR } from './xr-session.mjs';
 import { DESIGN,installDesign,presentation } from './design.mjs';
-import { fitPoints,meshBoundsPoints } from './framing.mjs';
+import { fitPoints,meshBoundsPoints,boundsCorners } from './framing.mjs';
+import { createInspectionController } from './learning.mjs';
 
 installDesign(document.documentElement);
 const $=selector=>document.querySelector(selector);
@@ -15,6 +16,9 @@ let engine=null,kind='turbofan',quality='mobile',busy=false,selected=null,immers
 let needRecenter=false,lastTime=null,lastUi=0,statsText='Preparing studio…',currentMetrics={},samples=[];
 let recording=false,recorded=[],recordStarted=null,lastReport=null,capabilities=null,errorMessage=null;
 let spatialPreview=parameters.get('spatialPreview')==='1',viewRect=null;
+let inspection=null,spatialPage='explore',lastSemantic='';
+let autoFitSeparation=false;
+let needsCanvasClear=true;
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;
@@ -39,7 +43,7 @@ const raycaster=new T.Raycaster(),rotation=new T.Matrix4(),controllers=[];
 
 function applyPresentation(){const mode=presentation({immersive,preview:spatialPreview});panel.mesh.visible=mode.spatialVisible;document.body.classList.toggle('immersive',immersive);document.body.classList.toggle('spatial-preview',mode.preview);platform.visible=immersive||spatialPreview;floor.visible=immersive||spatialPreview;grid.material.opacity=immersive?.18:.08;$('#viewer-hint').textContent=mode.preview?'SPATIAL UI PREVIEW · Desktop simulation, not headset validation':'Drag to orbit · Scroll to zoom · Select a component';}
 function desktopPoints(){return [...meshBoundsPoints(engine.root),...(spatialPreview?meshBoundsPoints(panel.mesh):[])];}
-function fitDesktop({preserveDirection=false}={}){if(immersive)return;viewRect=$('#viewport').getBoundingClientRect();camera.aspect=viewRect.width/Math.max(1,viewRect.height);camera.updateProjectionMatrix();if(!engine)return;
+function fitDesktop({preserveDirection=false}={}){if(immersive)return;const next=$('#viewport').getBoundingClientRect();if(!viewRect||['left','top','width','height'].some(key=>viewRect[key]!==next[key]))needsCanvasClear=true;viewRect=next;camera.aspect=viewRect.width/Math.max(1,viewRect.height);camera.updateProjectionMatrix();if(!engine)return;
   const direction=preserveDirection?camera.position.clone().sub(orbit.target):new T.Vector3(0,.16,1);
   const fit=fitPoints(desktopPoints(),{aspect:camera.aspect,fov:camera.fov,direction});camera.position.copy(fit.position);orbit.target.copy(fit.center);camera.lookAt(fit.center);orbit.update();}
 function poseDesktop(){lab.position.set(0,0,0);lab.rotation.set(0,0,0);floorGroup.position.y=0;place();applyPresentation();fitDesktop();}
@@ -50,7 +54,7 @@ function recenter(){if(!immersive){poseDesktop();return;}const head=renderer.xr.
   if(!immersive){orbit.target.copy(engineMount.getWorldPosition(new T.Vector3()));orbit.update();}}
 function setControllerRay(controller){rotation.extractRotation(controller.matrixWorld);raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);raycaster.ray.direction.set(0,0,-1).applyMatrix4(rotation).normalize();raycaster.far=7;}
 function pick(){return [...(panel.mesh.visible?raycaster.intersectObject(panel.mesh,false):[]),...(engine?.raycast(raycaster)??[])].sort((a,b)=>a.distance-b.distance)[0]??null;}
-function select(id){if(busy||!engine)return;selected=engine.components.find(c=>c.id===id)??null;engine.setSelected(selected?.id??null);refresh();}
+function select(id){if(busy||!inspection)return;inspection.dispatch('select:'+id);spatialPage='explore';refresh();}
 function activateHit(hit){if(!hit||busy)return;if(hit.object===panel.mesh){panel.activate(hit.uv);return;}select(hit.object.userData.componentId);}
 for(let index=0;index<2;index++){
   const controller=renderer.xr.getController(index);scene.add(controller);
@@ -62,27 +66,37 @@ for(let index=0;index<2;index++){
   controllers.push({controller,line,cursor});
 }
 
-function buttons(){const state=engine?.snapshot()??{};return [
+function buttons(){const state=engine?.snapshot()??{},lesson=inspection?.view();return [
   ...ENGINE_OPTIONS.map(e=>({id:'engine:'+e.id,label:e.name,active:kind===e.id})),
   {id:'play',label:state.playing?'Pause':'Play',active:state.playing},{id:'cutaway',label:'Cutaway',active:state.cutaway},
   {id:'separate',label:state.targetSeparation?'Reassemble':'Separate',active:!!state.targetSeparation},
   {id:'reset',label:'Reset'},{id:'recenter',label:'Recenter'},{id:'next',label:'Next part'},
   {id:'quality',label:quality==='mobile'?'Detail: light':'Detail: full',active:quality==='reference'},
-  {id:'record',label:recording?'Save test':'Record test',active:recording},{id:'exit',label:immersive?'Exit VR':'VR inactive',disabled:!immersive}
+  {id:'record',label:recording?'Save test':'Record test',active:recording},{id:'exit',label:immersive?'Exit VR':'VR inactive',disabled:!immersive},
+  {id:'tour:start',label:'Start guided tour'},{id:'tour:prev',label:'Previous',disabled:!lesson||lesson.atStart},
+  {id:'tour:next',label:'Next station',disabled:!lesson||lesson.atEnd},{id:'tour:exit',label:'Exit tour',disabled:!lesson},
+  {id:'diagnostics',label:'Diagnostics'},{id:'about',label:'About'},{id:'panel:back',label:'Back to engine'},{id:'metrics',label:'Save metrics'}
   ].map(b=>({...b,disabled:b.disabled||busy}));}
 function refresh(){
-  const metadata=ENGINE_OPTIONS.find(e=>e.id===kind),state=engine?.snapshot()??{};
-  if(panel.mesh.visible)panel.draw({title:metadata.name,component:selected,summary:metadata.summary,metrics:errorMessage??'Generic model · Motion is illustrative',busy,buttons:buttons()});
+  const metadata=ENGINE_OPTIONS.find(e=>e.id===kind),state=engine?.snapshot()??{},lesson=inspection?.view();selected=inspection?.selected()??null;
+  const content={title:lesson?.title??selected?.name??'Explore the engine',description:lesson?.description??selected?.description??'Select a component on the engine or choose one below. Take a short guided tour to trace the working principle.',relation:lesson?'':selected?.relation??'',progress:lesson?`Station ${lesson.index+1} of ${lesson.count} · Working principle`:'Component insight'};
+  if(panel.mesh.visible)panel.draw({title:metadata.name,content,page:spatialPage,lesson,busy,buttons:buttons(),error:errorMessage,
+    diagnostics:spatialPage==='diagnostics'?`${statsText}. ${recording?'Recording locally':lastReport?'Saved: '+lastReport.file:'Physical Quest validation pending'}.`:null});
+  $('#record-status').textContent=recording?`Recording locally · ${recorded.length} samples`:lastReport?`Saved locally: ${lastReport.file}`:'Physical Quest validation pending';
+  $('#metrics').textContent=statsText;
+  const semantic=JSON.stringify({kind,quality,busy,selected:content,lesson:lesson?.index,playing:state.playing,cutaway:state.cutaway,targetSeparation:state.targetSeparation,preview:spatialPreview,recording,immersive});
+  if(semantic===lastSemantic)return;lastSemantic=semantic;
   $('#engine-name').textContent=metadata.name;$('#engine-summary').textContent=metadata.summary;
   $('#engine-code').textContent=`ARCHITECTURE 0${ENGINE_OPTIONS.findIndex(e=>e.id===kind)+1} / 03`;
-  $('#component-name').textContent=selected?.name??'Explore the engine';$('#component-description').textContent=selected?.description??'Select a component on the engine or choose a module below.';
-  $('#selection-indicator').textContent=selected?'Selected':'Explore';$('#component-relation').hidden=!selected?.relation;$('#component-relation').textContent=selected?.relation??'';
+  $('#component-name').textContent=content.title;$('#component-description').textContent=content.description;
+  $('#selection-indicator').textContent=lesson?'Guided tour':selected?'Selected':'Explore';$('#component-relation').hidden=!content.relation;$('#component-relation').textContent=content.relation;
+  $('#inspector-label').textContent=lesson?'WORKING PRINCIPLE':'COMPONENT INSIGHT';$('#start-tour').hidden=!!lesson;
+  $('#tour-controls').hidden=!lesson;$('#lesson-progress').hidden=!lesson;$('#lesson-count').textContent=content.progress;$('#lesson-bar').value=(lesson?.index??0)+1;
   for(const button of document.querySelectorAll('[data-action]')){
     const matching=buttons().find(b=>b.id===button.dataset.action);if(!matching)continue;
     button.disabled=matching.disabled;button.classList.toggle('active',!!matching.active);button.setAttribute('aria-pressed',String(!!matching.active));button.textContent=matching.label;
   }
-  for(const button of document.querySelectorAll('[data-component]')){button.disabled=busy;button.classList.toggle('active',selected?.id===button.dataset.component);}
-  $('#record-status').textContent=recording?`Recording locally · ${recorded.length} samples`:lastReport?'Saved locally':'No headset result claimed';
+  for(const button of document.querySelectorAll('[data-component]')){const active=engine?.getHighlighted().includes(button.dataset.component)??false;button.disabled=busy;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
   $('#quality-note').textContent=quality==='mobile'?'Light runtime geometry · detailed source preserved':'Reference geometry · use for comparison';
   $('#metrics').textContent=statsText;
   $('#state-cutaway').textContent=state.cutaway?'Longitudinal cutaway':'Assembled exterior';
@@ -90,14 +104,14 @@ function refresh(){
   $('#preview-toggle').textContent=spatialPreview?'Close spatial preview':'Spatial UI preview';$('#preview-toggle').setAttribute('aria-pressed',String(spatialPreview));
 }
 async function loadEngine(nextKind=kind,nextQuality=quality){
-  if(busy)return;busy=true;kind=nextKind;quality=nextQuality;selected=null;errorMessage=null;
+  if(busy)return;inspection?.abandon();inspection=null;spatialPage='explore';busy=true;kind=nextKind;quality=nextQuality;selected=null;errorMessage=null;
   loading.hidden=false;$('#loading-label').textContent=`Preparing ${ENGINE_OPTIONS.find(e=>e.id===kind).name}…`;refresh();
   // Timer works in immersive sessions too; window RAF may be suspended there.
   await new Promise(resolve=>setTimeout(resolve,40));
   try{
     if(engine){engine.dispose();engine=null;}
     renderer.renderLists.dispose();
-    engine=createEngine({kind,quality});engineMount.add(engine.root);
+    engine=createEngine({kind,quality});inspection=createInspectionController(engine);engineMount.add(engine.root);
     const scale=Math.min(1.8/engine.length,1.35/(engine.homeBounds.max.y-engine.homeBounds.min.y));
     engine.root.scale.setScalar(scale);engine.root.position.copy(engine.center).multiplyScalar(-scale);
     if(!immersive)poseDesktop();
@@ -110,19 +124,18 @@ function showError(error){errorMessage=error.message??String(error);connection.t
 async function action(id){
   if(busy)return;
   try{
-    if(id==='diagnostics'){$('#diagnostics-dialog').showModal();return;}
+    if(id==='diagnostics'){if(immersive||spatialPreview){spatialPage='diagnostics';refresh();}else $('#diagnostics-dialog').showModal();return;}
     if(id==='diagnostics:close'){$('#diagnostics-dialog').close();return;}
-    if(id==='about'){$('#about-dialog').showModal();return;}
+    if(id==='about'){if(immersive||spatialPreview){spatialPage='about';refresh();}else $('#about-dialog').showModal();return;}
     if(id==='about:close'){$('#about-dialog').close();return;}
-    if(id==='preview'){spatialPreview=!spatialPreview;$('#diagnostics-dialog').close();applyPresentation();fitDesktop();refresh();return;}
+    if(id==='preview'){if(immersive)return;spatialPreview=!spatialPreview;spatialPage='explore';$('#diagnostics-dialog').close();applyPresentation();fitDesktop();refresh();return;}
+    if(id==='panel:back'){spatialPage='explore';refresh();return;}
+    if(id==='metrics'){$('#download-metrics').click();return;}
     if(id.startsWith('engine:')){await loadEngine(id.slice(7),quality);return;}
     if(id==='quality'){await loadEngine(kind,quality==='mobile'?'reference':'mobile');return;}
-    const state=engine?.snapshot();
-    if(id==='play'&&engine)engine.setPlaying(!state.playing);
-    if(id==='cutaway'&&engine)engine.setCutaway(!state.cutaway);
-    if(id==='separate'&&engine)engine.setSeparated(!state.targetSeparation);
-    if(id==='next'&&engine){const index=engine.components.findIndex(c=>c.id===selected?.id);select(engine.components[(index+1)%engine.components.length].id);}
-    if(id==='reset'&&engine){engine.reset();selected=null;errorMessage=null;if(immersive)recenter();else poseDesktop();}
+    inspection?.dispatch(id);if(id.startsWith('tour:'))spatialPage='explore';
+    if(id==='separate'&&!immersive){autoFitSeparation=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){engine.setSeparated(!!engine.snapshot().targetSeparation,{immediate:true});fitDesktop({preserveDirection:true});autoFitSeparation=false;}}
+    if(id==='reset'&&engine){autoFitSeparation=false;selected=null;errorMessage=null;if(immersive)recenter();else poseDesktop();}
     if(id==='recenter')recenter();
     if(id==='exit')await endXR(renderer.xr);
     if(id==='record')await toggleRecording();
@@ -146,7 +159,7 @@ $('#download-metrics').onclick=()=>{
   const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='aerolens-webxr-metrics.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 let down=null;
-renderer.domElement.addEventListener('pointerdown',event=>{down={x:event.clientX,y:event.clientY};});
+renderer.domElement.addEventListener('pointerdown',event=>{autoFitSeparation=false;down={x:event.clientX,y:event.clientY};});
 renderer.domElement.addEventListener('pointerup',event=>{if(immersive||!down)return;const moved=Math.hypot(event.clientX-down.x,event.clientY-down.y);down=null;if(moved>7)return;
   const box=viewRect??$('#viewport').getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)return;
   raycaster.setFromCamera(new T.Vector2((event.clientX-box.left)/box.width*2-1,-(event.clientY-box.top)/box.height*2+1),camera);activateHit(pick());});
@@ -162,17 +175,17 @@ renderer.xr.addEventListener('sessionstart',()=>{
   $('#diagnostics-dialog').close();$('#about-dialog').close();applyPresentation();
   const session=renderer.xr.getSession();if(session.supportedFrameRates?.includes(72))session.updateTargetFrameRate(72).catch(()=>{});refresh();
 });
-renderer.xr.addEventListener('sessionend',()=>{immersive=false;orbit.enabled=true;poseDesktop();enter.textContent='Enter VR';lastTime=null;samples=[];controllers.forEach(c=>c.cursor.visible=false);refresh();});
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);fitDesktop({preserveDirection:true});});
+renderer.xr.addEventListener('sessionend',()=>{immersive=false;needsCanvasClear=true;orbit.enabled=true;poseDesktop();enter.textContent='Enter VR';lastTime=null;samples=[];controllers.forEach(c=>c.cursor.visible=false);refresh();});
+addEventListener('resize',()=>{needsCanvasClear=true;renderer.setSize(innerWidth,innerHeight);fitDesktop({preserveDirection:true});});
 renderer.setAnimationLoop((time,frame)=>{
   const delta=lastTime===null?0:Math.min((time-lastTime)/1000,.1);
   if(lastTime!==null&&time-lastTime<500){samples.push(time-lastTime);if(samples.length>180)samples.shift();}lastTime=time;
   if(!immersive)orbit.update();if(frame&&needRecenter){recenter();needRecenter=false;}
-  engine?.update(delta);let hover=null;
+  engine?.update(delta);if(autoFitSeparation&&!immersive&&engine){fitDesktop({preserveDirection:true});if(engine.snapshot().separation===engine.snapshot().targetSeparation)autoFitSeparation=false;}let hover=null;
   if(immersive)for(const {controller,line,cursor} of controllers){if(!controller.visible){cursor.visible=false;continue;}setControllerRay(controller);const hit=pick();line.scale.z=hit?.distance??4;cursor.visible=!!hit;if(hit)cursor.position.copy(hit.point);if(hit?.object===panel.mesh)hover=hit.uv;}
   if(panel.hover(hover))refresh();renderer.info.reset();const started=performance.now();
   renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);
-  if(!immersive&&viewRect){renderer.clear();renderer.setViewport(viewRect.left,innerHeight-viewRect.bottom,viewRect.width,viewRect.height);renderer.setScissor(viewRect.left,innerHeight-viewRect.bottom,viewRect.width,viewRect.height);renderer.setScissorTest(true);}
+  if(!immersive&&viewRect){if(needsCanvasClear){renderer.clear();needsCanvasClear=false;}renderer.setViewport(viewRect.left,innerHeight-viewRect.bottom,viewRect.width,viewRect.height);renderer.setScissor(viewRect.left,innerHeight-viewRect.bottom,viewRect.width,viewRect.height);renderer.setScissorTest(true);}
   renderer.render(scene,camera);const submit=performance.now()-started;
   if(time-lastUi>1000&&engine){lastUi=time;const avg=samples.reduce((a,b)=>a+b,0)/(samples.length||1);
     currentMetrics={verificationMode:immersive?'WebXR runtime session (physical/emulated not identified)':'desktop only',engine:kind,quality,
@@ -187,19 +200,22 @@ renderer.setAnimationLoop((time,frame)=>{
 poseDesktop();refresh();
 capabilities=await probeXR({secureContext:isSecureContext,xr:navigator.xr,origin:location.origin});window.AeroLensBoot.capabilities=capabilities;
 enter.disabled=!capabilities.supported;enter.textContent=capabilities.supported?'Enter VR':'VR unavailable';
-connection.textContent=capabilities.message;connection.dataset.state=capabilities.supported?'ready':'unsupported';
+connection.textContent=capabilities.supported?'VR entry available':capabilities.code==='insecure-origin'?'Use USB localhost for VR':capabilities.code==='permission-error'?'VR check failed · desktop available':'Explore on desktop · VR unavailable';connection.title=capabilities.message;connection.dataset.state=capabilities.supported?'ready':'unsupported';
 const initial=ENGINE_OPTIONS.some(e=>e.id===parameters.get('engine'))?parameters.get('engine'):'turbofan';
 await loadEngine(initial,parameters.get('quality')==='reference'?'reference':'mobile');
 if(parameters.get('cutaway')==='1')await action('cutaway');
 // Dedicated application test API, scoped to this local implementation.
 window.AeroLens={snapshot:()=>({...currentMetrics,capabilities,state:engine?.snapshot()??null,selected:selected?.id??null,busy,recording,lastReport,
+  lesson:inspection?.view()??null,highlighted:engine?.getHighlighted()??[],spatialPage,panelTextureUpdates:panel.textureUpdates,
   activeEngineCount:engineMount.children.length,rendererGeometries:renderer.info.memory.geometries,error:errorMessage,
   labPosition:lab.position.toArray(),labYaw:lab.rotation.y,
   presentation:presentation({immersive,preview:spatialPreview}),viewport:viewRect?{left:viewRect.left,top:viewRect.top,width:viewRect.width,height:viewRect.height}:null,
-  engineProjectedCorners:engine?meshBoundsPoints(engine.root).map(p=>p.project(camera).toArray()):[],
+  cameraPosition:camera.position.toArray(),orbitTarget:orbit.target.toArray(),
+  engineProjectedCorners:engine?boundsCorners(new T.Box3().setFromPoints(meshBoundsPoints(engine.root).map(p=>p.project(camera)))).map(p=>p.toArray()):[],
   panelProjectedCorners:[[-.5,-.625],[.5,.625]].map(([x,y])=>panel.mesh.localToWorld(new T.Vector3(x,y,0)).project(camera).toArray())}),
   selectComponent:select,action,ready:true,
-  testPanelControl(id){const uv=panel.buttonUv(id);if(!uv)return false;
+  testPresentationLifecycle(){const preview=spatialPreview;spatialPreview=false;immersive=true;applyPresentation();refresh();const entered={panel:panel.mesh.visible,desktop:getComputedStyle($('#workspace')).display};immersive=false;applyPresentation();refresh();const exited={panel:panel.mesh.visible,desktop:getComputedStyle($('#workspace')).display};spatialPreview=preview;applyPresentation();fitDesktop();refresh();return {classification:'Presentation-state simulation only; no XR session',entered,exited};},
+  testPanelControl(id){if(!panel.mesh.visible)return false;const uv=panel.buttonUv(id);if(!uv)return false;
     const target=panel.mesh.localToWorld(new T.Vector3(uv.x-.5,(uv.y-.5)*1.25,0));const origin=camera.getWorldPosition(new T.Vector3());
     raycaster.set(origin,target.sub(origin).normalize());raycaster.far=7;const hit=pick();if(hit?.object!==panel.mesh)return false;activateHit(hit);return true;}
 };

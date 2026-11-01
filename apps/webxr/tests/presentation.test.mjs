@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from '../src/three.mjs';
 import { createEngine } from '../src/runtime.mjs';
 import { presentation } from '../src/design.mjs';
-import { fitBounds,boundsCorners } from '../src/framing.mjs';
+import { fitBounds,boundsCorners,meshBoundsPoints,fitPoints } from '../src/framing.mjs';
 test('desktop, preview, immersive entry and exit have explicit spatial visibility',()=>{
   assert.deepEqual(presentation(),{spatialVisible:false,desktopVisible:true,preview:false});
   assert.equal(presentation({preview:true}).spatialVisible,true);
@@ -27,4 +27,10 @@ test('single and multi-assembly highlights restore every runtime material exactl
     e.picks.forEach((p,i)=>{assert.deepEqual(p.geometry.attributes.position.array,positions[i]);assert.deepEqual(p.geometry.attributes.normal.array,normals[i]);});
     assert.throws(()=>e.setHighlights(['invented-part']),/Unknown component/);
   }finally{e.dispose();}
+});
+test('the complete rotating propeller remains framed at narrow and wide aspects',()=>{
+  for(const aspect of [.5,1.8]){const e=createEngine({kind:'turboprop'});try{
+    e.root.rotation.y=.65;const camera=new T.PerspectiveCamera(42,aspect,.03,60),fit=fitPoints(meshBoundsPoints(e.root),{aspect});camera.position.copy(fit.position);camera.lookAt(fit.center);camera.updateMatrixWorld();e.setPlaying(true);
+    for(let i=0;i<48;i++){e.update(.1);for(const p of meshBoundsPoints(e.root)){p.project(camera);assert.ok(Math.abs(p.x)<1&&Math.abs(p.y)<1,'Rotating propeller clipped');}}
+  }finally{e.dispose();}}
 });

@@ -1,8 +1,10 @@
 # AeroLens
 
-Aircraft-engine learning studio with a completed local **WebXR deadline build** for turbofan, turbojet and turboprop. Desktop checks pass; physical Quest validation is pending. This browser implementation is not an APK. The future Unity/C#/OpenXR route remains separate; no Unity application has been created.
+Aircraft-engine learning studio with a completed local **WebXR deadline build** for turbofan, turbojet and turboprop, now with separate desktop/spatial layouts and five-station manual learning tours. Desktop checks pass; physical Quest validation is pending. This browser implementation is not an APK. The future Unity/C#/OpenXR route remains separate; no Unity application has been created.
 
 Launch from this repository: `npm.cmd --prefix apps/webxr run dev`, then open `http://localhost:5173/`. See [the application README](apps/webxr/README.md), [Quest USB connection and implemented controls](docs/WEBXR_DEADLINE.md), and [Argon's submission handoff](docs/submission/ARGON_HANDOFF.md). No installation is needed with this workspace's existing dependencies. No external deployment or remote push has occurred.
+
+Current redesigned UI, tour behaviour, measured desktop comparison and precise physical retest checklist: [visual and learning handoff](docs/WEBXR_REDESIGN.md).
 
 Read [project status](docs/PROJECT_STATUS.md), [local setup](docs/SETUP.md) and the [bounded turbofan milestone](docs/TURBOFAN_EXPORT_MILESTONE.md).
 

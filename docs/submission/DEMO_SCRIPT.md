@@ -1,9 +1,9 @@
 # AeroLens Three-Minute Deadline Demonstration Script
 
-> **Verification & Scope Status (`cad8e41`):**
-> - **Desktop WebGL & Controls:** **VERIFIED** across `Turbofan`, `Turbojet`, and `Turboprop` in isolated headless Edge checks ([2026-11-01-webxr-desktop.json](../evidence/2026-11-01-webxr-desktop.json)) and 13 Node runtime/XR-mock tests.
+> **Verification & Scope Status (visual/learning redesign; prior Argon work preserved in `8189e60`):**
+> - **Desktop WebGL, Controls & Tours:** **VERIFIED** across all three engines ([final desktop journeys](../evidence/2026-11-01-redesign-final.json)) and 23 runtime/presentation/learning/XR-mock tests. [Current handoff](../WEBXR_REDESIGN.md).
 > - **Physical Meta Quest 3 Session:** **PENDING.** Do not present the headset segment as physically verified until the 4-step Quest checklist below is completed and actual `.local/webxr-measurements/*.json` results are recorded.
-> - **Feature Boundary:** This deadline build is a **local browser WebXR application** (not a native APK). Do **not** promise airflow streaklines, an automated station-walkthrough player, or a 1,835-piece inventory shelf; those upstream features are outside this deadline build.
+> - **Feature Boundary:** This is a **local browser WebXR application** (not a native APK). Five-station manual tours are implemented; airflow streaklines, automatic narration and a 1,835-piece inventory shelf are excluded.
 
 ---
 
@@ -16,7 +16,7 @@ From a standard PowerShell terminal at `C:\Users\Sanjeev\Desktop\AEROLENS`:
 npm.cmd --prefix apps/webxr run dev
 ```
 
-Open **`http://localhost:5173/`**. Confirm the footer reads `Light runtime geometry · detailed source preserved` (**`Detail: light`** button state).
+Open **`http://localhost:5173/`**. Use **`Detail: light`** in the bottom dock. Diagnostics contains recording, metric download, connection details and spatial preview; keep preview off for normal desktop presentation.
 
 ### Headset Connection & Pre-Presentation Checklist (Pending Physical Run)
 If presenting with Meta Quest 3, connect the USB data cable, enable Developer Mode + USB debugging, and run in a second PowerShell terminal:
@@ -28,14 +28,14 @@ If presenting with Meta Quest 3, connect the USB data cable, enable Developer Mo
 Verify these items before going live (mark pass/fail only from actual hardware):
 - [ ] **1. Loopback & Enter/Exit VR [PENDING]:** Open `http://localhost:5173/` in **Meta Quest Browser**, select **Enter VR**, confirm comfortable exhibit placement (~2.5 m ahead) and legible spatial panel text (~2.0 m ahead-right), then test **Exit VR** and re-entry.
 - [ ] **2. Dual-Controller Ray Selection [PENDING]:** Confirm both left and right controller trigger rays highlight and select engine modules directly on the 3D model and activate buttons on the in-world panel.
-- [ ] **3. All Controls Across All Three Engines [PENDING]:** Test `Turbofan` / `Turbojet` / `Turboprop` tabs, `Play` / `Pause`, `Cutaway` (confirming central `Shafts` visibility), `Separate` / `Reassemble`, `Next part`, `Reset`, and `Recenter` with no stale highlights or forced camera rotation.
-- [ ] **4. In-VR Telemetry Recording (>= 30s per engine) [PENDING]:** In VR, trigger **`Record test`**, exercise each engine in `Detail: light` for at least 30 seconds (orbit/head movement, cutaway, separation), then trigger **`Save test`** to write `.local/webxr-measurements/*.json`.
+- [ ] **3. All Controls and Tours Across All Three Engines [PENDING]:** Check all five manual stations, Previous/Next boundaries, Exit restoration, switching/reset during a tour, selection, Play/Pause, Cutaway, separation/reassembly, detail and recenter. Verify no stale highlights, hidden controls or forced camera movement.
+- [ ] **4. In-VR Telemetry Recording (>= 30s per engine) [PENDING]:** Open spatial **Diagnostics**, trigger **Record test**, exercise every engine in light detail for >=30 seconds, then **Save test** and **Back to engine**. Retrieve `.local/webxr-measurements/*.json` and record device/browser/refresh rate plus comfort/stutter observations.
 
 ---
 
 ## 2. Three-Minute Demonstration Sequence (0:00 – 3:00)
 
-The exact same button labels and component explanations appear on the **desktop UI** (left sidebar + bottom control dock) and on the **in-world 3D spatial panel** in VR.
+Desktop uses one right inspector and bottom dock; immersive VR uses the spatial panel. Shared commands and lesson data keep explanations and actions consistent, without showing both interfaces in normal desktop use.
 
 ### Segment 1 — Exterior Turbofan Architecture & Module Selection (0:00 – 0:35)
 - **Controls Used:** **`Turbofan`** tab → **`Reset`** → click the front fan blades or press **`Fan`** (sidebar) / **`Next part`** (panel), then **`Compressor`**.
@@ -45,11 +45,11 @@ The exact same button labels and component explanations appear on the **desktop 
 
 ---
 
-### Segment 2 — Longitudinal Core Cutaway & Illustrative Motion (0:35 – 1:25)
-- **Controls Used:** **`Cutaway`** → select **`Compressor`**, **`Combustor`**, **`Turbine`**, and **`Shafts`** (via direct ray/click, sidebar buttons, or **`Next part`**) → **`Play`** → **`Pause`**.
+### Segment 2 — Guided Working Principle & Longitudinal Cutaway (0:35 – 1:25)
+- **Controls Used:** **Start guided tour** → **Next station** through Compression, Combustion, Turbines/shafts and Exhaust → briefly **Previous** → **Exit tour**. Play/Pause remains available; do not claim automatic narration or airflow animation.
 - **Visual State:** Longitudinal cross-section slicing through both outer casings and internal core drums ([webxr-turbofan-cutaway.png](screenshots/webxr-turbofan-cutaway.png)), exposing the 9 compressor stages, combustor chamber and fuel injectors, 5 turbine stages, central concentric shafts, and rear exhaust cone. (The 240 misplaced combustor surface discs from the raw source are intentionally hidden for clean close-up inspection.)
 - **Spoken Narration (~105 words):**
-  > "When we toggle **Cutaway**, a longitudinal clipping plane slices through both the outer nacelle and the internal core housings so the entire gas path and central shaft are exposed. Stepping from **Compressor** to **Combustor**, **Turbine**, and **Shafts**, students can see how nine compressor rows feed the annular combustion chamber, and how five turbine rows extract work to drive the central shaft assembly. Toggling **Play** starts illustrative rotor motion across the stages while sliced open, and **Pause** freezes the phase for inspection. We explicitly note in the studio panel that rotor speeds and shaft couplings are illustrative for teaching rather than a mechanically coupled spool simulation."
+  > "The guided tour follows the working principle in five manual steps. Each station highlights related modules and explains the next relationship. Internal stations deliberately apply the longitudinal cutaway so we can see the core and shaft. Turbine work feeds upstream machinery in principle; these shafts and speeds are illustrative rather than mechanically validated spools. Previous and Next keep us in control, without moving the camera. Exit restores our prior display and selection."
 
 ---
 
@@ -72,10 +72,10 @@ The exact same button labels and component explanations appear on the **desktop 
 ## 3. Fallback Sequence (If Headset Session Is Unavailable)
 
 1. **Primary Live Fallback — Desktop Browser (`http://localhost:5173/`):**
-   - Because desktop and VR share the exact same 3D scene, in-world panel, and 12 controls (`Turbofan`, `Turbojet`, `Turboprop`, `Play`/`Pause`, `Cutaway`, `Separate`/`Reassemble`, `Reset`, `Recenter`, `Next part`, `Detail: light`/`Detail: full`, `Record test`/`Save test`), execute the **exact 3-minute sequence above** using mouse orbit, scroll zoom, and click selection in desktop Edge/Chrome.
-   - Note that the sidebar button **`Desktop preview · VR unavailable`** clearly communicates when running on a non-XR desktop browser without blocking any inspection control.
+   - Use the same inspection and tour commands through the desktop inspector/dock with orbit, zoom and click selection. The spatial panel stays hidden unless its developer preview is explicitly enabled.
+   - The header reports **VR unavailable** while desktop exploration remains available. Diagnostics retains connection details and recording.
 2. **Zero-Server Static Fallback — Verified Application Captures & Blender Evidence:**
-   - If a live localhost server cannot be run on the presentation display, step through the four verified desktop application screenshots in `docs/submission/screenshots/`:
+   - Current application captures are in `docs/submission/screenshots/redesign-v1/`, including `guided-tour.png`, `component.png`, all three engines and cutaway. Spatial preview images are not evidence of physical VR operation. Earlier four captures below remain evidence of `cad8e41`:
      1. [webxr-turbofan.png](screenshots/webxr-turbofan.png) (Segment 1 — Assembled Turbofan & spatial UI)
      2. [webxr-turbofan-cutaway.png](screenshots/webxr-turbofan-cutaway.png) (Segment 2 — Longitudinal core & shaft cutaway)
      3. [webxr-turbojet.png](screenshots/webxr-turbojet.png) & [webxr-turboprop.png](screenshots/webxr-turboprop.png) (Segment 4 — Multi-engine comparison)

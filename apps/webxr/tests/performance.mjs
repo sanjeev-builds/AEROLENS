@@ -2,8 +2,9 @@ import { browserDriver,delay,root } from './browser-driver.mjs';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 const label=process.argv[2]??'after';
-if(!['before','after'].includes(label))throw new Error('Choose before or after');
-const browser=await browserDriver();
+if(!['before','after','before-repeat','after-repeat'].includes(label))throw new Error('Choose before/after or a matching repeat');
+const origin=process.argv[3]??'http://localhost:5173';if(!['localhost','127.0.0.1'].includes(new URL(origin).hostname))throw new Error('Local application only');
+const browser=await browserDriver({origin});
 const report={kind:'Isolated headless desktop comparison; not Quest performance',label,recordedAt:new Date().toISOString(),browser:browser.version,
   conditions:{viewport:[1600,1000],devicePixelRatio:1,detail:'mobile',state:'assembled, paused, no selection',warmupSeconds:5,sampleSeconds:10,automaticQuality:false},engines:[]};
 try{

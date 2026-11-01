@@ -2,6 +2,8 @@
 
 Local browser application with turbofan, turbojet and turboprop. This is a WebXR implementation, not a native application or APK. Physical Quest acceptance is pending.
 
+The current redesign adds one desktop inspector/action dock, bounds-based framing and five-station manual tours for every engine. The spatial panel appears in immersive VR or an explicitly labelled Diagnostics preview. [Current UI, tours, performance evidence and Quest retest checklist](../../docs/WEBXR_REDESIGN.md).
+
 From `C:\Users\Sanjeev\Desktop\AEROLENS`:
 
 ```powershell
@@ -29,7 +31,7 @@ npm.cmd --prefix asset-pipeline test
 npm.cmd --prefix apps/webxr run test:browser
 ```
 
-The last command launches installed Edge headlessly with an isolated test profile. It writes desktop screenshots and `docs/evidence/2026-11-01-webxr-desktop.json`. It does not use personal browser tabs and does not validate a physical headset. XR lifecycle tests use injected capability/session mocks; no complete immersive-device emulator is installed.
+The last command launches installed Edge headlessly with an isolated test profile. It writes `docs/submission/screenshots/redesign-v1/` and `docs/evidence/2026-11-01-redesign-final.json`. The earlier desktop report/screenshots stay intact. It does not use personal browser tabs and does not validate a physical headset. XR lifecycle and presentation tests use mocks/state simulation; no complete immersive-device emulator is installed. `npm.cmd --prefix apps/webxr run test:performance` performs a desktop-only sample. Preservation/package verification for this redesign is `node tools/Verify-WebXRRedesign.mjs`; the earlier checkpoint verifier intentionally writes the historical checkpoint report and should not be used to record this redesign.
 
 Detailed operation, USB connection, measured geometry and limitations: [deadline handoff](../../docs/WEBXR_DEADLINE.md). Submission copy: [Argon handoff](../../docs/submission/ARGON_HANDOFF.md).
 
