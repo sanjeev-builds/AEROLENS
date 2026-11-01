@@ -4,7 +4,7 @@ Aircraft-engine learning studio targeting standalone Meta Quest 3 with Unity, C#
 
 Read [project status](docs/PROJECT_STATUS.md), [local setup](docs/SETUP.md) and the [bounded turbofan milestone](docs/TURBOFAN_EXPORT_MILESTONE.md).
 
-The **2026-11-01 saved-asset audit passed** with all seven pipeline tests passing again. Installed Blender 4.5.15 now imports the GLB; [the emission audit was corrected](docs/BLENDER_EMISSION_FIX.md), but normal discrepancies still block candidate-master generation. No `.blend` master or visual approval exists yet. See [measured asset audit and optimization plan](docs/TURBOFAN_ASSET_AUDIT.md) and [the Blender validation handoff](docs/BLENDER_VALIDATION.md).
+The **2026-11-01 saved-asset and corrected Blender audits pass**. [Normal investigation](docs/BLENDER_NORMAL_INVESTIGATION.md) established a versioned source-vector storage correction for 20 imported meshes. An editable candidate, three final views, and a separate UNAPPROVED diagnostic scene/eight views are available; visual approval is pending. See [measured asset audit and optimization plan](docs/TURBOFAN_ASSET_AUDIT.md) and [the Blender validation handoff](docs/BLENDER_VALIDATION.md).
 
 | Path | Purpose |
 | --- | --- |

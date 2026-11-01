@@ -1,8 +1,28 @@
 # AeroLens project status — 2026-11-01
 
-**Installed Blender 4.5.15 imports the GLB. The emission assertion is fixed: all 25 materials pass effective-linear-emission and separate manifest checks. The full audit now completes independent checks but fails on shading-normal discrepancies in 20 shared meshes. No candidate master or renders were generated; visual approval remains pending. Unity development has not started.**
+**Blender 4.5.15 validation now passes with the explicit `source-free-v1` normal-storage correction. A versioned editable candidate and three final views have been generated and the saved master reopens with all normal checks passing. A separate UNAPPROVED diagnostic scene and eight views preserve the investigation. Visual approval remains pending; Unity development has not started.**
 
-## Latest Blender emission-fix checkpoint
+## Latest normal-investigation checkpoint
+
+The original 20 failures are an importer representation loss: Blender's legacy `INT16_2D` fan-space encoding changes the actual GLB normals, including invalid/non-unit pole vectors and smaller blade/vane errors. Oriented-triangle position/UV matching confirms vertex ordering was not the cause. A new matcher also reproduces Blender's float32 UV-flip arithmetic. All 2,075 object normal transforms were examined; no mirrored/nonuniformly scaled pieces occur, and inverse-transpose world-space comparison error is below `3.34e-7`.
+
+The 20 meshes are reused by 836 objects. There are 100 mismatched corners on 18 valid blade/vane meshes (failing-angle median `0.27802°`, maximum `0.35212°`) and 764 non-unit/mismatched pole corners on spinner and rear cone, including 254 on nondegenerate faces (defined failing-angle maximum `89.8261°`, two undefined near-zero directions). Full names, instances, histograms and percentiles are in [BLENDER_NORMAL_INVESTIGATION.md](BLENDER_NORMAL_INVESTIGATION.md) and the diagnostic JSON.
+
+**Correction:** only the 20 failing imported mesh datablocks use exact matched GLB corner vectors in Blender 4.5's `FLOAT_VECTOR` free-normal format, revision `source-free-v1`. Source assets remain unchanged. Before/after geometry/UV/sharpness/material-index signatures are equal. No vertices, faces or any of the 256 inherited degenerate triangles were removed; no normals were recalculated and no tolerance increased. Uncorrected importer mode remains the default and still fails strictly on those 20 meshes. The 121 originally passing meshes retain their normal encoding. Object transforms work normally; future mesh deformation needs deliberate normal authoring/revalidation.
+
+**Verified outputs:**
+
+- Candidate: [AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend](../assets/blender/turbofan-source-free-v002/AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend), with [passing audit](../assets/blender/turbofan-source-free-v002/blender-audit.json), `assembled.png`, `interior-casing-hidden.png`, `combustor-closeup-casing-hidden.png` in the same folder. AgX, exposure -0.5; visual approval pending.
+- Diagnostic: [AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend](../assets/blender/turbofan-normal-diagnostics-v003/AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend), with `normal-investigation.json` and eight strip-lit assembled/interior/blade/spinner/direction views in that folder. Raw imports and explicit preview copies remain distinguishable.
+- Strict raw baseline retained: `assets/blender/turbofan-normal-baseline-v001/blender-audit.json`; all earlier assets and strict evidence are preserved. Earlier diagnostic/candidate render attempts are also retained.
+
+**Tests:** 15 Python regressions passed (6 normal + 9 emission), 5 installed-Blender normal regression checks passed (including corrupt-normal rejection, evaluated renderer normals, nonuniform/mirrored transforms), and 7 existing Node pipeline tests passed. Corrected full audit and save/reopen passed for all 141 meshes; all IDs, materials, topology, units/bounds, seven assemblies, 15 stage pivots, 240 liner-host attachments and rest transforms pass. Corrected meshes have zero normal-vector error; maximum across all meshes is `0.000900569390276251`, below the unchanged `0.001` limit.
+
+Root-cause/correction details and exact reproduction commands: [normal investigation](BLENDER_NORMAL_INVESTIGATION.md). Machine-readable summary: [normal-fix evidence](evidence/2026-11-01-blender-normal-fix.json).
+
+**Exact next reviewable task:** open the candidate and review its three final images plus the strip-lit blade/pole diagnostic pairs against the upstream turbofan, then approve or record visual defects before any static Unity import comparison. No commercial-engine matching or Quest-performance claim is established.
+
+## Earlier emission-fix checkpoint — before normal correction
 
 Root cause: Blender's installed glTF importer folds grayscale emission factors into Emission Strength and sets Emission Color to white. The first failing material, `tf01.material.fan.titanium`, has omitted GLB emissive factor/strength (defaults black/one), manifest `[0,0,0]`, and imported white/zero. Both emit zero. The old raw-color assertion was incorrect; the valid model/materials were not modified and tolerance was not increased.
 

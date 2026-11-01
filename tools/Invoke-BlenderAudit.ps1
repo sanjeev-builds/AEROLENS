@@ -1,7 +1,9 @@
 param(
     [string]$BlenderPath = $env:AEROLENS_BLENDER_EXE,
     [string]$OutputDirectory,
-    [switch]$SkipRenders
+    [switch]$SkipRenders,
+    [ValidateSet('imported', 'source-free-v1')]
+    [string]$NormalStorage = 'imported'
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -28,6 +30,7 @@ if (-not $outputPath.StartsWith($allowedRoot, [StringComparison]::OrdinalIgnoreC
 if (Test-Path -LiteralPath $outputPath) { throw 'OutputDirectory already exists. Choose a new directory to protect prior evidence/master files.' }
 $scriptPath = Join-Path $PSScriptRoot 'Blender-Audit-Turbofan.py'
 $blenderArguments = @('--background', '--factory-startup', '--python-exit-code', '1', '--python', $scriptPath, '--', '--output', $outputPath)
+$blenderArguments += @('--normal-storage', $NormalStorage)
 if (-not $SkipRenders) { $blenderArguments += '--render' }
 # Background process, no interactive window, no system configuration or installation.
 & $BlenderPath @blenderArguments

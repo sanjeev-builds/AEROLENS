@@ -1,0 +1,1711 @@
+{
+  "recordedAt": "2026-11-01T12:16:11.501421+00:00",
+  "startingCommit": "0f47720",
+  "rootCause": "Installed glTF importer writes legacy topology-dependent INT16_2D corner fan-space custom normals. Round-trip conversion is lossy on blade/vane fans and invalid near inherited degenerate poles; source float vectors remain valid.",
+  "classification": "Importer normal-representation loss, not an array-order audit failure or changed source GLB",
+  "correction": {
+    "revision": "source-free-v1",
+    "targetMeshes": 20,
+    "targetObjects": 836,
+    "method": "Only failing imported datablocks receive matched actual GLB corner vectors in supported Blender 4.5 FLOAT_VECTOR CORNER custom_normal storage",
+    "sourceNormalsRecalculated": false,
+    "geometryOrUvsChanged": false,
+    "sharpOrSmoothFlagsChanged": false,
+    "degenerateTrianglesRetained": 256,
+    "normalToleranceBeforeAndAfter": 0.001,
+    "correctedMeshMaxVectorError": 0.0,
+    "assetWideMaxVectorError": 0.000900569390276251,
+    "deformationLimit": "Free normals match static source; later mesh deformation requires deliberate normal authoring and revalidation"
+  },
+  "correspondence": {
+    "method": "Oriented triangle positions and UV seams; no vertex/face/loop array-order assumption; normals excluded from matching",
+    "float32UvFlipRegression": {
+      "sourceV": 0.345491498708725,
+      "binary64Flipped": 0.654508501291275,
+      "importerFloat32Flipped": 0.6545084714889526
+    },
+    "allMeshesMatched": 141,
+    "transforms": {
+      "objects": 2075,
+      "mirroredObjects": [],
+      "nonuniformScaleObjects": [],
+      "inverseTransposeBasisMaxVectorError": 3.3320302223483226e-07,
+      "normalBasis": "(x,y,z)_glTF -> (x,-z,y)_Blender; corner comparison in local object space"
+    }
+  },
+  "characterization": {
+    "sharedMeshes": 20,
+    "instances": 836,
+    "mismatchedCornersPerUniqueMeshes": 864,
+    "nonUnitCornersPerUniqueMeshes": 764,
+    "nonUnitOnNondegenerateFaces": 254,
+    "failingCornerAngularDistributions": {
+      "bladeAndVane": {
+        "undefined": 0,
+        "count": 100,
+        "min": 0.05905396325672394,
+        "median": 0.27802056973201894,
+        "p95": 0.3478842109027039,
+        "p99": 0.3521242908009216,
+        "max": 0.3521242908009216,
+        "histogramDegrees": {
+          "0-.01": 0,
+          ".01-.0573": 0,
+          ".0573-.1": 40,
+          ".1-1": 60,
+          "1-10": 0,
+          "10-180": 0
+        }
+      },
+      "poleMeshes": {
+        "undefined": 2,
+        "count": 762,
+        "min": 38.31325568848499,
+        "median": 71.02176874334087,
+        "p95": 87.24634580198075,
+        "p99": 89.4411306411392,
+        "max": 89.82611484909258,
+        "histogramDegrees": {
+          "0-.01": 0,
+          ".01-.0573": 0,
+          ".0573-.1": 0,
+          ".1-1": 0,
+          "1-10": 0,
+          "10-180": 762
+        }
+      }
+    },
+    "meshes": [
+      {
+        "meshIndex": 1,
+        "id": "tf01.fan.spinner-cone01",
+        "sourceMeshId": "tf01.fan.spinner-cone01",
+        "component": "fan",
+        "role": "Spinner / cone",
+        "instances": 1,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3840,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3840,
+          "mismatches": 382,
+          "nonUnit": 382,
+          "nonUnitOnNondegenerateFaces": 127,
+          "maxVectorError": 1.0000000078817943,
+          "lengthMin": 4.371138828673793e-08,
+          "lengthMax": 1.0000001495224233,
+          "angularDegrees": {
+            "count": 3839,
+            "min": 3.818191820832846e-06,
+            "median": 0.0009947983532528739,
+            "p95": 75.24072963261206,
+            "p99": 86.81770835196772,
+            "max": 89.82611484909258,
+            "histogramDegrees": {
+              "0-.01": 3458,
+              ".01-.0573": 0,
+              ".0573-.1": 0,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 381
+            }
+          },
+          "undefinedAngles": 1,
+          "degenerateFaceAngles": {
+            "count": 383,
+            "min": 0.00012460416145307834,
+            "median": 70.69756699644745,
+            "p95": 87.14964229957462,
+            "p99": 89.16460968475192,
+            "max": 89.82611484909258,
+            "histogramDegrees": {
+              "0-.01": 129,
+              ".01-.0573": 0,
+              ".0573-.1": 0,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 254
+            }
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3456,
+            "min": 3.818191820832846e-06,
+            "median": 0.0009826411708930701,
+            "p95": 0.0020485812507418143,
+            "p99": 81.08371162190899,
+            "max": 89.82611484909258,
+            "histogramDegrees": {
+              "0-.01": 3329,
+              ".01-.0573": 0,
+              ".0573-.1": 0,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 127
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 5,
+        "id": "tf01.compressor.rotor-stage01.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage01.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 36,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 10,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.005512810851031976,
+          "lengthMin": 0.9999998030343062,
+          "lengthMax": 1.0000001334173156,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.7969856468318e-05,
+            "median": 0.0020864708254901086,
+            "p95": 0.01700034746675544,
+            "p99": 0.03063099293833136,
+            "max": 0.3158612011765733,
+            "histogramDegrees": {
+              "0-.01": 3176,
+              ".01-.0573": 450,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.7969856468318e-05,
+            "median": 0.0020864708254901086,
+            "p95": 0.01700034746675544,
+            "p99": 0.03063099293833136,
+            "max": 0.3158612011765733,
+            "histogramDegrees": {
+              "0-.01": 3176,
+              ".01-.0573": 450,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 7,
+        "id": "tf01.compressor.stator-stage01.stator-vane01.instance000",
+        "sourceMeshId": "tf01.compressor.stator-stage01.stator-vane01",
+        "component": "compressor",
+        "role": "Stator vane",
+        "instances": 40,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 6,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.0011299275478706934,
+          "lengthMin": 0.9999998321523481,
+          "lengthMax": 1.000000152795923,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 7.73124918760008e-06,
+            "median": 0.001827259913116791,
+            "p95": 0.01474302301643967,
+            "p99": 0.022277194886074003,
+            "max": 0.06474008695301058,
+            "histogramDegrees": {
+              "0-.01": 3234,
+              ".01-.0573": 396,
+              ".0573-.1": 6,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 7.73124918760008e-06,
+            "median": 0.001827259913116791,
+            "p95": 0.01474302301643967,
+            "p99": 0.022277194886074003,
+            "max": 0.06474008695301058,
+            "histogramDegrees": {
+              "0-.01": 3234,
+              ".01-.0573": 396,
+              ".0573-.1": 6,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 9,
+        "id": "tf01.compressor.rotor-stage02.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage02.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 38,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.005650181552105138,
+          "lengthMin": 0.9999997488075977,
+          "lengthMax": 1.0000001517070896,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 2.831646840510158e-06,
+            "median": 0.002209824490953633,
+            "p95": 0.016191835712568776,
+            "p99": 0.02478401106517063,
+            "max": 0.323731978011129,
+            "histogramDegrees": {
+              "0-.01": 3254,
+              ".01-.0573": 378,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 2.831646840510158e-06,
+            "median": 0.002209824490953633,
+            "p95": 0.016191835712568776,
+            "p99": 0.02478401106517063,
+            "max": 0.323731978011129,
+            "histogramDegrees": {
+              "0-.01": 3254,
+              ".01-.0573": 378,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 11,
+        "id": "tf01.compressor.stator-stage02.stator-vane01.instance000",
+        "sourceMeshId": "tf01.compressor.stator-stage02.stator-vane01",
+        "component": "compressor",
+        "role": "Stator vane",
+        "instances": 42,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 6,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.0012723609362169706,
+          "lengthMin": 0.9999998267379178,
+          "lengthMax": 1.000000154218642,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 2.4641392467048535e-05,
+            "median": 0.0018546221714786904,
+            "p95": 0.014795210453065255,
+            "p99": 0.0268515507936685,
+            "max": 0.07290091301908513,
+            "histogramDegrees": {
+              "0-.01": 3294,
+              ".01-.0573": 336,
+              ".0573-.1": 6,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 2.4641392467048535e-05,
+            "median": 0.0018546221714786904,
+            "p95": 0.014795210453065255,
+            "p99": 0.0268515507936685,
+            "max": 0.07290091301908513,
+            "histogramDegrees": {
+              "0-.01": 3294,
+              ".01-.0573": 336,
+              ".0573-.1": 6,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 13,
+        "id": "tf01.compressor.rotor-stage03.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage03.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 40,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.0057952457990633685,
+          "lengthMin": 0.9999998568174253,
+          "lengthMax": 1.0000001482259886,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.5415284529485704e-05,
+            "median": 0.001981386072917588,
+            "p95": 0.013788484571328603,
+            "p99": 0.02831962764396928,
+            "max": 0.3320435968107237,
+            "histogramDegrees": {
+              "0-.01": 3284,
+              ".01-.0573": 348,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.5415284529485704e-05,
+            "median": 0.001981386072917588,
+            "p95": 0.013788484571328603,
+            "p99": 0.02831962764396928,
+            "max": 0.3320435968107237,
+            "histogramDegrees": {
+              "0-.01": 3284,
+              ".01-.0573": 348,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 17,
+        "id": "tf01.compressor.rotor-stage04.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage04.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 42,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 10,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.005946014300484103,
+          "lengthMin": 0.9999998115020581,
+          "lengthMax": 1.0000001262329388,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.5320420339170408e-05,
+            "median": 0.0019864023228662857,
+            "p95": 0.014405462381239128,
+            "p99": 0.027656682598632923,
+            "max": 0.3406820103973139,
+            "histogramDegrees": {
+              "0-.01": 3278,
+              ".01-.0573": 348,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.5320420339170408e-05,
+            "median": 0.0019864023228662857,
+            "p95": 0.014405462381239128,
+            "p99": 0.027656682598632923,
+            "max": 0.3406820103973139,
+            "histogramDegrees": {
+              "0-.01": 3278,
+              ".01-.0573": 348,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 21,
+        "id": "tf01.compressor.rotor-stage05.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage05.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 44,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.006071715763607498,
+          "lengthMin": 0.999999867571222,
+          "lengthMax": 1.0000002461035442,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 7.294645231227028e-06,
+            "median": 0.0019100710185777435,
+            "p95": 0.01426915055680521,
+            "p99": 0.026921858097193406,
+            "max": 0.3478842109027039,
+            "histogramDegrees": {
+              "0-.01": 3314,
+              ".01-.0573": 318,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 7.294645231227028e-06,
+            "median": 0.0019100710185777435,
+            "p95": 0.01426915055680521,
+            "p99": 0.026921858097193406,
+            "max": 0.3478842109027039,
+            "histogramDegrees": {
+              "0-.01": 3314,
+              ".01-.0573": 318,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 25,
+        "id": "tf01.compressor.rotor-stage06.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage06.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 46,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.006145719082228065,
+          "lengthMin": 0.9999997175341272,
+          "lengthMax": 1.0000002184754433,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.5949807968210074e-05,
+            "median": 0.0017806357694402214,
+            "p95": 0.012739989005505355,
+            "p99": 0.021396536792301808,
+            "max": 0.3521242908009216,
+            "histogramDegrees": {
+              "0-.01": 3374,
+              ".01-.0573": 258,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.5949807968210074e-05,
+            "median": 0.0017806357694402214,
+            "p95": 0.012739989005505355,
+            "p99": 0.021396536792301808,
+            "max": 0.3521242908009216,
+            "histogramDegrees": {
+              "0-.01": 3374,
+              ".01-.0573": 258,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 29,
+        "id": "tf01.compressor.rotor-stage07.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage07.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 48,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.006009664398924195,
+          "lengthMin": 0.9999996257303361,
+          "lengthMax": 1.000000182275565,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.303228910417746e-05,
+            "median": 0.0018800778077473978,
+            "p95": 0.015786339044435754,
+            "p99": 0.02553427331512256,
+            "max": 0.3443289240584435,
+            "histogramDegrees": {
+              "0-.01": 3374,
+              ".01-.0573": 258,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.303228910417746e-05,
+            "median": 0.0018800778077473978,
+            "p95": 0.015786339044435754,
+            "p99": 0.02553427331512256,
+            "max": 0.3443289240584435,
+            "histogramDegrees": {
+              "0-.01": 3374,
+              ".01-.0573": 258,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 33,
+        "id": "tf01.compressor.rotor-stage08.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage08.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 50,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.005220423180031824,
+          "lengthMin": 0.9999997838373406,
+          "lengthMax": 1.000000611400631,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 5.193302344775284e-06,
+            "median": 0.0017527910578163045,
+            "p95": 0.012001308702480746,
+            "p99": 0.023879276757823042,
+            "max": 0.2991085513325201,
+            "histogramDegrees": {
+              "0-.01": 3392,
+              ".01-.0573": 240,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 5.193302344775284e-06,
+            "median": 0.0017527910578163045,
+            "p95": 0.012001308702480746,
+            "p99": 0.023879276757823042,
+            "max": 0.2991085513325201,
+            "histogramDegrees": {
+              "0-.01": 3392,
+              ".01-.0573": 240,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 37,
+        "id": "tf01.compressor.rotor-stage09.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.compressor.rotor-stage09.rotor-blade01",
+        "component": "compressor",
+        "role": "Rotor blade",
+        "instances": 52,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.0015197937242357258,
+          "lengthMin": 0.9999998408980562,
+          "lengthMax": 1.0000001955225968,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 4.597711793052988e-06,
+            "median": 0.0014541068608848516,
+            "p95": 0.012829889836482212,
+            "p99": 0.02573503717929287,
+            "max": 0.08707777528809459,
+            "histogramDegrees": {
+              "0-.01": 3416,
+              ".01-.0573": 216,
+              ".0573-.1": 4,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 4.597711793052988e-06,
+            "median": 0.0014541068608848516,
+            "p95": 0.012829889836482212,
+            "p99": 0.02573503717929287,
+            "max": 0.08707777528809459,
+            "histogramDegrees": {
+              "0-.01": 3416,
+              ".01-.0573": 216,
+              ".0573-.1": 4,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 82,
+        "id": "tf01.turbine.rotor-stage01.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.turbine.rotor-stage01.rotor-blade01",
+        "component": "turbine",
+        "role": "Rotor blade",
+        "instances": 52,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.00490458726779852,
+          "lengthMin": 0.9999997476594179,
+          "lengthMax": 1.0000002792911187,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 3.4150945850063763e-06,
+            "median": 0.0020234853293671423,
+            "p95": 0.014335626865850482,
+            "p99": 0.025150789587904298,
+            "max": 0.28101243674987675,
+            "histogramDegrees": {
+              "0-.01": 3266,
+              ".01-.0573": 366,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 3.4150945850063763e-06,
+            "median": 0.0020234853293671423,
+            "p95": 0.014335626865850482,
+            "p99": 0.025150789587904298,
+            "max": 0.28101243674987675,
+            "histogramDegrees": {
+              "0-.01": 3266,
+              ".01-.0573": 366,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 86,
+        "id": "tf01.turbine.rotor-stage02.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.turbine.rotor-stage02.rotor-blade01",
+        "component": "turbine",
+        "role": "Rotor blade",
+        "instances": 52,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.004897233352765913,
+          "lengthMin": 0.9999997116693117,
+          "lengthMax": 1.0000002885817914,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.079947731352768e-05,
+            "median": 0.0020878346305542228,
+            "p95": 0.014788640938494673,
+            "p99": 0.025798011021834027,
+            "max": 0.2805910806772193,
+            "histogramDegrees": {
+              "0-.01": 3266,
+              ".01-.0573": 366,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.079947731352768e-05,
+            "median": 0.0020878346305542228,
+            "p95": 0.014788640938494673,
+            "p99": 0.025798011021834027,
+            "max": 0.2805910806772193,
+            "histogramDegrees": {
+              "0-.01": 3266,
+              ".01-.0573": 366,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 90,
+        "id": "tf01.turbine.rotor-stage03.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.turbine.rotor-stage03.rotor-blade01",
+        "component": "turbine",
+        "role": "Rotor blade",
+        "instances": 52,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.004888281244089211,
+          "lengthMin": 0.9999998495202405,
+          "lengthMax": 1.00000035341694,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 3.078324659199975e-06,
+            "median": 0.001986931041312781,
+            "p95": 0.014696469521106273,
+            "p99": 0.02144142628006916,
+            "max": 0.28007817119882455,
+            "histogramDegrees": {
+              "0-.01": 3290,
+              ".01-.0573": 342,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 3.078324659199975e-06,
+            "median": 0.001986931041312781,
+            "p95": 0.014696469521106273,
+            "p99": 0.02144142628006916,
+            "max": 0.28007817119882455,
+            "histogramDegrees": {
+              "0-.01": 3290,
+              ".01-.0573": 342,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 92,
+        "id": "tf01.turbine.stator-stage03.stator-vane01.instance000",
+        "sourceMeshId": "tf01.turbine.stator-stage03.stator-vane01",
+        "component": "turbine",
+        "role": "Stator vane",
+        "instances": 48,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.0037442998000474905,
+          "lengthMin": 0.9999998344664432,
+          "lengthMax": 1.0000002049229566,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 5.663293681020318e-06,
+            "median": 0.001802129103927052,
+            "p95": 0.01310112939517013,
+            "p99": 0.026554650997871396,
+            "max": 0.21453270420904338,
+            "histogramDegrees": {
+              "0-.01": 3314,
+              ".01-.0573": 318,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 5.663293681020318e-06,
+            "median": 0.001802129103927052,
+            "p95": 0.01310112939517013,
+            "p99": 0.026554650997871396,
+            "max": 0.21453270420904338,
+            "histogramDegrees": {
+              "0-.01": 3314,
+              ".01-.0573": 318,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 94,
+        "id": "tf01.turbine.rotor-stage04.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.turbine.rotor-stage04.rotor-blade01",
+        "component": "turbine",
+        "role": "Rotor blade",
+        "instances": 52,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 10,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.004872740514686928,
+          "lengthMin": 0.9999998356634743,
+          "lengthMax": 1.0000002497080436,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 5.399738656763834e-06,
+            "median": 0.0021741759542691303,
+            "p95": 0.014653273454364632,
+            "p99": 0.024442012365029648,
+            "max": 0.2791877584237557,
+            "histogramDegrees": {
+              "0-.01": 3302,
+              ".01-.0573": 324,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 5.399738656763834e-06,
+            "median": 0.0021741759542691303,
+            "p95": 0.014653273454364632,
+            "p99": 0.024442012365029648,
+            "max": 0.2791877584237557,
+            "histogramDegrees": {
+              "0-.01": 3302,
+              ".01-.0573": 324,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 96,
+        "id": "tf01.turbine.stator-stage04.stator-vane01.instance000",
+        "sourceMeshId": "tf01.turbine.stator-stage04.stator-vane01",
+        "component": "turbine",
+        "role": "Stator vane",
+        "instances": 48,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 4,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.0036806583022430182,
+          "lengthMin": 0.9999998728878973,
+          "lengthMax": 1.0000001356612584,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 6.331754823653221e-06,
+            "median": 0.001918867049020854,
+            "p95": 0.01483136598863377,
+            "p99": 0.02822884270100094,
+            "max": 0.2108863033399512,
+            "histogramDegrees": {
+              "0-.01": 3248,
+              ".01-.0573": 384,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 6.331754823653221e-06,
+            "median": 0.001918867049020854,
+            "p95": 0.01483136598863377,
+            "p99": 0.02822884270100094,
+            "max": 0.2108863033399512,
+            "histogramDegrees": {
+              "0-.01": 3248,
+              ".01-.0573": 384,
+              ".0573-.1": 0,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 98,
+        "id": "tf01.turbine.rotor-stage05.rotor-blade01.instance000",
+        "sourceMeshId": "tf01.turbine.rotor-stage05.rotor-blade01",
+        "component": "turbine",
+        "role": "Rotor blade",
+        "instances": 52,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3636,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3636,
+          "mismatches": 10,
+          "nonUnit": 0,
+          "nonUnitOnNondegenerateFaces": 0,
+          "maxVectorError": 0.00485236976416023,
+          "lengthMin": 0.999999850369725,
+          "lengthMax": 1.0000003414865855,
+          "angularDegrees": {
+            "count": 3636,
+            "min": 1.0697753125226707e-05,
+            "median": 0.0020779059794014173,
+            "p95": 0.015096595184031275,
+            "p99": 0.029146442843741453,
+            "max": 0.27802056973201894,
+            "histogramDegrees": {
+              "0-.01": 3272,
+              ".01-.0573": 354,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "undefinedAngles": 0,
+          "degenerateFaceAngles": {
+            "count": 0
+          },
+          "nondegenerateFaceAngles": {
+            "count": 3636,
+            "min": 1.0697753125226707e-05,
+            "median": 0.0020779059794014173,
+            "p95": 0.015096595184031275,
+            "p99": 0.029146442843741453,
+            "max": 0.27802056973201894,
+            "histogramDegrees": {
+              "0-.01": 3272,
+              ".01-.0573": 354,
+              ".0573-.1": 6,
+              ".1-1": 4,
+              "1-10": 0,
+              "10-180": 0
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      },
+      {
+        "meshIndex": 102,
+        "id": "tf01.nozzle.housing02",
+        "sourceMeshId": "tf01.nozzle.housing02",
+        "component": "nozzle",
+        "role": "Housing",
+        "instances": 1,
+        "correspondence": {
+          "method": "oriented triangle + corner position + UV; normals excluded from matching",
+          "loops": 3072,
+          "duplicateEquivalentFaces": 0
+        },
+        "customNormalType": "INT16_2D",
+        "sharpFaces": 0,
+        "sharpEdges": 0,
+        "baseline": {
+          "corners": 3072,
+          "mismatches": 382,
+          "nonUnit": 382,
+          "nonUnitOnNondegenerateFaces": 127,
+          "maxVectorError": 1.0000000241444293,
+          "lengthMin": 4.371138828673793e-08,
+          "lengthMax": 1.0000001178244002,
+          "angularDegrees": {
+            "count": 3071,
+            "min": 2.4148365394514667e-06,
+            "median": 0.00039735986668083345,
+            "p95": 61.79121207566224,
+            "p99": 83.97555108699913,
+            "max": 89.4411306411392,
+            "histogramDegrees": {
+              "0-.01": 2690,
+              ".01-.0573": 0,
+              ".0573-.1": 0,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 381
+            }
+          },
+          "undefinedAngles": 1,
+          "degenerateFaceAngles": {
+            "count": 383,
+            "min": 9.986597310827237e-05,
+            "median": 43.44733816055337,
+            "p95": 83.97775704659738,
+            "p99": 88.36258156364528,
+            "max": 89.4411306411392,
+            "histogramDegrees": {
+              "0-.01": 129,
+              ".01-.0573": 0,
+              ".0573-.1": 0,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 254
+            }
+          },
+          "nondegenerateFaceAngles": {
+            "count": 2688,
+            "min": 2.4148365394514667e-06,
+            "median": 0.0003889480144167928,
+            "p95": 0.002502925069854728,
+            "p99": 74.21288444926216,
+            "max": 89.4411306411392,
+            "histogramDegrees": {
+              "0-.01": 2561,
+              ".01-.0573": 0,
+              ".0573-.1": 0,
+              ".1-1": 0,
+              "1-10": 0,
+              "10-180": 127
+            }
+          },
+          "status": "failed",
+          "vectorTolerance": 0.001
+        },
+        "freeCopyMaxVectorError": 0.0
+      }
+    ]
+  },
+  "tests": {
+    "pythonUnitTests": {
+      "passed": 15,
+      "failed": 0,
+      "normalTests": 6,
+      "emissionTests": 9
+    },
+    "nodePipelineTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "installedBlenderNormalRegressions": {
+      "blender": "4.5.15 LTS",
+      "checks": [
+        {
+          "meshIndex": 1,
+          "legacyMismatches": 382,
+          "freeVectorError": 0.0,
+          "geometryPreserved": true,
+          "evaluatedRenderGeometryNormals": "passed",
+          "wrongUnitNormal": "correctly rejected"
+        },
+        {
+          "meshIndex": 5,
+          "legacyMismatches": 10,
+          "freeVectorError": 0.0,
+          "geometryPreserved": true,
+          "evaluatedRenderGeometryNormals": "passed",
+          "wrongUnitNormal": "correctly rejected"
+        },
+        {
+          "meshIndex": 102,
+          "legacyMismatches": 382,
+          "freeVectorError": 0.0,
+          "geometryPreserved": true,
+          "evaluatedRenderGeometryNormals": "passed",
+          "wrongUnitNormal": "correctly rejected"
+        },
+        {
+          "transform": "nonuniform",
+          "inverseTranspose": "passed",
+          "incorrectForwardTransform": "rejected"
+        },
+        {
+          "transform": "mirrored-nonuniform",
+          "inverseTranspose": "passed",
+          "incorrectForwardTransform": "rejected"
+        }
+      ]
+    },
+    "strictRawAudit": {
+      "file": "assets/blender/turbofan-normal-baseline-v001/blender-audit.json",
+      "result": "expected failure: same 20 meshes / 864 mismatches"
+    },
+    "correctedAudit": {
+      "file": "assets/blender/turbofan-source-free-v002/blender-audit.json",
+      "status": "automated checks passed; candidate master requires visual review",
+      "normalCheck": "passed",
+      "saveReopenNormalCheck": {
+        "status": "passed",
+        "meshes": 141,
+        "maxVectorError": 0.000900569390276251
+      },
+      "allOriginalImportIdentitiesAndTransforms": "passed",
+      "assemblyAndStageMovementChecks": 22,
+      "decorativeHostMovement": {
+        "passed": true,
+        "markings": 240
+      }
+    }
+  },
+  "diagnostic": {
+    "file": "assets/blender/turbofan-normal-diagnostics-v003/normal-investigation.json",
+    "blend": "assets/blender/turbofan-normal-diagnostics-v003/AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend",
+    "approval": "UNAPPROVED",
+    "views": 8
+  },
+  "candidate": {
+    "file": "assets/blender/turbofan-source-free-v002/AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend",
+    "approval": "pending",
+    "views": [
+      {
+        "file": "assembled.png",
+        "sha256": "cab6acc37a49cebd672ca72b6b3ac3e8b3c9a0a7c6cfad7d20da003400235b8e",
+        "hiddenComponents": [],
+        "visualReview": "pending",
+        "colorManagement": {
+          "viewTransform": "AgX",
+          "exposure": -0.5
+        },
+        "camera": {
+          "location": [
+            -9,
+            -13,
+            8
+          ],
+          "target": [
+            0.5,
+            0,
+            0
+          ],
+          "orthographicScale": 12.5
+        }
+      },
+      {
+        "file": "interior-casing-hidden.png",
+        "sha256": "fb56e8c8f3cb921552b565164c4854fdd47616e03b5a2ac2e470b0efcaf53d0f",
+        "hiddenComponents": [
+          "casing"
+        ],
+        "visualReview": "pending",
+        "colorManagement": {
+          "viewTransform": "AgX",
+          "exposure": -0.5
+        },
+        "camera": {
+          "location": [
+            -5,
+            -11,
+            6
+          ],
+          "target": [
+            0.4,
+            0,
+            0
+          ],
+          "orthographicScale": 10.8
+        }
+      },
+      {
+        "file": "combustor-closeup-casing-hidden.png",
+        "sha256": "dafacf6b27611ee36d408a52c694de0d0e329c324526e22e21c9758beda34929",
+        "hiddenComponents": [
+          "casing"
+        ],
+        "visualReview": "pending",
+        "colorManagement": {
+          "viewTransform": "AgX",
+          "exposure": -0.5
+        },
+        "camera": {
+          "location": [
+            0,
+            -7,
+            3.8
+          ],
+          "target": [
+            1.5,
+            0,
+            0
+          ],
+          "orthographicScale": 3.6
+        }
+      }
+    ],
+    "master": {
+      "file": "AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend",
+      "sha256": "e948695d764fd100d982702975d7f67511b19cf1b058992fb0ae360b22b4f7a8",
+      "bytes": 4659025,
+      "reviewStatus": "CANDIDATE: no visual approval implied"
+    }
+  },
+  "protectedOriginalFiles": [
+    {
+      "file": "assets/generated/turbofan/mechanica.LICENSE",
+      "sha256": "9f92c8f5271e35ac3ee6c41cd6d89bb36e004f4061da581b0b64febe5ef0ffa1"
+    },
+    {
+      "file": "assets/generated/turbofan/three.LICENSE",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "file": "assets/generated/turbofan/turbofan.components.json",
+      "sha256": "ef51eb73c913a8515b25d73f152d77e08514873302ee21f6fd29d34370af89cf"
+    },
+    {
+      "file": "assets/generated/turbofan/turbofan.glb",
+      "sha256": "2d0a15f6469a425c4633500a7d00d4747196d373eb81850bba9753b407a087f2"
+    },
+    {
+      "file": "assets/generated/turbofan/validation.json",
+      "sha256": "3b9540e1bad36d3ceced196d5414c32a691786b8d16c0ead4242ff03bd3da7a5"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-113232-UTC/blender-audit.json",
+      "sha256": "2a8922f6fea839fb0e4be0e0095ac3d1d2ae0676f38b69a2e5d82686409ed51d"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-113805-UTC/blender-audit.json",
+      "sha256": "c38afe52692882ea5a799d7942d0c2654aa66d97e00b1d52d337ea4e078e082b"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-114014-UTC/blender-audit.json",
+      "sha256": "5d7df49e4c15012d9a7d438eaa727795d6f51e08e1ae4c67bb8e0484fd9306b3"
+    },
+    {
+      "file": "assets/blender/turbofan-validation-20261101-115132-UTC/blender-audit.json",
+      "sha256": "1ddd498ae511afbbd810696e0862c1e657556a7632128c9cc1d1c692f69223da"
+    },
+    {
+      "file": "docs/evidence/2026-10-31-baseline.json",
+      "sha256": "fd3bd7d0a0a9431c7b9e4c2cbaaa0eadf00ca09bf63c0642d33298fbe04a854b"
+    },
+    {
+      "file": "docs/evidence/2026-10-31-setup-recheck.json",
+      "sha256": "5705b70bbd10329bf4233682c9224387476244085a4d26d02dc33afa13c01dfa"
+    },
+    {
+      "file": "docs/evidence/2026-10-31-turbofan-export.json",
+      "sha256": "2b49019d9049d782808508718565f048492e84291d136fa2fb677637625767e4"
+    },
+    {
+      "file": "docs/evidence/2026-11-01-blender-emission-fix.json",
+      "sha256": "e19ea98d8952b3ba593cd8a868d79973602ba4b703f930d22e357a9c5b06cc3c"
+    },
+    {
+      "file": "docs/evidence/2026-11-01-saved-glb-audit.json",
+      "sha256": "2253e271c386989bed3afa31d86c3ce0ce760cd76caec71a2e0a09f4f9870801"
+    },
+    {
+      "file": "docs/evidence/2026-11-01-validation-session.json",
+      "sha256": "93209112bace68a6a446a08729b4c17c9943ded9b958bab5f2b4febc50fd44a9"
+    }
+  ],
+  "protectedFileVerification": "All hashes unchanged after investigation and corrected audit",
+  "outputInventory": [
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/AeroLens_TF01_NormalDiagnostics_v001_UNAPPROVED.blend",
+      "bytes": 4868568,
+      "sha256": "ceb10805d97f0b499efb8fadf20a8a56001649d6a5f096c4087d5562ecab513c"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/assembled-imported.png",
+      "bytes": 956987,
+      "sha256": "1b4fea6829aaf3ab8a6c8f7083dc8e3f9ff119b8ebd6b4245d3bea8268d3ccb0"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-directions.png",
+      "bytes": 831744,
+      "sha256": "9299f4ae5869ac72461b594768b8a7212daa2c78b83dc7ebca2585dcd3f86a47"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-imported.png",
+      "bytes": 828667,
+      "sha256": "e0d0648df66d6393d0a2a2448af79bce558fe8b4043ef840f7e08e2f63ff0c65"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/blade-closeup-source-free-v1.png",
+      "bytes": 828836,
+      "sha256": "55ac756e9c101d331c07d07016273ce597f373984cedac74f3a767236c97c7cd"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/interior-imported.png",
+      "bytes": 1115336,
+      "sha256": "c3662c3c0f4d4d7d69036092153e6a5245787c16f44404984ada7a31baf9a698"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/normal-investigation.json",
+      "bytes": 940993,
+      "sha256": "0b93bc60d72c28d20f95a2de8fde8cd065be236bd6ca6fa7f3182e16c39ea98b"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-directions.png",
+      "bytes": 877683,
+      "sha256": "912ad3313374a93c161dd8e36d5e246a000cad6eb15d7d47220f3dcbee10e0c9"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-imported.png",
+      "bytes": 870560,
+      "sha256": "7831e163aa341043730bde2c3ddf705bbd436af75f9c19ca03dcb96536c16c89"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-diagnostics-v003/spinner-closeup-source-free-v1.png",
+      "bytes": 871955,
+      "sha256": "ccb0ca40077fb8b9c611ba3eeeedbd5787a2082407fc17edf2d995d365f31163"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend",
+      "bytes": 4659025,
+      "sha256": "e948695d764fd100d982702975d7f67511b19cf1b058992fb0ae360b22b4f7a8"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/assembled.png",
+      "bytes": 1741234,
+      "sha256": "cab6acc37a49cebd672ca72b6b3ac3e8b3c9a0a7c6cfad7d20da003400235b8e"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/blender-audit.json",
+      "bytes": 244415,
+      "sha256": "d62925d34d0aefcdc976d2eb09cd5ae9cac4811fa1d290e797487eefb5744b3c"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/combustor-closeup-casing-hidden.png",
+      "bytes": 2243716,
+      "sha256": "dafacf6b27611ee36d408a52c694de0d0e329c324526e22e21c9758beda34929"
+    },
+    {
+      "file": "assets/blender/turbofan-source-free-v002/interior-casing-hidden.png",
+      "bytes": 1956936,
+      "sha256": "fb56e8c8f3cb921552b565164c4854fdd47616e03b5a2ac2e470b0efcaf53d0f"
+    },
+    {
+      "file": "assets/blender/turbofan-normal-baseline-v001/blender-audit.json",
+      "bytes": 270701,
+      "sha256": "015e1ff2436f4708abc048340b149d540ed0a2e595306eedc42f8f3e7c3c6e26"
+    }
+  ],
+  "sourceReferences": [
+    "https://raw.githubusercontent.com/blender/blender/blender-v4.5-release/source/blender/blenkernel/intern/mesh_normals.cc",
+    "https://developer.blender.org/docs/release_notes/4.5/modeling/",
+    "https://raw.githubusercontent.com/blender/blender/blender-v4.5-release/source/blender/nodes/geometry/nodes/node_geo_set_mesh_normal.cc"
+  ],
+  "installedImporter": [
+    {
+      "file": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\4.5\\scripts\\addons_core\\io_scene_gltf2\\blender\\imp\\mesh.py",
+      "sha256": "7c8204165da0b3cf0caf24af665642a7f29572cb4e056939ffca48ee1fb09b93"
+    },
+    {
+      "file": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\4.5\\scripts\\addons_core\\io_scene_gltf2\\blender\\imp\\blender_gltf.py",
+      "sha256": "0d84be6aab0449023aa141aa7c8a1ca91f2e5c6dc77ce55dd393f86c2e9864ec"
+    }
+  ],
+  "visualApproval": "pending; technical framing checked, upstream comparison and final review not approved",
+  "nextReviewableTask": "Review candidate final images and strip-lit diagnostic pairs against upstream, then approve or record visual defects before a static Unity import comparison."
+}

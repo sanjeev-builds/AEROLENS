@@ -1,6 +1,6 @@
 # Turbofan Blender validation handoff — 2026-11-01
 
-**Blender 4.5.15 is now installed and the GLB imports successfully. The emission assertion has been corrected and all materials pass; imported normal discrepancies still block candidate/master/render generation.** See [the emission-fix report and actual remaining failures](BLENDER_EMISSION_FIX.md). The original GLB and previous evidence remain unchanged; visual approval is pending. [Numeric audit](evidence/2026-11-01-saved-glb-audit.json) and [asset findings/optimization plan](TURBOFAN_ASSET_AUDIT.md) remain available.
+**Blender 4.5.15's corrected audit passes, and a versioned candidate plus three final views are saved.** See [the normal investigation and exact paths](BLENDER_NORMAL_INVESTIGATION.md). Explicit `-NormalStorage source-free-v1` restores the original GLB vectors on 20 failing imported meshes using free-vector storage. Default `imported` still fails the unchanged strict normal check; there is no approval bypass. Original assets and previous evidence remain unchanged; visual approval is pending.
 
 ## Exact installation and execution
 
@@ -11,7 +11,7 @@ From a regular PowerShell terminal:
 ```powershell
 Set-Location 'C:\Users\Sanjeev\Desktop\AEROLENS'
 & 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe' --version
-powershell -NoProfile -File .\tools\Invoke-BlenderAudit.ps1 -BlenderPath 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe'
+powershell -NoProfile -File .\tools\Invoke-BlenderAudit.ps1 -BlenderPath 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe' -NormalStorage source-free-v1
 ```
 
 Replace both paths if using a portable/custom installation. `AEROLENS_BLENDER_EXE` is also supported as a process environment variable. The launcher checks that variable, PATH and the standard Blender 4.5 installation folder. It creates a unique directory under `assets/blender/` and refuses to overwrite previous evidence. Use `-SkipRenders` for import checks alone; a later render run must use a new output directory.
@@ -19,14 +19,14 @@ Replace both paths if using a portable/custom installation. `AEROLENS_BLENDER_EX
 The equivalent direct invocation is:
 
 ```powershell
-& 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe' --background --factory-startup --python-exit-code 1 --python .\tools\Blender-Audit-Turbofan.py -- --output .\assets\blender\turbofan-validation-review01 --render
+& 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe' --background --factory-startup --python-exit-code 1 --python .\tools\Blender-Audit-Turbofan.py -- --output .\assets\blender\turbofan-validation-review01 --normal-storage source-free-v1 --render
 ```
 
 This is a fresh, headless process. Do not run the Python script from a working Blender scene: it deliberately refuses interactive mode or an already opened `.blend`. No source GLB is overwritten or re-exported.
 
 ## Audit automation and execution status
 
-The [Blender script](../tools/Blender-Audit-Turbofan.py) targets **4.5 LTS only**, following its [official glTF import API](https://docs.blender.org/api/4.5/bpy.ops.import_scene.html). It imports with `merge_vertices=False`, `import_shading='NORMALS'` and material slot merging disabled. The actual installed 4.5.15 has executed its import/material/topology/bounds/grouping/movement paths. The renderer and save/reopen paths remain **untested** because the normal gate fails. Per-material diagnostics and separate factor/effective-emission comparisons are now recorded. Constant-emission validation explicitly rejects textured/linked/indirect cases. Normal failures are collected while independent checks continue, but still prohibit candidate generation.
+The [Blender script](../tools/Blender-Audit-Turbofan.py) targets **4.5 LTS only**, following its [official glTF import API](https://docs.blender.org/api/4.5/bpy.ops.import_scene.html). It imports with `merge_vertices=False`, `import_shading='NORMALS'` and material slot merging disabled. Installed 4.5.15 has executed the complete import/material/topology/bounds/grouping/movement/render/save/reopen path successfully with the documented correction. Per-material diagnostics and separate factor/effective-emission comparisons are recorded. Constant-emission validation explicitly rejects textured/linked/indirect cases. Normal failures still prohibit candidate generation; correction mode must independently pass the same tolerances, and records before/after results and invariant geometry hashes.
 
 It will fail the run before saving a master if any asserted import check fails. Inspect `blender-audit.json` and fix the concrete cause rather than weakening tolerances automatically. An importer's vertex/pole cleanup or normal conversion may expose inherited geometry defects; a failure does not automatically mean the exporter lost geometry.
 
@@ -58,13 +58,13 @@ On successful automated checks, the output should contain:
 
 | File | Meaning |
 | --- | --- |
-| `AeroLens_TF01_EditableMaster_CANDIDATE.blend` | Editable, unoptimized candidate; requires visual approval |
+| `AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend` | Versioned corrected, unoptimized candidate; requires visual approval |
 | `blender-audit.json` | Actual version, artifact hashes, import measurements, transforms, movement tests, save/reopen result and render metadata |
 | `assembled.png` | Whole engine, no components hidden |
 | `interior-casing-hidden.png` | Entire casing component hidden to expose interiors; no geometric section/cap |
 | `combustor-closeup-casing-hidden.png` | Close-up of liner/markings and nearby stages, with casing hidden |
 
-The `.blend` embeds the manifest and both licenses. Evidence lights/camera are in a separate `EvidenceRig` collection. Rendering uses Cycles CPU, 32 samples, Standard color transform and documented camera poses; it will not reproduce the upstream browser's environment lighting. Rendering changes to component visibility are restored before saving. If rendering fails, the report records the failure and this script does not save a candidate master; rerun in a new output directory with `-SkipRenders` to isolate import checks if needed.
+The `.blend` embeds the manifest and both licenses. Evidence lights/camera are in a separate `EvidenceRig` collection. Rendering uses Cycles CPU, 32 samples, AgX at exposure -0.5 and documented camera poses; it will not reproduce the upstream browser's environment lighting. Rendering changes to component visibility are restored before saving. If rendering fails, the report records the failure and this script does not save a candidate master; rerun in a new output directory with `-SkipRenders` to isolate import checks if needed. Free normal vectors retain static source shading; later mesh deformations require deliberate normal updates and revalidation.
 
 ## Visual acceptance still required
 
@@ -81,4 +81,4 @@ Check silhouettes, blade tips/roots, winding, pole shading, seams, shell opening
 
 Record a defect table with image name, stable object ID, observed difference, source/reference comparison and proposed action. Distinguish inherited open surfaces from an import defect. Do not remove interior geometry or decimate the master to hide an issue. Only after checking these views and save/reopen evidence should a reviewer set the approval status and create a clearly named reviewed master, e.g. `AeroLens_TF01_EditableMaster_v001.blend`. An automatically generated PNG is evidence for review, not proof a person reviewed it.
 
-**Exact next reviewable task:** isolate the reported imported normal discrepancies before rerunning the same strict launcher. Once every automated check passes, inspect `blender-audit.json` and all three images against the upstream turbofan, then approve or defect the candidate master. Unity application work stays outside this task.
+**Exact next reviewable task:** inspect the passing corrected `blender-audit.json`, all three final images and the diagnostic blade/pole pairs against the upstream turbofan, then approve or defect the versioned candidate master. Unity application work stays outside this task.

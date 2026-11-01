@@ -1,6 +1,6 @@
 # Blender 4.5.15 emission audit correction — 2026-11-01
 
-**Emission validation is fixed and passes for all 25 imported materials. The full audit still fails on imported shading normals; no candidate master or three evidence renders were generated.** The model, manifest, original delivery hashes and earlier failure evidence were preserved.
+**Historical emission-fix checkpoint:** emission validation was fixed for all 25 materials; the audit then failed on shading normals. The later [normal investigation](BLENDER_NORMAL_INVESTIGATION.md) establishes the cause, passes the corrected full audit, and provides a candidate/diagnostic scenes and images. The results below preserve the emission-fix stage; original assets and earlier evidence remain unchanged.
 
 ## Investigation before changing the assertion
 

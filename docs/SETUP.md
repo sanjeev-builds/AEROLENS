@@ -1,6 +1,6 @@
 # Local setup and baseline recovery
 
-For the current asset task, use [BLENDER_VALIDATION.md](BLENDER_VALIDATION.md). Blender 4.5.15 LTS is now installed at `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`; imports and emission checks pass, but [normal discrepancies](BLENDER_EMISSION_FIX.md) must be resolved before the background audit can save a candidate and render three views. That task stops at editable-master acceptance; the Unity setup below is a later reference, not authorization to create the application during asset validation.
+For the current asset task, use [BLENDER_VALIDATION.md](BLENDER_VALIDATION.md). Blender 4.5.15 LTS is installed at `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`; the explicit `source-free-v1` correction passes the full audit and produces the versioned candidate/three views. See [normal investigation and evidence](BLENDER_NORMAL_INVESTIGATION.md). Visual acceptance is pending; the Unity setup below is a later reference, not authorization to create the application during asset validation.
 
 ## Current installed checkout: no reinstall needed
 

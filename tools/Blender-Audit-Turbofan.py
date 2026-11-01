@@ -17,12 +17,15 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blender_emission import compare_constant_emission, compare_manifest_emission, gltf_constant_emission
+from blender_normals import source_corner_normals, normal_metrics, use_source_free_normals
 
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'assets/blender/turbofan-validation')
     parser.add_argument('--render', action='store_true', help='Render three evidence views with Cycles CPU')
+    parser.add_argument('--normal-storage', choices=['imported', 'source-free-v1'], default='imported',
+        help='Keep strict original import, or apply the documented versioned GLB-normal storage correction to failing meshes')
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     return parser.parse_args(argv)
 
@@ -172,6 +175,8 @@ def run(args, report):
     report['geometry'] = geometry
     normal_failures = []
     report['normalFailures'] = normal_failures
+    report['normalStoragePolicy'] = args.normal_storage
+    report['normalCorrections'] = []
     max_normal_error = 0.0
     for piece in manifest['pieces']:
         obj = by_id[piece['id']]
@@ -192,42 +197,27 @@ def run(args, report):
         expected_triangles = Counter(triangle_key([key(positions[i]) for i in indices[j:j + 3]]) for j in range(0, len(indices), 3))
         actual_triangles = Counter(triangle_key([key(mesh.vertices[i].co) for i in t.vertices]) for t in mesh.loop_triangles)
         assert actual_triangles == expected_triangles, piece['id'] + ' positions/topology/winding'
-        expected_normals = {}
-        for p, n in zip(positions, normals):
-            expected_normals.setdefault(key(p), set()).add(n)
-        corner_normals = mesh.corner_normals
-        invalid_length = mismatched = 0
-        examples = []
-        loop_polygon = {i: polygon for polygon in mesh.polygons for i in polygon.loop_indices}
-        invalid_on_nondegenerate = 0
-        mesh_max_error = 0.0
-        for loop in mesh.loops:
-            n = corner_normals[loop.index].vector
-            unit = all(math.isfinite(x) for x in n) and abs(n.length - 1) < 1e-3
-            candidates = expected_normals[key(mesh.vertices[loop.vertex_index].co)]
-            delta = min((n - Vector(candidate)).length for candidate in candidates)
-            assert math.isfinite(delta), piece['id'] + ' non-finite normal comparison'
-            max_normal_error = max(delta, max_normal_error)
-            mesh_max_error = max(mesh_max_error, delta)
-            invalid_length += not unit
-            mismatched += delta > 1e-3
-            polygon = loop_polygon[loop.index]
-            # Existing source diagnostic uses cross.length_squared < 1e-20.
-            vertices = [mesh.vertices[i].co for i in polygon.vertices]
-            cross_squared = (vertices[1] - vertices[0]).cross(vertices[2] - vertices[0]).length_squared
-            invalid_on_nondegenerate += not unit and cross_squared >= 1e-20
-            if (not unit or delta > 1e-3) and len(examples) < 8:
-                examples.append({'loop': loop.index, 'vertex': loop.vertex_index, 'position': list(mesh.vertices[loop.vertex_index].co),
-                    'importedNormal': list(n), 'length': n.length, 'nearestSourceNormalError': delta,
-                    'polygon': polygon.index, 'faceCrossSquared': cross_squared})
-        if invalid_length or mismatched:
+        expected_normals, mapping, proof = source_corner_normals(mesh, primitive, accessor)
+        metrics = normal_metrics(mesh, expected_normals)
+        if metrics['status'] == 'failed' and args.normal_storage == 'source-free-v1':
+            baseline = {k: v for k, v in metrics.items() if k != 'failures'}
+            correction = use_source_free_normals(mesh, expected_normals)
+            mesh.name += '.source-free-v1'
+            metrics = normal_metrics(mesh, expected_normals)
+            report['normalCorrections'].append({'id': piece['id'], 'gltfMeshIndex': piece['meshIndex'],
+                'objectUses': sum(o.data == mesh for o in mesh_objects), 'baseline': baseline,
+                'correction': correction, 'after': {k: v for k, v in metrics.items() if k != 'failures'}})
+        max_normal_error = max(metrics['maxVectorError'], max_normal_error)
+        if metrics['status'] == 'failed':
             normal_failures.append({'id': piece['id'], 'gltfMeshIndex': piece['meshIndex'],
-                'nonUnitCorners': invalid_length, 'nonUnitCornersOnNondegenerateFaces': invalid_on_nondegenerate,
-                'sourceNormalMismatches': mismatched, 'maxVectorError': mesh_max_error, 'examples': examples,
+                'nonUnitCorners': metrics['nonUnit'], 'nonUnitCornersOnNondegenerateFaces': metrics['nonUnitOnNondegenerateFaces'],
+                'sourceNormalMismatches': metrics['mismatches'], 'maxVectorError': metrics['maxVectorError'],
+                'angularDegrees': metrics['angularDegrees'], 'examples': metrics['failures'][:8],
                 'objectUses': sum(o.data == mesh for o in mesh_objects),
                 'treatment': 'Unresolved import normal discrepancy retained as a failed check; no source/mesh/normal modification or master approval'})
         geometry.append({'gltfMeshIndex': piece['meshIndex'], 'blenderMesh': mesh.name,
-            'vertices': len(mesh.vertices), 'polygons': len(mesh.polygons), 'triangles': len(mesh.loop_triangles)})
+            'vertices': len(mesh.vertices), 'polygons': len(mesh.polygons), 'triangles': len(mesh.loop_triangles),
+            'normalCorrespondence': proof, 'normalMaxVectorError': metrics['maxVectorError'], 'normalAngularDegrees': metrics['angularDegrees']})
     report['maxCornerNormalVectorError'] = max_normal_error
     report['normalCheck'] = 'failed' if normal_failures else 'passed'
     report['topologyWindingCheck'] = 'passed'
@@ -339,6 +329,7 @@ def run(args, report):
     scene['aerolens.sourceGlbSha256'] = manifest['artifact']['sha256']
     scene['aerolens.visualApproval'] = 'PENDING: generated evidence must be reviewed against upstream'
     scene['aerolens.coordinateConversion'] = report['coordinates']['conversion']
+    scene['aerolens.normalStorageRevision'] = args.normal_storage
     scene['aerolens.mechanicalReview'] = 'Generic illustrative geometry; no calibrated commercial-engine or coupled-spool claim'
     assert sha(glb) == report['artifact']['sha256'], 'Original GLB changed'
     report['automatedImportChecks'] = 'passed'
@@ -367,7 +358,8 @@ def run(args, report):
     scene.cycles.device, scene.cycles.samples = 'CPU', 32
     scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = 1600, 1000, 100
     scene.render.image_settings.file_format = 'PNG'
-    scene.view_settings.view_transform = 'Standard'
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.exposure = -0.5
     scene.render.film_transparent = False
 
     def aim(location, target, scale):
@@ -393,14 +385,16 @@ def run(args, report):
                 assert output.is_file()
                 report['renders'].append({'file': output.name, 'sha256': sha(output),
                     'hiddenComponents': sorted(hidden_components), 'visualReview': 'pending',
+                    'colorManagement': {'viewTransform': scene.view_settings.view_transform, 'exposure': scene.view_settings.exposure},
                     'camera': {'location': location, 'target': target, 'orthographicScale': scale}})
         finally:
             for obj in imported:
                 obj.hide_render = hidden[obj.name]
             aim((-9, -13, 8), (0.5, 0, 0), 12.5)
     report['status'] = 'automated checks passed; candidate master requires visual review'
-    master = args.output / 'AeroLens_TF01_EditableMaster_CANDIDATE.blend'
-    bpy.ops.wm.save_as_mainfile(filepath=str(master))
+    filename = 'AeroLens_TF01_EditableMaster_SourceFreeNormals_v001_CANDIDATE.blend' if args.normal_storage == 'source-free-v1' else 'AeroLens_TF01_EditableMaster_CANDIDATE.blend'
+    master = args.output / filename
+    bpy.ops.wm.save_as_mainfile(filepath=str(master), compress=True)
     assert master.is_file()
     # Reopen actual saved bytes, rather than equating a successful save with persistence.
     bpy.ops.wm.open_mainfile(filepath=str(master))
@@ -410,6 +404,19 @@ def run(args, report):
         same(obj.matrix_world, before[identity], identity + ' saved/reopened')
     assert len([o for o in reopened.values() if o.type == 'MESH']) == len(manifest['pieces'])
     assert len([o for o in bpy.context.scene.objects if o.get('aerolens.assemblyId')]) == 7
+    # Verify decoded vectors after persistence too, not only the written attribute.
+    checked_reopened = set()
+    reopen_normal_error = 0.0
+    for piece in manifest['pieces']:
+        mesh = reopened[piece['id']].data
+        if mesh.as_pointer() in checked_reopened:
+            continue
+        checked_reopened.add(mesh.as_pointer())
+        expected, _, _ = source_corner_normals(mesh, document['meshes'][piece['meshIndex']]['primitives'][0], accessor)
+        metrics = normal_metrics(mesh, expected)
+        assert metrics['status'] == 'passed', piece['id'] + ' saved/reopened normal mismatch'
+        reopen_normal_error = max(reopen_normal_error, metrics['maxVectorError'])
+    report['saveReopenNormalCheck'] = {'status': 'passed', 'meshes': len(checked_reopened), 'maxVectorError': reopen_normal_error}
     assert bpy.data.texts['turbofan.components.json'].as_string() == manifest_path.read_text(encoding='utf-8')
     assert sha(glb) == report['artifact']['sha256']
     report['saveReopenChecks'] = 'passed: identities, world transforms, mesh count, assembly parents, embedded manifest, original GLB hash'
@@ -427,6 +434,7 @@ def main():
     args.output.mkdir(parents=True)
     report = {'recordedAt': datetime.now(timezone.utc).isoformat(), 'scriptSha256': sha(Path(__file__)),
         'emissionHelperSha256': sha(Path(__file__).with_name('blender_emission.py')),
+        'normalHelperSha256': sha(Path(__file__).with_name('blender_normals.py')),
         'status': 'failed', 'visualReview': 'not performed', 'master': None, 'renders': []}
     try:
         run(args, report)
