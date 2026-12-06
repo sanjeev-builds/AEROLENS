@@ -24,6 +24,38 @@ export const TOURS={
     station('power-path','Exhaust and the power path',['nozzle','fan'],['Gas exits through the exhaust after turbine work has been extracted.','Shaft power drives the propeller to accelerate surrounding air, rather than relying mainly on an exhaust jet.'])
   ]
 };
+export const TOUR_QUIZ={
+  turbofan:{
+    question:'Why does a high-bypass turbofan accelerate a large mass of bypass air around the core?',
+    options:[
+      'Moving more air at a smaller velocity rise produces thrust more efficiently at subsonic cruise.',
+      'Bypass air enters the combustor directly to replace the axial compressor.',
+      'The bypass duct stops the turbine from driving the compressor.'
+    ],
+    answer:0,
+    explanation:'Propulsive efficiency improves when thrust comes from accelerating a larger air mass gently (bypass stream) rather than only a very fast hot core jet.'
+  },
+  turbojet:{
+    question:'In a single-spool turbojet, what is the primary job of the turbine?',
+    options:[
+      'To drive an external bypass fan around the nacelle.',
+      'To extract just enough energy from hot gas to turn the compressor, leaving remaining energy for the exhaust jet.',
+      'To cool compressed air before fuel injection.'
+    ],
+    answer:1,
+    explanation:'A turbojet turbine extracts only the shaft work needed to drive the compressor and accessories so remaining pressure expands through the exhaust nozzle.'
+  },
+  turboprop:{
+    question:'Why does a turboprop use a 4:1 reduction gearbox between the power turbine and the propeller?',
+    options:[
+      'To speed the propeller tips past Mach 2.',
+      'To convert high-RPM turbine shaft output into high-torque, lower-RPM propeller rotation.',
+      'To route exhaust gas back into the compressor inlet.'
+    ],
+    answer:1,
+    explanation:'Turbines operate efficiently at thousands of RPM, while wide propeller blades must spin much slower to avoid supersonic tip losses and deliver high torque.'
+  }
+};
 export function componentCopy(kind,id){
   const common={
     compressor:{description:'Rotating blades add energy to core air. Stationary vanes guide the air between rows as its pressure rises.',relation:'Air passes next to the combustor; turbine work supplies the compressor.'},
@@ -60,6 +92,6 @@ export function createInspectionController(engine){
     if(command==='separate'){const value=engine.snapshot().targetSeparation;exit();engine.setSeparated(!value);return true;}
     return false;
   }
-  return {dispatch,abandon:()=>exit(false),view:()=>index===null?null:{...stations[index],description:stations[index].sentences.join(' '),index,count:stations.length,atStart:index===0,atEnd:index===stations.length-1},
+  return {dispatch,abandon:()=>exit(false),view:()=>index===null?null:{...stations[index],description:stations[index].sentences.join(' '),index,count:stations.length,atStart:index===0,atEnd:index===stations.length-1,quiz:index===stations.length-1?TOUR_QUIZ[engine.kind]:null},
     selected:()=>{const part=engine.components.find(c=>c.id===engine.snapshot().selected);return part?{...part,...componentCopy(engine.kind,part.id)}:null;}};
 }

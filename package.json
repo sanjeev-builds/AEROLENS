@@ -1,0 +1,25 @@
+{
+  "name": "aerolens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive WebXR aircraft-engine learning studio, virtual Brayton-cycle test bench, and validated GLB/Blender asset pipeline.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bootstrap:standalone": "node tools/bootstrap-standalone.mjs",
+    "dev": "npm --prefix apps/webxr run dev",
+    "build": "npm --prefix apps/webxr run build",
+    "start": "npm --prefix apps/webxr run start",
+    "test": "npm --prefix apps/webxr test",
+    "test:standalone": "node --test --test-isolation=none apps/webxr/tests/runtime.test.mjs apps/webxr/tests/simulation.test.mjs apps/webxr/tests/bench-presentation.test.mjs apps/webxr/tests/operating-effects.test.mjs apps/webxr/tests/learning.test.mjs apps/webxr/tests/presentation.test.mjs apps/webxr/tests/separation.test.mjs apps/webxr/tests/xr.test.mjs apps/webxr/tests/upgrades.test.mjs",
+    "test:pipeline": "npm --prefix asset-pipeline test",
+    "export": "node asset-pipeline/cli/export.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "three": "0.180.0"
+  },
+  "license": "MIT"
+}

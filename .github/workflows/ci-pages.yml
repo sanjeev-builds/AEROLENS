@@ -1,0 +1,71 @@
+name: CI & GitHub Pages
+
+on:
+  push:
+    branches: [main, deadline/quest-webxr]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install pinned standalone dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Bootstrap standalone ESM dependency mirror
+        run: npm run bootstrap:standalone
+
+      - name: Run standalone WebXR test suite
+        run: npm run test:standalone
+
+      - name: Build production WebXR studio bundle
+        run: npm run build
+
+      - name: Verify production build manifest & relative asset paths
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const manifest = JSON.parse(fs.readFileSync('apps/webxr/dist/build-manifest.json', 'utf8'));
+            const html = fs.readFileSync('apps/webxr/dist/index.html', 'utf8');
+            if (manifest.three !== '0.180.0') throw new Error('Unexpected Three.js version: ' + manifest.three);
+            if (!html.includes('./apps/webxr/src/main.mjs')) throw new Error('Expected relative script path for GitHub Pages');
+            if (html.includes('\"/apps/webxr/')) throw new Error('Found root-relative path incompatible with subpath Pages');
+            console.log('Verified', manifest.files.length, 'packaged files; Three.js', manifest.three);
+          "
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/webxr/dist
+
+  deploy-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

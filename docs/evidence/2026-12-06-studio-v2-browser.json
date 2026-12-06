@@ -1,0 +1,45 @@
+{
+  "kind": "Desktop WebGL studio-v2 upgrade verification & screenshots; not physical Quest",
+  "recordedAt": "2026-12-06T17:25:51.475Z",
+  "screenshots": [
+    "docs/submission/screenshots/studio-v2/turbofan-probe-fault.png",
+    "docs/submission/screenshots/studio-v2/turbofan-trend-csv.png",
+    "docs/submission/screenshots/studio-v2/turboprop-quest-lod.png",
+    "docs/submission/screenshots/studio-v2/spatial-envelope-preview.png",
+    "docs/submission/screenshots/studio-v2/turbofan-tour-quiz.png"
+  ],
+  "checks": {
+    "probeAndFault": {
+      "cutawayRimsVisible": true,
+      "activeProbe": "Tt4",
+      "altitudeM": 6000,
+      "mach": 0.65,
+      "fault": "compressor-fouling",
+      "tt4C": 1009,
+      "netThrustKN": 5.9
+    },
+    "csvExport": {
+      "rows": 222
+    },
+    "turbopropQuestLod": {
+      "visibleTriangles": 169848,
+      "visibleDrawObjects": 88,
+      "sceneDrawCalls": 92,
+      "shaftPowerKW": 1183
+    },
+    "spatialSliders": {
+      "altitudeM": 8000,
+      "mach": 0.7
+    },
+    "tourQuiz": {
+      "feedback": "Correct — Propulsive efficiency improves when thrust comes from accelerating a larger air mass gently (bypass stream) rather than only a very fast hot core jet."
+    },
+    "shortcutsAndResponsive": {
+      "keyboardCutaway": true,
+      "keyboardQuestLod": true,
+      "narrowNoOverflow": true
+    }
+  },
+  "errors": [],
+  "status": "passed"
+}

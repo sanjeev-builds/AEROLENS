@@ -6,6 +6,9 @@ export function createBench(kind){
   function command(id,value){if(disposed)throw new Error('Disposed test bench');
     if(id==='mode'){if(!['inspect','bench'].includes(value))throw new Error('Invalid bench mode');mode=value;}
     else if(id==='start'){if(separated)throw new Error('Reassemble before starting');if(simulation.read().phase==='Off')paused=suspended=false;simulation.start();}else if(id==='stop')simulation.stop();else if(id==='throttle')simulation.throttle(value);
+    else if(id==='altitude')simulation.setEnvironment({altitudeM:value});
+    else if(id==='mach')simulation.setEnvironment({mach:value});
+    else if(id==='fault')simulation.setFault(value);
     else if(id==='pause'){if(separated&&paused)throw new Error('Reassemble before resuming');if(suspended){suspended=false;paused=false;}else paused=!paused;}
     else if(id==='flow'||id==='thermal'||id==='sound')settings[id]=value===undefined?!settings[id]:!!value;
     else if(id==='volume'||id==='playback'){if(!Number.isFinite(value))throw new Error('Finite visualization setting required');settings[id]=Math.max(id==='volume'?0:.25,Math.min(id==='volume'?1:2,value));}
@@ -21,7 +24,7 @@ export function createBench(kind){
         if(experiment){if(experiment.stage==='Settling at idle'){if(s.phase==='Idle')experiment.seconds+=h;if(experiment.seconds>=3){simulation.throttle(.75);experiment={stage:'Higher throttle',seconds:0};}}
           else if(experiment.stage==='Higher throttle'){experiment.seconds+=h;if(experiment.seconds>=12){simulation.throttle(0);experiment={stage:'Return to idle',seconds:0};}}
           else if(experiment.stage==='Return to idle'){experiment.seconds+=h;if(experiment.seconds>=12)experiment={stage:'Complete',seconds:0};}}
-        if(s.elapsedSeconds-historyAt>=.25-1e-9){historyAt=s.elapsedSeconds;history.push({seconds:s.elapsedSeconds,rpm:s.spools[simulation.config.primary].rpm,burnerK:s.stations.burner.temperatureK});if(history.length>240)history.shift();}
+        if(s.elapsedSeconds-historyAt>=.25-1e-9){historyAt=s.elapsedSeconds;history.push({seconds:s.elapsedSeconds,rpm:s.spools[simulation.config.primary].rpm,burnerK:s.stations.burner.temperatureK,compressorK:s.stations.compressor.temperatureK,exhaustK:s.stations.exhaust.temperatureK,wallK:s.estimatedLinerWallK,pt3Pa:s.stations.compressor.pressurePa,thrustKN:s.performance.netThrustKN,shaftPowerKW:s.performance.shaftPowerKW,altitudeM:s.environment.altitudeM,mach:s.environment.mach,fault:s.fault.id});if(history.length>240)history.shift();}
       }return simulation.read();
     },
     view({includeHistory=true}={}){const state=simulation.read();return {mode,state,settings:{...settings},frozenReason:reason(),paused,suspended,experiment:experiment?{...experiment}:null,history:includeHistory?history.map(p=>({...p})):[],projection:operatingProjection(state)};},
