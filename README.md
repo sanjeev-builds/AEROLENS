@@ -6,6 +6,7 @@
 
 *Explore procedural Turbofan, Turbojet, and Turboprop propulsion architectures in desktop WebGL and immersive WebXR — featuring solid CAD-profile cutaway caps, Quest-optimized LOD (~160k tris), guided 5-station tours with quick-check quizzes, collision-free module separation, an ISA flight-envelope & off-design fault test bench, clickable station probes, CSV telemetry export, synthesized engine audio, and a validated GLB/Blender 4.5 asset pipeline.*
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20Studio-6BD4C3?style=flat-square&logo=githubpages&logoColor=08151D)](https://sanjeev-builds.github.io/AEROLENS/)
 [![Three.js](https://img.shields.io/badge/Three.js-r180-049EF4?style=flat-square&logo=threedotjs&logoColor=white)](apps/webxr/README.md)
 [![WebXR](https://img.shields.io/badge/WebXR-Desktop%20%26%20Quest%20Ready-10B981?style=flat-square)](docs/BENCH_PRESENTATION.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
@@ -398,9 +399,13 @@ Both the **Desktop Studio** and **Spatial WebXR** (dual controller triggers cast
 
 ## Meta Quest WebXR Connection & Wireless HTTPS Deployment
 
-### Wireless Option (Recommended once GitHub Pages is enabled)
+### Wireless Option (GitHub Pages HTTPS)
 
-`.github/workflows/ci-pages.yml` automatically builds and deploys `apps/webxr/dist/` to **GitHub Pages** on pushes to `main`. In GitHub repo **Settings → Pages → Source**, select **GitHub Actions** — then open `https://sanjeev-builds.github.io/AEROLENS/` directly in **Meta Quest Browser** over Wi-Fi and press **Enter VR** (HTTPS secure context, no USB cable required).
+The live WebXR studio is deployed automatically via `.github/workflows/ci-pages.yml` on pushes to `main`:
+
+- **Live Studio URL:** **https://sanjeev-builds.github.io/AEROLENS/**
+
+Open that HTTPS link directly in **Meta Quest Browser** over Wi-Fi and press **Enter VR** — no USB cable or `adb reverse` required!
 
 ### Local USB Loopback Option (`adb reverse`)
 
