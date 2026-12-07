@@ -2,7 +2,7 @@
 
 # AeroLens
 
-**Interactive WebXR Aircraft-Engine Learning Studio & Virtual Operating Test Bench**
+**Interactive WebXR Aircraft-Engine Learning Studio  & Virtual Operating Test Bench**
 
 *Explore procedural Turbofan, Turbojet, and Turboprop propulsion architectures in desktop WebGL and immersive WebXR — featuring solid CAD-profile cutaway caps, Quest-optimized LOD (~160k tris), guided 5-station tours with quick-check quizzes, collision-free module separation, an ISA flight-envelope & off-design fault test bench, clickable station probes, CSV telemetry export, synthesized engine audio, and a validated GLB/Blender 4.5 asset pipeline.*
 
